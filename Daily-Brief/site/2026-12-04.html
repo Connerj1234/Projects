@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Daily Brief · 2026-12-04</title><style>
+:root{--ink:#17201d;--muted:#66706b;--paper:#f3f0e8;--card:#fffdf8;--line:#d9d5ca;--green:#1c5b47;--lime:#dce9a8;--red:#a13f37;--shadow:0 14px 35px rgba(34,45,40,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}a{color:inherit}body>header,main,footer{width:min(1120px,calc(100% - 32px));margin-inline:auto}.hero{display:flex;justify-content:space-between;gap:40px;padding:64px 0 34px;border-bottom:1px solid var(--line)}.hero.compact{display:block}.hero h1{font-family:Georgia,serif;font-size:clamp(3rem,8vw,6.4rem);font-weight:500;letter-spacing:-.055em;line-height:.96;margin:.16em 0}.hero.compact h1{font-size:clamp(2.6rem,6vw,5rem)}.eyebrow{color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:.14em;margin:0 0 8px}.lede{color:var(--muted);font-size:1.08rem;max-width:620px}main>section{padding:42px 0;border-bottom:1px solid var(--line)}.signal{background:var(--green);color:white;margin-top:30px;padding:36px;border-radius:18px;border:0;box-shadow:var(--shadow)}.signal .eyebrow{color:var(--lime)}.signal h2{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:500;line-height:1.05;max-width:800px;margin:10px 0}.signal p:not(.eyebrow){max-width:760px;color:#e7eee9}.editorial{padding:26px 30px;margin-top:18px;background:#e7eadb;border:1px solid #cdd3b4;border-radius:14px}.editorial p:last-child{margin-bottom:0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-heading h2{font-family:Georgia,serif;font-size:2.25rem;font-weight:500;letter-spacing:-.03em;margin:0}.quiet,.empty{color:var(--muted)}.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 18px rgba(34,45,40,.035)}.card h3{margin:4px 0 8px;font-size:1.05rem}.card p:last-child{margin-bottom:0}.action{border-top:4px solid var(--green)}.action.weather{border-top-color:var(--red)}.story-list{display:grid;gap:8px}.story{display:flex;justify-content:space-between;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.story h4{font-size:1.05rem;line-height:1.35;margin:3px 0}.story p{color:var(--muted);font-size:.9rem;margin:7px 0 0}.story .source{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}.story-link{text-decoration:underline;text-decoration-color:#92aa9f;text-decoration-thickness:1px;text-underline-offset:3px}.story-link:hover{color:var(--green);text-decoration-thickness:2px}.story-link:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:2px}.link-arrow{display:inline-block;color:var(--green);font-size:.82em;font-weight:800;text-decoration:none}.badge{display:inline-block;background:#eee9dd;border-radius:20px;padding:2px 7px;margin-left:5px;text-transform:none;letter-spacing:0}.badge.new{background:var(--lime);color:#334018}.save{align-self:start;border:0;background:transparent;color:var(--green);font-size:1.45rem;cursor:pointer}.save.saved{color:#bd7d16}.news-group{padding:20px 0}.news-group h3{font-family:Georgia,serif;font-size:1.55rem;font-weight:500}.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.filter{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:transparent;color:var(--ink);cursor:pointer}.filter.active{background:var(--ink);color:white}.ticker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.ticker{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.ticker span{display:block;color:var(--muted);font-size:.75rem}.ticker .price{text-align:right;font-weight:700}.ticker .up{color:var(--green)}.ticker .down{color:var(--red)}.text-link,.back{display:inline-block;margin-top:8px;font-weight:700;text-underline-offset:3px}.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;padding:30px 0}.compare-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}.compare-card h2{font-family:Georgia,serif;font-size:2rem;margin:0}.model-output{margin-top:24px}.meta{color:var(--muted);font-size:.8rem}footer{padding:30px 0 60px;color:var(--muted);font-size:.8rem}
+.sport-groups{display:grid;gap:28px}.sport-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}.sport-heading h3{font-family:Georgia,serif;font-size:1.55rem;font-weight:500;margin:0}.sport-heading span{color:var(--muted);font-size:.75rem}.news-group{padding:0;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.news-group summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;cursor:pointer;font-family:Georgia,serif;font-size:1.55rem;list-style:none}.news-group summary::-webkit-details-marker{display:none}.news-group summary:after{content:'+';font-family:Inter,sans-serif;color:var(--green);font-size:1.5rem}.news-group[open] summary:after{content:'−'}.news-group .story-list{padding:0 12px 12px}.story-count{margin-left:auto;color:var(--muted);font-family:Inter,sans-serif;font-size:.75rem}.filters{scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x;overscroll-behavior-inline:contain}.filters::-webkit-scrollbar{display:none}
+.hero{display:block}.hero h1{margin:0 0 18px}.hero-meta{display:flex;align-items:center;justify-content:space-between;gap:16px}.hero-meta .eyebrow{margin:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.story-copy{width:100%}.ticker-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.ticker{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.ticker-top{display:flex;justify-content:space-between;gap:12px}.sparkline{display:block;width:calc(100% + 12px);max-width:none;height:52px;margin-inline:-6px;color:var(--muted)}.sparkline polyline{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.sparkline.up{color:var(--green)}.sparkline.down{color:var(--red)}.empty-chart{height:52px;background:linear-gradient(180deg,transparent 49%,var(--line) 50%,transparent 51%)}.ticker .market-period{font-size:.68rem;font-weight:700;text-align:right}.ticker .market-period.up{color:var(--green)}.ticker .market-period.down{color:var(--red)}
+@media(min-width:651px){.hero{padding:34px 0 22px}.hero h1{font-size:clamp(4rem,6vw,4.8rem);margin:0 0 12px}.signal{margin-top:22px;padding:26px 32px}.signal h2{font-size:clamp(2.25rem,3.5vw,3rem);line-height:1.02;max-width:940px;margin:8px 0}.signal p:not(.eyebrow){margin:10px 0}.signal .text-link{margin-top:2px}main>section{padding:30px 0}.section-heading{margin-bottom:16px}}
+@media(max-width:650px){.hero{padding-top:38px}.hero-meta{align-items:flex-start}.signal{padding:25px}.section-heading{display:block}.story{padding:15px}}
+[hidden]{display:none!important}
+.hero:not(.compact){display:flex;align-items:center;justify-content:space-between;gap:20px}.hero:not(.compact) h1{margin:0}.hero-meta{flex-shrink:0}
+.archive-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:.85rem;font-weight:700;text-decoration:none;white-space:nowrap}.archive-button:hover{border-color:var(--green);color:var(--green)}
+.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.action{display:flex;flex-direction:column;min-width:0}.action .text-link{align-self:flex-start;margin-top:auto}.action h3{line-height:1.4}.action>p:not(.eyebrow){font-size:.92rem}
+.weather-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.weather-card h3{font-size:.8rem;letter-spacing:.12em;color:var(--green);margin:0 0 14px}.weather-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.weather-period{min-width:0}.weather-period+.weather-period{border-left:1px solid var(--line);padding-left:14px}.weather-period-name{font-size:.8rem;font-weight:700}.weather-temperature{display:block;font-size:1.8rem;line-height:1.25;margin:5px 0}.weather-temperature span{font-size:.7rem;color:var(--muted);font-weight:500}.weather-condition{font-size:.87rem;margin:5px 0}.weather-meta{font-size:.72rem;color:var(--muted);margin:5px 0 0}.weather-outlook{border-top:1px solid var(--line);margin-top:15px;padding-top:10px}.weather-outlook summary{font-size:.77rem;font-weight:600;color:var(--green);cursor:pointer}.weather-outlook .weather-pair{margin-top:14px}
+.archive-layout{border:0;display:flex;justify-content:center}.calendar-card{width:min(100%,640px);padding:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.8rem}.calendar-nav button{width:42px;height:42px;border:1px solid var(--line);background:transparent;border-radius:9px;font-size:1.2rem;color:var(--green);cursor:pointer}.calendar-nav button:disabled{opacity:.3;cursor:default}.calendar-month h2{font-family:Georgia,serif;font-size:2rem;font-weight:500;text-align:center;margin:18px 0 24px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.calendar-weekday{text-align:center;font-size:.7rem;color:var(--muted);padding-bottom:8px}.calendar-day{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:9px;font-size:.9rem;text-decoration:none}.calendar-day.available{background:#e7eee6;color:var(--green);font-weight:700}.calendar-day.available:hover{background:var(--green);color:white}.calendar-day.unavailable{color:#999d96}.calendar-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:900px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.hero:not(.compact){align-items:flex-start;flex-direction:column;gap:16px;padding:28px 0 22px}.hero:not(.compact) h1{font-size:clamp(2.8rem,11vw,4rem)}.archive-button{padding:8px 12px;font-size:.8rem}.weather-grid{grid-template-columns:minmax(0,1fr);gap:12px}.weather-card{padding:16px}.weather-temperature{font-size:1.6rem}.weather-card h3{margin-bottom:10px}.weather-outlook{margin-top:12px;padding-top:9px}.actions{gap:10px}.action{padding:14px}.action h3{font-size:.94rem}.action>p:not(.eyebrow){font-size:.82rem}.action .eyebrow{font-size:.65rem}.calendar-card{padding:16px}.calendar-grid{gap:4px}.calendar-day{min-height:44px}.calendar-month h2{font-size:1.7rem}}
+
+.daily-forecast{margin-top:12px}.daily-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.65rem;padding-bottom:6px}.daily-row{display:grid;grid-template-columns:40px minmax(0,1fr) 28px minmax(35px,70px) 28px;gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:.8rem}.daily-condition{font-size:.72rem;line-height:1.3}.daily-rain{display:block;color:var(--green);font-size:.65rem;margin-top:3px}.daily-low{color:var(--muted);text-align:right}.daily-high{text-align:right}.range-track{position:relative;height:5px;border-radius:5px;background:#e9e7df;overflow:hidden}.range-track>span{position:absolute;height:100%;border-radius:5px;background:linear-gradient(90deg,#72b7af,#cbba5a);min-width:3px}.alert-details{margin-top:12px;font-size:.8rem}.alert-details summary{cursor:pointer;color:var(--green);font-weight:600}.alert-details p{white-space:pre-line}.action .text-link{margin-top:8px}.signal .text-link{color:white}
+@media(max-width:400px){.daily-row{gap:6px;grid-template-columns:35px minmax(0,1fr) 26px minmax(28px,45px) 26px;font-size:.75rem}.daily-condition{font-size:.67rem}}
+
+.brief-date{display:block;font-size:.75rem;color:var(--muted);margin-top:9px}.latest-brief{font-size:.8rem;font-weight:600;text-underline-offset:3px}.hero-meta{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:650px){.hero-meta{justify-content:flex-start;gap:16px}}
+
+.sports-more{margin-top:12px}.sports-more summary{color:var(--green);font-size:.8rem;font-weight:700;cursor:pointer;width:fit-content;padding:6px 0}.sports-more>.card-grid{margin-top:12px}.sports-hide,.sports-more[open] .sports-show{display:none}.sports-more[open] .sports-hide{display:inline}
+
+
+@media(max-width:650px){
+.hero:not(.compact){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:10px}
+.hero:not(.compact)>div:first-child{display:contents}
+.hero:not(.compact) h1{grid-column:1/-1}
+.hero:not(.compact) .brief-date{grid-column:1;grid-row:2;margin:0}
+.hero:not(.compact) .hero-meta{grid-column:2;grid-row:2;justify-content:flex-end;gap:8px;max-width:150px}
+}
+</style></head><body>
+      <header class="hero">
+        <div><h1>Good morning.</h1><time class="brief-date" datetime="2026-12-04">Dec 04, 2026</time></div>
+        <div class="hero-meta">
+          <a class="archive-button" href="archive.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 11h18"/></svg>Past briefs</a>
+        </div>
+      </header>
+      <main>
+        <section class="signal">
+          <p class="eyebrow">ONE THING TO KNOW</p>
+          <h2>Special Weather Statement for Conyers &amp; Atlanta</h2>
+          <p>Some patchy dense fog will restrict visibilities to one-half of a
+mile or less across parts of north and central Georgia. The fog
+should lift after 10 AM.
+
+If driving this morning, slow down, use low-beam headlights and
+leave extra distance between you and the vehicle in front of you.</p>
+          <a class="text-link" href="https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b8c19eaec5154a1f480a99a9f8ba351c4d28c7b7.001.1" target="_blank" rel="noopener noreferrer">Details</a>
+          <details class="alert-details"><summary>Read saved bulletin</summary><p>Some patchy dense fog will restrict visibilities to one-half of a
+mile or less across parts of north and central Georgia. The fog
+should lift after 10 AM.</p><p>If driving this morning, slow down, use low-beam headlights and
+leave extra distance between you and the vehicle in front of you.</p><p>Expires Dec 4, 2026 · 10:00 AM ET</p></details>
+        </section>
+        
+        <section>
+          <div class="section-heading"><div><p class="eyebrow">RIGHT NOW</p><h2>Today’s highlights</h2></div></div>
+          <div class="card-grid actions"><article class="card action traffic"><p class="eyebrow">TRAFFIC</p><h3>Lots hit market in shadow of MARTA station, growing neighborhood</h3><p>Lots hit market in shadow of MARTA station, growing neighborhood Urbanize Atlanta</p><a class="text-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPR09OWnRZMHFsVHBfb3M4Z2lnb0d0bkhXYmNzcUlWYndlZlQ2alhCUjlYT25wN3VKNW5URHRVWVVGUnpKMk00T2MtVkdsSHJrQmE0YXR4cmVpWFVGNkFpTkNIenFtelh5cWNEck1zRl84UHlOMFA5NDhpLWNuLXRkODBLTE5ndnBOa2dOSjVyY2lpX3RIakNuMzVjTVJsOHg1?oc=5" target="_blank" rel="noopener noreferrer">Details</a></article><article class="card action traffic"><p class="eyebrow">TRAFFIC</p><h3>What to know about MARTA, weather, security for Atlanta&#x27;s busy sports weekend</h3><p>What to know about MARTA, weather, security for Atlanta&#x27;s busy sports weekend The Atlanta Journal-Constitution</p><a class="text-link" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPejJBTzhqbEl0MWtxNW95aTh4YnpRUE1tRHJFejVIalhrN3BhZWhpckphcW9HaWh4WW4wYXdQOXRxS1pqaXJwRVhTblZXUUJsNWswdTc5YUtodndrbEl5eDhyUVpiMGVDZnBTdnJXWEtickZBcWFqWUpicWdlUTN0SEd5eXk5U3NzZUh3?oc=5" target="_blank" rel="noopener noreferrer">Details</a></article><article class="card action sports"><p class="eyebrow">SPORTS</p><h3>Atlanta Hawks play today</h3><p>Philadelphia 76ers at Atlanta Hawks · Dec 4, 2026 · 7:00 PM ET</p><a class="text-link" href="https://www.espn.com/nba/game/_/gameId/401909450/76ers-hawks" target="_blank" rel="noopener noreferrer">Details</a></article></div>
+        </section>
+        <section>
+          <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Weather</h2></div></div>
+          <div class="card-grid weather-grid"><article class="card weather-card"><h3>Conyers</h3><div class="weather-pair"><div class="weather-period"><span class="weather-period-name">Today</span><strong class="weather-temperature"><span>High </span>70°F</strong><p class="weather-condition">Showers And Thunderstorms Likely</p><p class="weather-meta">Wind: 5 mph SE · Precipitation: 72%</p></div><div class="weather-period"><span class="weather-period-name">Tonight</span><strong class="weather-temperature"><span>Low </span>64°F</strong><p class="weather-condition">Showers And Thunderstorms Likely</p><p class="weather-meta">Wind: 0 to 5 mph S · Precipitation: 58%</p></div></div><details class="weather-outlook"><summary>Daily forecast</summary><div class="daily-forecast"><div class="daily-labels"><span>Day / conditions</span><span>Low / high</span></div><div class="daily-row"><strong>Today</strong><span class="daily-condition">Showers And Thunderstorms Likely<span class="daily-rain">Rain 72%</span></span><span class="daily-low" aria-label="Low 64°F">64°</span><span class="range-track" aria-hidden="true"><span style="left:65.71%;width:17.14%"></span></span><strong class="daily-high" aria-label="High 70°F">70°</strong></div><div class="daily-row"><strong>Sat</strong><span class="daily-condition">Slight Chance Rain Showers then Partly Sunny<span class="daily-rain">Rain 15%</span></span><span class="daily-low" aria-label="Low 59°F">59°</span><span class="range-track" aria-hidden="true"><span style="left:51.43%;width:48.57%"></span></span><strong class="daily-high" aria-label="High 76°F">76°</strong></div><div class="daily-row"><strong>Sun</strong><span class="daily-condition">Showers And Thunderstorms<span class="daily-rain">Rain 93%</span></span><span class="daily-low" aria-label="Low 65°F">65°</span><span class="range-track" aria-hidden="true"><span style="left:68.57%;width:25.71%"></span></span><strong class="daily-high" aria-label="High 74°F">74°</strong></div><div class="daily-row"><strong>Mon</strong><span class="daily-condition">Showers And Thunderstorms<span class="daily-rain">Rain 93%</span></span><span class="daily-low" aria-label="Low 48°F">48°</span><span class="range-track" aria-hidden="true"><span style="left:20.00%;width:65.71%"></span></span><strong class="daily-high" aria-label="High 71°F">71°</strong></div><div class="daily-row"><strong>Tue</strong><span class="daily-condition">Sunny<span class="daily-rain">Rain 19%</span></span><span class="daily-low" aria-label="Low 47°F">47°</span><span class="range-track" aria-hidden="true"><span style="left:17.14%;width:45.71%"></span></span><strong class="daily-high" aria-label="High 63°F">63°</strong></div><div class="daily-row"><strong>Wed</strong><span class="daily-condition">Chance Rain Showers<span class="daily-rain">Rain 75%</span></span><span class="daily-low" aria-label="Low 47°F">47°</span><span class="range-track" aria-hidden="true"><span style="left:17.14%;width:22.86%"></span></span><strong class="daily-high" aria-label="High 55°F">55°</strong></div><div class="daily-row"><strong>Thu</strong><span class="daily-condition">Rain Showers Likely<span class="daily-rain">Rain 62%</span></span><span class="daily-low" aria-label="Low 41°F">41°</span><span class="range-track" aria-hidden="true"><span style="left:0.00%;width:45.71%"></span></span><strong class="daily-high" aria-label="High 57°F">57°</strong></div></div></details></article><article class="card weather-card"><h3>Atlanta</h3><div class="weather-pair"><div class="weather-period"><span class="weather-period-name">Today</span><strong class="weather-temperature"><span>High </span>71°F</strong><p class="weather-condition">Showers And Thunderstorms</p><p class="weather-meta">Wind: 5 to 10 mph SE · Precipitation: 75%</p></div><div class="weather-period"><span class="weather-period-name">Tonight</span><strong class="weather-temperature"><span>Low </span>65°F</strong><p class="weather-condition">Showers And Thunderstorms Likely</p><p class="weather-meta">Wind: 5 mph S · Precipitation: 61%</p></div></div><details class="weather-outlook"><summary>Daily forecast</summary><div class="daily-forecast"><div class="daily-labels"><span>Day / conditions</span><span>Low / high</span></div><div class="daily-row"><strong>Today</strong><span class="daily-condition">Showers And Thunderstorms<span class="daily-rain">Rain 75%</span></span><span class="daily-low" aria-label="Low 65°F">65°</span><span class="range-track" aria-hidden="true"><span style="left:70.59%;width:17.65%"></span></span><strong class="daily-high" aria-label="High 71°F">71°</strong></div><div class="daily-row"><strong>Sat</strong><span class="daily-condition">Slight Chance Rain Showers then Mostly Cloudy<span class="daily-rain">Rain 15%</span></span><span class="daily-low" aria-label="Low 60°F">60°</span><span class="range-track" aria-hidden="true"><span style="left:55.88%;width:44.12%"></span></span><strong class="daily-high" aria-label="High 75°F">75°</strong></div><div class="daily-row"><strong>Sun</strong><span class="daily-condition">Showers And Thunderstorms<span class="daily-rain">Rain 96%</span></span><span class="daily-low" aria-label="Low 64°F">64°</span><span class="range-track" aria-hidden="true"><span style="left:67.65%;width:26.47%"></span></span><strong class="daily-high" aria-label="High 73°F">73°</strong></div><div class="daily-row"><strong>Mon</strong><span class="daily-condition">Showers And Thunderstorms<span class="daily-rain">Rain 84%</span></span><span class="daily-low" aria-label="Low 48°F">48°</span><span class="range-track" aria-hidden="true"><span style="left:20.59%;width:61.76%"></span></span><strong class="daily-high" aria-label="High 69°F">69°</strong></div><div class="daily-row"><strong>Tue</strong><span class="daily-condition">Sunny<span class="daily-rain">Rain 22%</span></span><span class="daily-low" aria-label="Low 47°F">47°</span><span class="range-track" aria-hidden="true"><span style="left:17.65%;width:41.18%"></span></span><strong class="daily-high" aria-label="High 61°F">61°</strong></div><div class="daily-row"><strong>Wed</strong><span class="daily-condition">Chance Rain Showers<span class="daily-rain">Rain 76%</span></span><span class="daily-low" aria-label="Low 47°F">47°</span><span class="range-track" aria-hidden="true"><span style="left:17.65%;width:20.59%"></span></span><strong class="daily-high" aria-label="High 54°F">54°</strong></div><div class="daily-row"><strong>Thu</strong><span class="daily-condition">Rain Showers Likely<span class="daily-rain">Rain 60%</span></span><span class="daily-low" aria-label="Low 41°F">41°</span><span class="range-track" aria-hidden="true"><span style="left:0.00%;width:41.18%"></span></span><strong class="daily-high" aria-label="High 55°F">55°</strong></div></div></details></article></div>
+        </section>
+        <section>
+          <div class="section-heading"><div><p class="eyebrow">COMING UP</p><h2>Sports & events</h2></div></div>
+          <div class="sport-groups"><section class="sport-group"><div class="sport-heading"><h3>Basketball</h3></div><div class="card-grid"><article class="card"><p class="eyebrow">Atlanta Hawks</p><h3><a class="story-link" href="https://www.espn.com/nba/game/_/gameId/401909450/76ers-hawks" target="_blank" rel="noopener noreferrer">Philadelphia 76ers at Atlanta Hawks</a></h3><p>Dec 4, 2026 · 7:00 PM ET</p></article></div></section><section class="sport-group"><div class="sport-heading"><h3>Football</h3></div><div class="card-grid"><article class="card"><p class="eyebrow">Atlanta Falcons</p><h3><a class="story-link" href="https://www.espn.com/nfl/game/_/gameId/401873098/lions-falcons" target="_blank" rel="noopener noreferrer">Detroit Lions at Atlanta Falcons</a></h3><p>Dec 6, 2026 · 1:00 PM ET</p></article></div></section><section class="sport-group"><div class="sport-heading"><h3>Soccer</h3></div><div class="card-grid"><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915290/feyenoord-rotterdam-viking-fk" target="_blank" rel="noopener noreferrer">Feyenoord Rotterdam at Viking FK</a></h3><p>Dec 8, 2026 · 12:45 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915372/sabah-fk-villarreal" target="_blank" rel="noopener noreferrer">Sabah FK at Villarreal</a></h3><p>Dec 8, 2026 · 12:45 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915289/galatasaray-aek-athens" target="_blank" rel="noopener noreferrer">Galatasaray at AEK Athens</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article></div><details class="sports-more"><summary><span class="sports-show">Show all 18 events</span><span class="sports-hide">Show fewer events</span></summary><div class="card-grid"><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915288/sporting-cp-as-roma" target="_blank" rel="noopener noreferrer">Sporting CP at AS Roma</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915286/paris-saint-germain-aston-villa" target="_blank" rel="noopener noreferrer">Paris Saint-Germain at Aston Villa</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915285/manchester-city-barcelona" target="_blank" rel="noopener noreferrer">Manchester City at Barcelona</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915284/slavia-prague-bayern-munich" target="_blank" rel="noopener noreferrer">Slavia Prague at Bayern Munich</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915371/rb-leipzig-manchester-united" target="_blank" rel="noopener noreferrer">RB Leipzig at Manchester United</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915287/club-brugge-napoli" target="_blank" rel="noopener noreferrer">Club Brugge at Napoli</a></h3><p>Dec 8, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915283/como-real-betis" target="_blank" rel="noopener noreferrer">Como at Real Betis</a></h3><p>Dec 9, 2026 · 12:45 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915282/shakhtar-donetsk-slovan-bratislava" target="_blank" rel="noopener noreferrer">Shakhtar Donetsk at Slovan Bratislava</a></h3><p>Dec 9, 2026 · 12:45 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915367/real-madrid-arsenal" target="_blank" rel="noopener noreferrer">Real Madrid at Arsenal</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915368/internazionale-borussia-dortmund" target="_blank" rel="noopener noreferrer">Internazionale at Borussia Dortmund</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915281/fenerbahce-lask-linz" target="_blank" rel="noopener noreferrer">Fenerbahce at LASK Linz</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915370/bodoglimt-lens" target="_blank" rel="noopener noreferrer">Bodo/Glimt at Lens</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915369/fc-porto-liverpool" target="_blank" rel="noopener noreferrer">FC Porto at Liverpool</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915366/atletico-madrid-psv-eindhoven" target="_blank" rel="noopener noreferrer">Atlético Madrid at PSV Eindhoven</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article><article class="card"><p class="eyebrow">UEFA Champions League</p><h3><a class="story-link" href="https://www.espn.com/soccer/match/_/gameId/401915365/lille-vfb-stuttgart" target="_blank" rel="noopener noreferrer">Lille at VfB Stuttgart</a></h3><p>Dec 9, 2026 · 3:00 PM ET</p></article></div></details></section></div>
+        </section>
+        <section>
+          <div class="section-heading"><div><p class="eyebrow">WATCHLIST</p><h2>Markets</h2></div></div>
+          <div class="ticker-grid"><article class="ticker"><div class="ticker-top"><div><strong>SPY</strong><span>S&amp;P 500 ETF</span></div><div class="price">739.18<span class="up">+0.04%</span></div></div><svg class="sparkline down" viewBox="0 0 240 52" role="img" aria-label="SPY six-month trend, -2.4 percent" preserveAspectRatio="none"><polyline points="0.0,14.6 3.8,23.5 7.6,30.3 11.4,22.3 15.2,18.0 19.0,19.8 22.9,26.3 26.7,25.9 30.5,22.6 34.3,20.3 38.1,17.5 41.9,20.4 45.7,15.7 49.5,17.3 53.3,17.8 57.1,22.1 61.0,19.4 64.8,23.7 68.6,22.7 72.4,22.3 76.2,14.4 80.0,8.4 83.8,6.6 87.6,8.0 91.4,4.3 95.2,6.9 99.0,8.7 102.9,10.4 106.7,10.3 110.5,7.7 114.3,9.7 118.1,10.6 121.9,8.2 125.7,12.0 129.5,11.1 133.3,14.5 137.1,11.9 141.0,6.5 144.8,9.3 148.6,7.6 152.4,11.1 156.2,11.2 160.0,5.9 163.8,4.7 167.6,4.0 171.4,4.3 175.2,7.4 179.0,10.0 182.9,6.7 186.7,13.2 190.5,8.4 194.3,8.6 198.1,17.1 201.9,9.8 205.7,25.5 209.5,18.2 213.3,14.6 217.1,23.1 221.0,28.0 224.8,48.0 228.6,33.6 232.4,28.9 236.2,23.6 240.0,23.5"/></svg><span class="market-period down">6M -2.4%</span></article><article class="ticker"><div class="ticker-top"><div><strong>QQQ</strong><span>Nasdaq 100 ETF</span></div><div class="price">672.16<span class="up">+0.89%</span></div></div><svg class="sparkline down" viewBox="0 0 240 52" role="img" aria-label="QQQ six-month trend, -9.2 percent" preserveAspectRatio="none"><polyline points="0.0,9.0 3.8,16.3 7.6,22.9 11.4,14.7 15.2,12.2 19.0,9.0 22.9,17.0 26.7,16.2 30.5,13.9 34.3,13.6 38.1,14.3 41.9,17.6 45.7,13.5 49.5,15.2 53.3,19.3 57.1,22.2 61.0,19.4 64.8,25.7 68.6,28.2 72.4,25.9 76.2,21.0 80.0,15.9 83.8,14.2 87.6,15.6 91.4,11.6 95.2,12.2 99.0,16.3 102.9,17.1 106.7,17.9 110.5,14.8 114.3,16.1 118.1,18.3 121.9,15.4 125.7,16.2 129.5,16.6 133.3,19.7 137.1,16.0 141.0,8.8 144.8,8.9 148.6,7.9 152.4,9.8 156.2,8.6 160.0,4.5 163.8,4.0 167.6,5.9 171.4,8.2 175.2,12.8 179.0,15.6 182.9,13.6 186.7,19.7 190.5,14.8 194.3,16.5 198.1,26.6 201.9,23.4 205.7,34.0 209.5,28.5 213.3,24.5 217.1,32.3 221.0,33.0 224.8,48.0 228.6,39.3 232.4,35.5 236.2,29.9 240.0,29.2"/></svg><span class="market-period down">6M -9.2%</span></article><article class="ticker"><div class="ticker-top"><div><strong>DIA</strong><span>Dow ETF</span></div><div class="price">511.73<span class="down">-0.17%</span></div></div><svg class="sparkline down" viewBox="0 0 240 52" role="img" aria-label="DIA six-month trend, -1.0 percent" preserveAspectRatio="none"><polyline points="0.0,22.6 3.8,28.2 7.6,34.3 11.4,25.2 15.2,19.2 19.0,23.5 22.9,22.7 26.7,20.8 30.5,19.1 34.3,18.5 38.1,13.1 41.9,18.3 45.7,16.1 49.5,16.9 53.3,16.8 57.1,21.7 61.0,19.2 64.8,21.1 68.6,15.3 72.4,19.2 76.2,12.3 80.0,4.0 83.8,6.3 87.6,7.9 91.4,7.5 95.2,10.1 99.0,10.1 102.9,11.5 106.7,9.4 110.5,9.4 114.3,12.0 118.1,12.7 121.9,10.2 125.7,17.4 129.5,16.1 133.3,19.4 137.1,21.4 141.0,20.4 144.8,24.3 148.6,22.0 152.4,25.3 156.2,28.4 160.0,25.9 163.8,26.7 167.6,23.0 171.4,23.0 175.2,19.4 179.0,21.0 182.9,14.8 186.7,19.3 190.5,17.9 194.3,18.3 198.1,20.7 201.9,10.9 205.7,25.8 209.5,19.0 213.3,18.5 217.1,23.3 221.0,33.3 224.8,48.0 228.6,34.7 232.4,29.1 236.2,28.0 240.0,26.2"/></svg><span class="market-period down">6M -1.0%</span></article><article class="ticker"><div class="ticker-top"><div><strong>IWM</strong><span>Russell 2000 ETF</span></div><div class="price">276.71<span class="down">-0.09%</span></div></div><svg class="sparkline down" viewBox="0 0 240 52" role="img" aria-label="IWM six-month trend, -5.2 percent" preserveAspectRatio="none"><polyline points="0.0,15.2 3.8,22.5 7.6,24.4 11.4,14.3 15.2,15.1 19.0,11.9 22.9,12.1 26.7,8.8 30.5,8.7 34.3,8.4 38.1,8.8 41.9,13.8 45.7,11.5 49.5,12.9 53.3,11.9 57.1,14.9 61.0,13.5 64.8,16.0 68.6,13.9 72.4,14.6 76.2,11.3 80.0,8.0 83.8,6.3 87.6,6.8 91.4,4.5 95.2,4.0 99.0,6.2 102.9,7.8 106.7,8.5 110.5,7.9 114.3,13.4 118.1,13.3 121.9,11.5 125.7,16.4 129.5,18.1 133.3,21.5 137.1,21.3 141.0,21.1 144.8,24.5 148.6,24.5 152.4,27.2 156.2,27.2 160.0,23.2 163.8,28.4 167.6,27.3 171.4,29.4 175.2,30.9 179.0,34.4 182.9,29.6 186.7,30.3 190.5,26.1 194.3,22.6 198.1,27.1 201.9,22.6 205.7,32.2 209.5,25.8 213.3,27.8 217.1,32.9 221.0,35.5 224.8,48.0 228.6,38.2 232.4,32.1 236.2,30.5 240.0,29.4"/></svg><span class="market-period down">6M -5.2%</span></article><article class="ticker"><div class="ticker-top"><div><strong>BTC-USD</strong><span>Bitcoin</span></div><div class="price">52171.93<span class="down">-1.12%</span></div></div><svg class="sparkline down" viewBox="0 0 240 52" role="img" aria-label="BTC-USD six-month trend, -18.2 percent" preserveAspectRatio="none"><polyline points="0.0,33.1 3.8,33.8 7.6,36.1 11.4,32.3 15.2,30.8 19.0,33.4 22.9,33.8 26.7,36.7 30.5,38.0 34.3,39.8 38.1,34.7 41.9,32.8 45.7,33.9 49.5,33.1 53.3,31.9 57.1,31.8 61.0,31.3 64.8,31.5 68.6,31.1 72.4,32.9 76.2,34.4 80.0,32.8 83.8,31.7 87.6,32.9 91.4,33.6 95.2,34.3 99.0,26.1 102.9,14.4 106.7,13.6 110.5,12.0 114.3,15.3 118.1,15.8 121.9,12.5 125.7,14.3 129.5,15.9 133.3,14.7 137.1,16.9 141.0,10.7 144.8,4.4 148.6,7.1 152.4,7.8 156.2,6.1 160.0,4.0 163.8,8.1 167.6,8.6 171.4,8.3 175.2,10.4 179.0,9.9 182.9,7.2 186.7,11.3 190.5,11.3 194.3,15.9 198.1,16.6 201.9,17.5 205.7,19.3 209.5,20.1 213.3,32.7 217.1,31.7 221.0,35.5 224.8,36.5 228.6,37.5 232.4,38.8 236.2,38.4 240.0,48.0"/></svg><span class="market-period down">6M -18.2%</span></article><article class="ticker"><div class="ticker-top"><div><strong>NVDA</strong><span>Nvidia</span></div><div class="price">150.57<span class="down">-0.76%</span></div></div><svg class="sparkline down" viewBox="0 0 240 52" role="img" aria-label="NVDA six-month trend, -31.1 percent" preserveAspectRatio="none"><polyline points="0.0,11.9 3.8,15.7 7.6,18.9 11.4,17.1 15.2,16.2 19.0,14.9 22.9,19.1 26.7,20.8 30.5,21.0 34.3,20.0 38.1,20.8 41.9,17.5 45.7,14.8 49.5,14.5 53.3,16.2 57.1,17.8 61.0,14.4 64.8,16.4 68.6,20.3 72.4,21.0 76.2,16.5 80.0,11.6 83.8,9.8 87.6,12.3 91.4,9.3 95.2,9.4 99.0,12.3 102.9,13.4 106.7,14.0 110.5,8.2 114.3,11.0 118.1,9.6 121.9,7.3 125.7,9.9 129.5,12.0 133.3,14.4 137.1,11.6 141.0,8.5 144.8,9.2 148.6,9.4 152.4,8.5 156.2,7.1 160.0,4.0 163.8,4.6 167.6,7.7 171.4,8.0 175.2,12.4 179.0,12.5 182.9,10.6 186.7,14.8 190.5,12.1 194.3,13.8 198.1,18.3 201.9,19.0 205.7,24.3 209.5,31.2 213.3,32.2 217.1,36.1 221.0,38.1 224.8,48.0 228.6,36.4 232.4,38.3 236.2,35.9 240.0,38.3"/></svg><span class="market-period down">6M -31.1%</span></article></div>
+        </section>
+        <section>
+          <div class="section-heading"><div><p class="eyebrow">SINCE YESTERDAY</p><h2>What changed</h2></div></div>
+          <div class="story-list">
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Dec 3, 2026 · 5:44 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPR09OWnRZMHFsVHBfb3M4Z2lnb0d0bkhXYmNzcUlWYndlZlQ2alhCUjlYT25wN3VKNW5URHRVWVVGUnpKMk00T2MtVkdsSHJrQmE0YXR4cmVpWFVGNkFpTkNIenFtelh5cWNEck1zRl84UHlOMFA5NDhpLWNuLXRkODBLTE5ndnBOa2dOSjVyY2lpX3RIakNuMzVjTVJsOHg1?oc=5" target="_blank" rel="noopener noreferrer">Lots hit market in shadow of MARTA station, growing neighborhood - Urbanize Atlanta <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Lots hit market in shadow of MARTA station, growing neighborhood Urbanize Atlanta</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta Georgia local news&quot; - Google News · Dec 3, 2026 · 3:30 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNRDhiY0lVMDhuNTZVS0ZZeXFhWW1UTGxVZVRpYnVHa0JZV3Bxc2lHMWFiU0RPdzNwdk83bnBCdHZWSUp3Q2pIelE1QkJqdWszMlFxTVhzS2Z5NW9PWnJ1SVd3OVVPbGdPRDlqcEdHS210OVEyU1kxb1FlS0tIUzdNTGRWU3FCNmt4N2FGUDFHajRCN2hIZldXMmlZTkR0OTlKVlRUc3ZyZU5sNXc3SUhjZ2V4WTdsUTBhMGVNQjJTMA?oc=5" target="_blank" rel="noopener noreferrer">Man, woman killed in suspected murder-suicide identified, DeKalb County police say - Atlanta News First <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Man, woman killed in suspected murder-suicide identified, DeKalb County police say Atlanta News First</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">US Top News and Analysis · Dec 4, 2026 · 7:26 AM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html" target="_blank" rel="noopener noreferrer">Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;AI technology news&quot; - Google News · Dec 4, 2026 · 7:00 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5pclZjVk1LUXR2eWdMRi1YSThtZTY3eWIwS0RaNFNUcTBDY1ZXYXpJWHhyMXV4aXdQUmhzUm91OHhJX3k5czcya1dQWGktRUkxdU1jbDBEQ1QzSm9YVFcwZzlJSXBpa1gwUFh4LWhBQWZZOXo2ZnNUTw?oc=5" target="_blank" rel="noopener noreferrer">The AI Race America Needs to Win - Time Magazine <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>The AI Race America Needs to Win Time Magazine</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">NYT &gt; Top Stories · Dec 4, 2026 · 7:12 AM ET</p>
+          <h4><a class="story-link" href="https://www.nytimes.com/2026/12/04/business/alice-huang-husband-nvidia.html" target="_blank" rel="noopener noreferrer">Scams, Lawsuits and Data Centers: The Man Married to Alice Huang <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Kang Wei spent two decades operating in the gray zone of Chinese finance. He emerged from failed deals and fraud accusations to build the data centers at the heart of the Nvidia spy saga.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Dec 3, 2026 · 4:16 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPejJBTzhqbEl0MWtxNW95aTh4YnpRUE1tRHJFejVIalhrN3BhZWhpckphcW9HaWh4WW4wYXdQOXRxS1pqaXJwRVhTblZXUUJsNWswdTc5YUtodndrbEl5eDhyUVpiMGVDZnBTdnJXWEtickZBcWFqWUpicWdlUTN0SEd5eXk5U3NzZUh3?oc=5" target="_blank" rel="noopener noreferrer">What to know about MARTA, weather, security for Atlanta&#x27;s busy sports weekend - The Atlanta Journal-Constitution <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>What to know about MARTA, weather, security for Atlanta&#x27;s busy sports weekend The Atlanta Journal-Constitution</p>
+        </div>
+      </article>
+    </div>
+        </section>
+        <section>
+          <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>News worth opening</h2></div></div>
+          <div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="traffic_commute">Traffic &amp; commute</button><button class="filter" data-filter="local_news">Atlanta &amp; Georgia</button><button class="filter" data-filter="market_news">Market news</button><button class="filter" data-filter="tech_ai">Technology &amp; AI</button><button class="filter" data-filter="general_news">Top news</button></div>
+          <div id="news-sections"><details class="news-group" data-section="traffic_commute"><summary><span>Traffic &amp; commute</span><span class="story-count">6 stories</span></summary><div class="story-list">
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Dec 3, 2026 · 5:44 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPR09OWnRZMHFsVHBfb3M4Z2lnb0d0bkhXYmNzcUlWYndlZlQ2alhCUjlYT25wN3VKNW5URHRVWVVGUnpKMk00T2MtVkdsSHJrQmE0YXR4cmVpWFVGNkFpTkNIenFtelh5cWNEck1zRl84UHlOMFA5NDhpLWNuLXRkODBLTE5ndnBOa2dOSjVyY2lpX3RIakNuMzVjTVJsOHg1?oc=5" target="_blank" rel="noopener noreferrer">Lots hit market in shadow of MARTA station, growing neighborhood - Urbanize Atlanta <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Lots hit market in shadow of MARTA station, growing neighborhood Urbanize Atlanta</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Dec 3, 2026 · 4:16 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPejJBTzhqbEl0MWtxNW95aTh4YnpRUE1tRHJFejVIalhrN3BhZWhpckphcW9HaWh4WW4wYXdQOXRxS1pqaXJwRVhTblZXUUJsNWswdTc5YUtodndrbEl5eDhyUVpiMGVDZnBTdnJXWEtickZBcWFqWUpicWdlUTN0SEd5eXk5U3NzZUh3?oc=5" target="_blank" rel="noopener noreferrer">What to know about MARTA, weather, security for Atlanta&#x27;s busy sports weekend - The Atlanta Journal-Constitution <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>What to know about MARTA, weather, security for Atlanta&#x27;s busy sports weekend The Atlanta Journal-Constitution</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta weather alert OR road closure&quot; - Google News · Oct 9, 2026 · 3:00 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNFc4aGt6TURBSlNGd1RJTGhpSjVGWkJOczc3VmdiU2lxbHJrNkxjOVFvV1lpNkRJNjJ5SExTYVVEbGZwQ0xLYkp3TmprSWRRejY0OWhvWXlSZ3RZSlFJQXdQTnZXZjFnOWYxQV9scE5oV0RfZmNCVjlBNk43ZVpjQzl3T1Z5c3lvR1E3UnlZUF9wa1U2WnpYYkRCTWNfY3B4TjB0eElQX1VhM2YyeFpseFk0TTJlNGxJTE1YcURzdmVLZi11WDNmbFZyX0J5bEdkT25zdzBwLVBRTkRObks4?oc=5" target="_blank" rel="noopener noreferrer">City of Atlanta Police Department. . Your safety, our priority. 💙 Rain or shine, we want everyone to be safe! Atlanta, join us as we share important safety tips for the upcoming inclement weather and weekend events throughout this informational video. We want everyone to stay aware, alert, and safe of weather. Drive cautiously if you absolutely have to leave your house, and let’s look out for one another. #ATLGAPD #WeekendSafety #WeatherSafety - Facebook <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>City of Atlanta Police Department. . Your safety, our priority. 💙 Rain or shine, we want everyone to be safe! Atlanta, join us as we share important safety tips for the upcoming inclement weather and weekend events throughout this informational video. We wa…</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Dec 3, 2026 · 4:59 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMi3gVBVV95cUxQcWdxVEhDNXZUWjJMbllMYlVIMm1JNTVlSENzTGdkUFVNS3VDOUZzUGZpX0pMeTRiNTh1bGtwVUhvZV9wWHozT09XdkV1Z0ZVbElrVlVsWEZ2Z2RrRjNGdGhDell2SUFITnVNMVIwRmdJbl9NYklTLWcyRGRMUllmX0hTNHJJUlFaVV8wb0podnJCRW43NXY2UXJKSktfU3JGZUNRczRvRWZQc1hxa0c3bE1ZSlVtQTZMQUVEclVCeXFpSm8xVkJ2ZjMwZU1kdVktZkM4eDd1SnZ4T09XWWJNOUJtRFFjWkVZYUNLMDFLN3BrMmQ3QThMcUtGVFg1alFFX2hFLTJwcFRvcTJjcGwzd2ZtSTFQdnRHbnkwSjBfTkdkVWNScE5QaVE0VnBUMC13Z2lJTmV3Uno0MWRjbGZhVjFlSEgyMVFmYmQ5TkRtMDVxNVh2eENfLXlSMGVaMF8xZEpwMW5wTDhvM3FsZFBaUExwS0hHU2ZtNmZSbmI5bjNBRFhBZHRsWmY0RlQyTGpZVmxzRFRXeDRWTmdyWTdpYmVMUWh6cGRaYVcyamNSVmtaQjBkREY4UjhlTGlrMTd4cC16bTNLanVSbFhac2lleGpydm13ekRYcHFfSFUxWERzbjBtVkVNNFhoNmc2VTNWcTZkM2l4MUpGbzN4YlJPTW5IWk1mR2tqd2JtT0syTDhkWm01VVFZUXNadXBDTFRpVWtHOWVzc3FDT0RVbUdPeHRvSWtTbGduMTlFUHk3M3dhU05nanh5OTY4bFhLNlV2dVlDMlg5cEFxTEJPem9rb3JJYUZRTEdHZGV6X3dHR2tyQUc2Zy1MaHA2SkEwQ2pHVThCT3A3RGpQdU5wUTNpWEFMaVRJMzZVS0Vrc3VjY3luRnRZVDBBZnlpQndlSlc1ejB4MFJBQVA3bVlGWnRVc1AzY1RUYTYtbXNlemhyZ3BzS1BnVDdwMTFDa2Z0QQ?oc=5" target="_blank" rel="noopener noreferrer">WSBTV Atlanta News, Weather, Traffic and Sports – WSB-TV Channel 2 - Atlanta - WSB-TV <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>WSBTV Atlanta News, Weather, Traffic and Sports – WSB-TV Channel 2 - Atlanta WSB-TV</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Nov 29, 2026 · 5:58 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQRlJUQXdTZC05enh1MzM5U1Z0bjFadVI0QUNabjZsY0k1b2ZKSmxGMzdBQzA1RmhQU05fUGZSX0hEOHBfSEljR0VyNEdYUGhValBSOWpfSWJJOWRuczBUSjdLWExBQTFvZ1Y4bmM5X2JOSi1JRU5hOWZ0Z1JFWEwxT1RJQ1AybTdoZDItbUlBZGxTalVieUM1M1ZnNA?oc=5" target="_blank" rel="noopener noreferrer">Suspect, officer injured in shooting at Arts Center MARTA station - Atlanta News First <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Suspect, officer injured in shooting at Arts Center MARTA station Atlanta News First</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta traffic OR MARTA OR GDOT&quot; - Google News · Nov 29, 2026 · 5:48 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOU1prTWpUS1IxOFpER1BtRGpJZW5pdHZYQWttY1NLdm8yM2Y0TmRsZlBwck9zMk9lT29kZlRLQXdXSGxGRU5fYm0tZDlxSWpPYTFsb3M3QVlrbTdGZ0ZGODJOV1NxeVZvOEdMdnJrLVBWVUF4cGRsUXJsMTJsUWxDaVFxRjY3VE15WWhTSjljOGx6cHVydnd2YTZR?oc=5" target="_blank" rel="noopener noreferrer">MARTA officer released from hospital after Arts Center Station shooting - FOX 5 Atlanta <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>MARTA officer released from hospital after Arts Center Station shooting FOX 5 Atlanta</p>
+        </div>
+      </article>
+    </div></details><details class="news-group" data-section="local_news"><summary><span>Atlanta &amp; Georgia</span><span class="story-count">6 stories</span></summary><div class="story-list">
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta Georgia local news&quot; - Google News · Dec 3, 2026 · 3:30 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNRDhiY0lVMDhuNTZVS0ZZeXFhWW1UTGxVZVRpYnVHa0JZV3Bxc2lHMWFiU0RPdzNwdk83bnBCdHZWSUp3Q2pIelE1QkJqdWszMlFxTVhzS2Z5NW9PWnJ1SVd3OVVPbGdPRDlqcEdHS210OVEyU1kxb1FlS0tIUzdNTGRWU3FCNmt4N2FGUDFHajRCN2hIZldXMmlZTkR0OTlKVlRUc3ZyZU5sNXc3SUhjZ2V4WTdsUTBhMGVNQjJTMA?oc=5" target="_blank" rel="noopener noreferrer">Man, woman killed in suspected murder-suicide identified, DeKalb County police say - Atlanta News First <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Man, woman killed in suspected murder-suicide identified, DeKalb County police say Atlanta News First</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta Georgia local news&quot; - Google News · Dec 3, 2026 · 1:27 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1LeUl2YTJpci1hWVFFT3pCLWxaNmVOV2trRC0zQ0REX1VRNGlIN1kyVmJETGtlN01pcEgzVkRBRXFWSlozVlBDQ3UzSlY4dGJRamc?oc=5" target="_blank" rel="noopener noreferrer">ATLANTA, Ga. (Atlanta News First) - Police are investigating after a man was shot and killed in unincorporated Decatur on Wednesday night. At around 9:45 p.m., officers were called to the 1900 block of Austin Drive, where they found a man dead in the road. - Instagram <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>ATLANTA, Ga. (Atlanta News First) - Police are investigating after a man was shot and killed in unincorporated Decatur on Wednesday night. At around 9:45 p.m., officers were called to the 1900 block of Austin Drive, where they found a man dead in the road.…</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta Georgia local news&quot; - Google News · Dec 3, 2026 · 10:26 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPR011RDJTbVUzRjh3QmVtcGVTaGszbVY2NU1Pc3Z6dUhvZEgtWFpHMHRCUzlfSjEzMmhfLTFmLW5WTmpyb2M1VFA0S2RVQWx0MnNQd1N1MHhPekZLRmZDNTBrV293aktpVXRJQXVpdnhmTUczU0w0S0k4Q3RnZHVBM3hYVE5aRm1WcWJDV2t3?oc=5" target="_blank" rel="noopener noreferrer">Georgia tight end Lawson Luckie named to 2026 SEC football community service team - Rough Draft Atlanta <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Georgia tight end Lawson Luckie named to 2026 SEC football community service team Rough Draft Atlanta</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta Georgia local news&quot; - Google News · Dec 2, 2026 · 11:57 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMingFBVV95cUxNbHRtYkxQeW5MUUw1M3lVa3BEWjlZOUF5RTkyUDY4bUlWU2pPVXp3Z1NkVlJtWkp0bGFTZkxjSWd3V1pxX0w4Qm9ZYUE3VlpGMUQ0VEdjd2ktalNGcXlKQVBWanRHeEtseGxKUGk3ZWdrcFN4NE1ac3l3dmY4UUU3cEdpYWxZZ21meFNWMW9DcXlETFQ4VUkxMEFwQUZ2QdIBswFBVV95cUxOaWdsZDdZckV6UTc3SG9kcmJ1VGNhQ080MFpPdjFuZkdYNEVfOFpYbTAwYldRNkNQSWw5MjJCTDZCc0o1aW82cWNXTTlzckROdUxCZFBlS1BTQWdWSmNTd0pkTHczbmNXX2J6dkdBRHVQWEZ6V2h3VEtqb0JfOFZLRlBKS1huYkpkREpSNnpUbGFPLXRMT0E1MFVMSkZ3Zm9xcW1PRXI1T2JBSG9EdmpxYXVNUQ?oc=5" target="_blank" rel="noopener noreferrer">Flash Flooding Possible Amid 2 Active Storms In GA: Latest Forecast - Patch <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Flash Flooding Possible Amid 2 Active Storms In GA: Latest Forecast Patch</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Georgia state government Atlanta&quot; - Google News · Dec 1, 2026 · 5:41 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPT293SDBmNm0zT3hZU3NoTXdIS0lyYmhyQ083cTYtWWVEcm1SQmJkVmF3cmFFWE1Wb3hnQ211N1cxT0J0WEhCZm1vRGdER3ZSUkRFS3JKRndEYi1FRkM4d0VtN092Vzc4ZEswWWd1NHRMaEpBT0Y3X0o0MnF3VjAtcl94TFk1V0NhSExOX1ItX2JiOEgySHU0ZklGVHVqSWkzUFR6eTdZVkM5Y2p5YWY5UXNJRnJucWZ0ekxURzBQWjZGaEJyRURBS2lDWFJkTDDSAeMBQVVfeXFMTlg2WHp3aFZJNXdERWxISGR5eFZXRGlva1d4UzJieWFiNmhSYzhUY0hlc00xZUtNTEpTT0JuZE1qMzZ0LWp3b2swOGZQcjVlZGhfTDB2SXVNSWVXa0RKUHd0aHdwemJMQU93aEdWUE9LUHlLdUg5RzNBb3U1Y19QWWtsRk9LeUIxVDVpR1d1ckdnWHNKSEtWT2VhU1NIM1QtbUpUelpVS3BxWHBtWVlTSm53NUxFOFdSejFwN2dYTURoVG9RRTdUTG93SFhsX3NDS3pSdmJ0NHRaQWw1bUZyQWpYVWM?oc=5" target="_blank" rel="noopener noreferrer">Gov. Kemp says Gov.-elect Bottoms should prepare for ‘divided government’ - WSB-TV <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Gov. Kemp says Gov.-elect Bottoms should prepare for ‘divided government’ WSB-TV</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;Atlanta Georgia local news&quot; - Google News · Dec 3, 2026 · 4:59 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMi3gVBVV95cUxQcWdxVEhDNXZUWjJMbllMYlVIMm1JNTVlSENzTGdkUFVNS3VDOUZzUGZpX0pMeTRiNTh1bGtwVUhvZV9wWHozT09XdkV1Z0ZVbElrVlVsWEZ2Z2RrRjNGdGhDell2SUFITnVNMVIwRmdJbl9NYklTLWcyRGRMUllmX0hTNHJJUlFaVV8wb0podnJCRW43NXY2UXJKSktfU3JGZUNRczRvRWZQc1hxa0c3bE1ZSlVtQTZMQUVEclVCeXFpSm8xVkJ2ZjMwZU1kdVktZkM4eDd1SnZ4T09XWWJNOUJtRFFjWkVZYUNLMDFLN3BrMmQ3QThMcUtGVFg1alFFX2hFLTJwcFRvcTJjcGwzd2ZtSTFQdnRHbnkwSjBfTkdkVWNScE5QaVE0VnBUMC13Z2lJTmV3Uno0MWRjbGZhVjFlSEgyMVFmYmQ5TkRtMDVxNVh2eENfLXlSMGVaMF8xZEpwMW5wTDhvM3FsZFBaUExwS0hHU2ZtNmZSbmI5bjNBRFhBZHRsWmY0RlQyTGpZVmxzRFRXeDRWTmdyWTdpYmVMUWh6cGRaYVcyamNSVmtaQjBkREY4UjhlTGlrMTd4cC16bTNLanVSbFhac2lleGpydm13ekRYcHFfSFUxWERzbjBtVkVNNFhoNmc2VTNWcTZkM2l4MUpGbzN4YlJPTW5IWk1mR2tqd2JtT0syTDhkWm01VVFZUXNadXBDTFRpVWtHOWVzc3FDT0RVbUdPeHRvSWtTbGduMTlFUHk3M3dhU05nanh5OTY4bFhLNlV2dVlDMlg5cEFxTEJPem9rb3JJYUZRTEdHZGV6X3dHR2tyQUc2Zy1MaHA2SkEwQ2pHVThCT3A3RGpQdU5wUTNpWEFMaVRJMzZVS0Vrc3VjY3luRnRZVDBBZnlpQndlSlc1ejB4MFJBQVA3bVlGWnRVc1AzY1RUYTYtbXNlemhyZ3BzS1BnVDdwMTFDa2Z0QQ?oc=5" target="_blank" rel="noopener noreferrer">WSBTV Atlanta News, Weather, Traffic and Sports – WSB-TV Channel 2 - Atlanta - WSB-TV <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>WSBTV Atlanta News, Weather, Traffic and Sports – WSB-TV Channel 2 - Atlanta WSB-TV</p>
+        </div>
+      </article>
+    </div></details><details class="news-group" data-section="market_news"><summary><span>Market news</span><span class="story-count">6 stories</span></summary><div class="story-list">
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">US Top News and Analysis · Dec 4, 2026 · 7:26 AM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html" target="_blank" rel="noopener noreferrer">Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">US Top News and Analysis · Dec 4, 2026 · 7:04 AM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html" target="_blank" rel="noopener noreferrer">Bitcoin flirts with breaking $50,000 mark after &#x27;largest capitulation&#x27; ever <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Bitcoin saw its &quot;largest capitulation day ever,&quot; on Thursday, according to data platform Glassnode, with holders realizing $4 billion in losses.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">US Top News and Analysis · Dec 4, 2026 · 6:57 AM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/04/formula-1-team-valuations-2026-ferrari-leads-at-10-billion.html" target="_blank" rel="noopener noreferrer">CNBC’s Official Formula 1 Team Valuations 2026: Ferrari leads the pack at $10 billion, average team worth $5.4 billion <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>CNBC’s 2026 Formula 1 team valuations rank Ferrari first at $10 billion, with the sport’s 11 teams averaging $5.4 billion.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">US Top News and Analysis · Dec 4, 2026 · 6:52 AM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html" target="_blank" rel="noopener noreferrer">Bitcoin sell-off tests Trump Media’s new $200 million loan <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Bitcoin&#x27;s plunge exposed a risk in Trump Media&#x27;s newly refinanced debt, where one of the lenders could liquidate the bitcoin backing a $200 million loan.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">Business News · Dec 3, 2026 · 9:13 PM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html" target="_blank" rel="noopener noreferrer">Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4.6M loan <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Foundation CEO Sankaet Pathak fired co-founder Mike LeBlanc after LeBlanc pressed him to repay a $4.6 million loan the startup made to Pathak, sources told CNBC.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">Business News · Dec 3, 2026 · 6:08 PM ET</p>
+          <h4><a class="story-link" href="https://www.cnbc.com/2026/12/03/youtube-oscars-rights-deal.html" target="_blank" rel="noopener noreferrer">YouTube to pay $415 million to air the Oscars in a multiyear deal <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>YouTube will pay the Academy of Motion Picture Arts and Sciences a lower yearly average than what Disney currently pays for the awards show media rights.</p>
+        </div>
+      </article>
+    </div></details><details class="news-group" data-section="tech_ai"><summary><span>Technology &amp; AI</span><span class="story-count">6 stories</span></summary><div class="story-list">
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;AI technology news&quot; - Google News · Dec 4, 2026 · 7:00 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5pclZjVk1LUXR2eWdMRi1YSThtZTY3eWIwS0RaNFNUcTBDY1ZXYXpJWHhyMXV4aXdQUmhzUm91OHhJX3k5czcya1dQWGktRUkxdU1jbDBEQ1QzSm9YVFcwZzlJSXBpa1gwUFh4LWhBQWZZOXo2ZnNUTw?oc=5" target="_blank" rel="noopener noreferrer">The AI Race America Needs to Win - Time Magazine <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>The AI Race America Needs to Win Time Magazine</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;AI technology news&quot; - Google News · Dec 4, 2026 · 5:09 AM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE11cHUyTVNrUjJLQ1N2c241LXZIZmFMSDBnR0NQd1lhc2s0UXZkanJ5Y0gzR1BDNHYteGdxVl9SMEtpemN1MFY2UkFybVotbUdsS2dNY1h1Z2l0aXc?oc=5" target="_blank" rel="noopener noreferrer">Bitcoin hits two-year low over AI encryption fears - BBC <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Bitcoin hits two-year low over AI encryption fears BBC</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">TechCrunch · Dec 4, 2026 · 3:50 AM ET</p>
+          <h4><a class="story-link" href="https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus/" target="_blank" rel="noopener noreferrer">A former textile factory in Lithuania aims to become Europe’s largest tech campus <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Tech Zity Vilnius, a tech campus that has ambitions to become Europe’s largest, officially opened its doors as Lithuania&#x27;s burgeoning tech scene is scaling up.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">&quot;AI technology news&quot; - Google News · Dec 3, 2026 · 8:31 PM ET</p>
+          <h4><a class="story-link" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxQOGZzYmdnckFCalFGY2VzcTF6Wk1seEJPSWxXVUdPVHdYTUlJYjZmRWdCbnFiQ1BaWDBha09YUHlvVElVTWdQbU0wVzFrN3E4TzBZU3VwbXpQdlpoS0lJNi1DUFdtNVlYUUVnSWltZmVqam5pU2ljMUs2MWlaTTFmX1BYdloySkJmUUI3SFRGV0ZvTXBGNjdqVl9yY3l5QkdqN0pzNEowaDVxbTFtOHRKUDBYQTNwVmQtNUt4b2VHODE4SktjRy1FbVU0WS1RQQ?oc=5" target="_blank" rel="noopener noreferrer">NSA and Big Tech sound alarm over AI threat to encryption - Reuters <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>NSA and Big Tech sound alarm over AI threat to encryption ReutersTech companies issue urgent call for advanced security over AI threat BBCAmazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns The New York Times</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">TechCrunch · Dec 3, 2026 · 7:38 PM ET</p>
+          <h4><a class="story-link" href="https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/" target="_blank" rel="noopener noreferrer">T. Rowe Price raises $880M for late-stage startups <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>T. Rowe Price, the 89-year-old firm best known for mutual funds, just raised about $880 million to buy into big startups like Anthropic and Databricks before they go public.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">TechCrunch · Dec 3, 2026 · 7:35 PM ET</p>
+          <h4><a class="story-link" href="https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/" target="_blank" rel="noopener noreferrer">Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.</p>
+        </div>
+      </article>
+    </div></details><details class="news-group" data-section="general_news"><summary><span>Top news</span><span class="story-count">6 stories</span></summary><div class="story-list">
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">NYT &gt; Top Stories · Dec 4, 2026 · 7:12 AM ET</p>
+          <h4><a class="story-link" href="https://www.nytimes.com/2026/12/04/business/alice-huang-husband-nvidia.html" target="_blank" rel="noopener noreferrer">Scams, Lawsuits and Data Centers: The Man Married to Alice Huang <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Kang Wei spent two decades operating in the gray zone of Chinese finance. He emerged from failed deals and fraud accusations to build the data centers at the heart of the Nvidia spy saga.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">NYT &gt; Top Stories · Dec 4, 2026 · 6:43 AM ET</p>
+          <h4><a class="story-link" href="https://www.nytimes.com/2026/12/03/us/politics/trump-maga-inc-midterm-elections-republican-party.html" target="_blank" rel="noopener noreferrer">Trump’s Super PAC Spent Nearly All Its Cash, $471 Million, on Midterm Losses <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>The president’s group, MAGA Inc., had just $3.5 million left as of late last month, new filings showed, as he enters the lame-duck phase of his second term.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">NYT &gt; Top Stories · Dec 4, 2026 · 5:04 AM ET</p>
+          <h4><a class="story-link" href="https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html" target="_blank" rel="noopener noreferrer">Nvidia’s Future Is One of Unrelenting Scrutiny <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Jensen Huang’s testimony did not satisfy lawmakers, who said they would keep focusing on his company’s role in national security.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">NYT &gt; Top Stories · Dec 4, 2026 · 5:04 AM ET</p>
+          <h4><a class="story-link" href="https://www.nytimes.com/2026/12/04/us/politics/midterm-elections-dark-money.html" target="_blank" rel="noopener noreferrer">Dark Money and Sly Tricks Were Everywhere in Final Days of Midterms <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>New filings revealed a surge of late money from shadowy groups tied to both parties, showing the increasingly opaque nature of spending on American elections.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">BBC News · Dec 4, 2026 · 2:16 AM ET</p>
+          <h4><a class="story-link" href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Jensen Huang says AI chips were smuggled into China in bruising Senate hearing <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.</p>
+        </div>
+      </article>
+    
+      <article class="story">
+        <div class="story-copy">
+          <p class="source">NPR Topics: News · Dec 4, 2026 · 7:00 AM ET</p>
+          <h4><a class="story-link" href="https://www.npr.org/sections/planet-money/2026/12/04/nx-s1-6064047/how-confidence-hurts-you-in-sports-betting" target="_blank" rel="noopener noreferrer">How confidence hurts you (in sports betting) <span class="link-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens original story in a new tab)</span></a></h4>
+          <p>Sports gamblers already think they&#x27;re making more money on average than they are. But a study shows this type of bet is particularly costly.</p>
+        </div>
+      </article>
+    </div></details></div>
+        </section>
+      </main>
+      <footer>Generated locally from your selected sources · <a href="latest.json">View source facts</a></footer>
+      <script>
+const filters=document.querySelectorAll('.filter');filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));button.classList.add('active');const wanted=button.dataset.filter;document.querySelectorAll('.news-group').forEach(group=>{const matches=wanted==='all'||group.dataset.section===wanted;group.hidden=!matches;if(wanted!=='all')group.open=matches})}));
+</script>
+    </body></html>
