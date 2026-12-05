@@ -9397,7 +9397,7 @@ window.ATL_DATA = {
       "conference": "Eastern Conference",
       "isAtlanta": true
     },
-    "generatedAt": "2026-12-04T05:00:07.872Z"
+    "generatedAt": "2026-12-05T05:00:07.511Z"
   },
   "seasonHistory": [
     {
