@@ -1,0 +1,37 @@
+# Morning Brief · 2026-12-07
+
+## One Thing To Know
+**[NVDA is down 6.36%](https://finance.yahoo.com/quote/NVDA/)** — Nvidia crossed your 2.0% movement threshold.
+
+## Right Now
+- **NVDA is down 6.36%** — Nvidia crossed your 2.0% movement threshold.
+- **BTC-USD is up 3.90%** — Bitcoin crossed your 2.0% movement threshold.
+
+## Weather
+- **Conyers**: This Afternoon · 65°F · Mostly Sunny; Tonight · 41°F · Mostly Clear
+- **Atlanta**: This Afternoon · 62°F · Partly Sunny; Tonight · 40°F · Mostly Clear
+
+## Sports & Events
+- **Atlanta Hawks**: Boston Celtics at Atlanta Hawks · Dec 8, 2026 · 7:00 PM ET
+- **Atlanta Hawks**: Atlanta Hawks at Portland Trail Blazers · Dec 12, 2026 · 10:00 PM ET
+- **Atlanta Falcons**: Atlanta Falcons at Cleveland Browns · Dec 13, 2026 · 1:00 PM ET
+- **Atlanta Hawks**: Atlanta Hawks at Phoenix Suns · Dec 14, 2026 · 9:00 PM ET
+- **UEFA Champions League**: Feyenoord Rotterdam at Viking FK · Dec 8, 2026 · 12:45 PM ET
+- **UEFA Champions League**: Sabah FK at Villarreal · Dec 8, 2026 · 12:45 PM ET
+
+## Market Watchlist
+- **SPY** 721.21 USD · -0.94%
+- **QQQ** 644.05 USD · -1.58%
+- **DIA** 505.09 USD · -0.49%
+- **IWM** 272.33 USD · -1.26%
+- **BTC-USD** 48218.11 USD · +3.90%
+- **NVDA** 129.98 USD · -6.36%
+
+## New Since Yesterday
+- [Storms moving across metro Atlanta after severe threat ends | Recap - 11Alive.com](https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTGpVZ3NSN0dtYVRfZlJTVnMyZl8xcUtvVVhtanp4MkVEWkNsRzdyVXFnaXJ5UHlyRGxrUEpWTmFJX214SzRBOVV1ZmpmN1JCQkc2c2pyUDJWdUx3Ri1LYURhZ3pULU1Ic1hCVnRvaUJ4TDdvZlllNDR0RjNYR2dkbGFCNmxUT0FJSGl4RGZTaVQwR3dDbEwtcERUSE9XbzhFODFGSXd3N1BrOTVvUnlZV2JqYnp0QWtLbTZERFdUdTdjbG5sSEVWeVJyaDZyMjZOb3I1ZGtwOFpuSk8zcGFQQU5VLVVZRmVaSU1XOXIzMGRGMGVr?oc=5) · "Atlanta weather alert OR road closure" - Google News
+- [Orange the World panel discusses fight against domestic violence in Georgia - Rough Draft Atlanta](https://news.google.com/rss/articles/CBMihAFBVV95cUxQNUNGSk9TQVpCQXNEYWZYUE11NUVKYkd5blgxRVc1X0RtMlVBQWExNEQzak5pdnQ5RnRmZ1EwMm5rOFZUMmlIQi1BQ0NjS09QWGtmWG9oY3hkei1qV0tPWFBhYkh0bnNNVWlJMGpOTllQNGxOSXVKZXFwQVpQdEcyR1FNWmo?oc=5) · "Atlanta Georgia local news" - Google News
+- [Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable, Bloomberg News reports - Reuters](https://news.google.com/rss/articles/CBMiwAFBVV95cUxOc3RJUlU5eUV5YkNyVmMxTUVyd2FYOUh4SE1IVXp1bm9RMlB0OHQxRFJjVG1tbU9hbXBLb1JQc3ZseVBzU2p2WThsR2s5bHlIM2xNSEZMeDBYaGhvT0RUV2Q2MTU1elByb1FaWVA2QlExN2hxWU1Fc2pwS0FYLUNCWG5uTHdlUk1nQ1FOT211UTFxYU5YOURMNE94aGp6NjAyZE1xeFM3NFFQck1Fb3d4T1lGUHRKTVVsMENLNktfckM?oc=5) · "AI technology news" - Google News
+- [Fact-Checking Trump’s Statements on Nvidia’s Chips, A.I. and Data Centers](https://www.nytimes.com/2026/12/05/us/politics/trump-fact-check-ai.html) · NYT > Top Stories
+- [Kalshi wants the Supreme Court to punt on sports prediction markets case](https://www.cnbc.com/2026/12/07/kalshi-wants-scotus-to-punt-on-sports-prediction-markets-case.html) · US Top News and Analysis
+
+[Open the full dashboard](https://dailybrief.connerjamison.com/) for every section, source link, and previous brief.
