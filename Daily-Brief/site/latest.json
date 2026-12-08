@@ -1,113 +1,113 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "general_news": [
     {
-      "link": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
-      "published_at": "2026-12-07T10:38:23-05:00",
+      "link": "https://www.npr.org/2026/12/08/g-s1-158048/up-first-newsltter-tiktok-trump-arch-scotus-nvra-kennedy-center-honors",
+      "published_at": "2026-12-08T06:57:52-05:00",
       "source": "NPR Topics: News",
       "source_feed": "https://feeds.npr.org/1001/rss.xml",
-      "summary": "A merger between the two companies would have consolidated Elon Musk's power over both.",
-      "title": "Tesla and SpaceX call off a merger \u2014 at least for now"
+      "summary": "The Supreme Court will hear a case focused on two provisions of Arizona's voting law. And, the White House said Trump's arch is expected to be funded with $300 million from a TikTok settlement.",
+      "title": "SCOTUS weighs voter registration case. And, Trump to use TikTok settlement for arch"
     },
     {
-      "link": "https://www.npr.org/2026/12/07/g-s1-156830/germany-afd-saxony-anhalt-ulrich-siegmund",
-      "published_at": "2026-12-07T10:38:13-05:00",
+      "link": "https://www.npr.org/2026/12/08/nx-s1-6065568/supreme-court-rnc-mi-familia-vota-republican",
+      "published_at": "2026-12-08T05:00:00-05:00",
       "source": "NPR Topics: News",
       "source_feed": "https://feeds.npr.org/1001/rss.xml",
-      "summary": "With the far-right Alternative for Germany's Ulrich Siegmund poised to become the first AfD state leader this week, immigrants, churches and others are mobilizing in opposition.",
-      "title": "As Germany's far-right AfD prepares to govern its first state, resistance is growing"
+      "summary": "A Supreme Court case out of Arizona is testing the limits of states' power to conduct mass purges of voter rolls and require U.S. citizenship documents when registering voters for federal elections.",
+      "title": "A Supreme Court case tests the limits of a state's power over voter registration"
     },
     {
-      "link": "https://www.npr.org/2026/12/07/g-s1-157819/malaysia-deports-1-450-myanmar-nationals-including-children-despite-safety-fears",
-      "published_at": "2026-12-07T08:51:42-05:00",
+      "link": "https://www.npr.org/2026/12/08/nx-s1-5980439/small-modular-reactor-smr-nuclear-power-aalo-trump",
+      "published_at": "2026-12-08T05:00:00-05:00",
       "source": "NPR Topics: News",
       "source_feed": "https://feeds.npr.org/1001/rss.xml",
-      "summary": "Malaysia's home ministry said the move aims to address overcrowding in detention centers and reduce costs. The United Nations and rights groups have criticized the decision, citing safety concerns in Myanmar.",
-      "title": "Malaysia deports 1,450 Myanmar nationals, including children, despite safety fears"
+      "summary": "Austin-based Aalo Atomics hopes to begin cranking out nuclear plants in a matter of years.",
+      "title": "Inside one company's plans to mass-produce nuclear power"
     },
     {
-      "link": "https://www.npr.org/2026/12/07/g-s1-157811/up-first-newsletter-gadi-eisenkot-israel-chuck-schumer-government-shutdown-nvidia-mike-waltz",
-      "published_at": "2026-12-07T07:09:08-05:00",
+      "link": "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+      "published_at": "2026-12-08T05:00:00-05:00",
       "source": "NPR Topics: News",
       "source_feed": "https://feeds.npr.org/1001/rss.xml",
-      "summary": "Gadi Eisenkot says he has secured enough support to form a governing coalition and oust Benjamin Netanyahu. And, after securing the Senate Majority Leader position, Schumer says he'll retire in 2028.",
-      "title": "Gadi Eisenkot set to become Israel's new PM. And, Chuck Schumer won't seek reelection"
+      "summary": "Most economists and demographers are warning that U.S. population declines will have severe consequences. The Trump administration is hailing it as a win.",
+      "title": "Economists say U.S. population loss threatens prosperity. Why is the White House celebrating?"
     },
     {
-      "link": "https://www.npr.org/2026/12/07/nx-s1-6027719/gulf-of-america-trump-alabama-public-radio-wbhm",
-      "published_at": "2026-12-07T05:01:00-05:00",
+      "link": "https://www.npr.org/2026/12/08/nx-s1-6069104/trump-kennedy-center-honors",
+      "published_at": "2026-12-08T03:04:48-05:00",
       "source": "NPR Topics: News",
       "source_feed": "https://feeds.npr.org/1001/rss.xml",
-      "summary": "Will Dahlberg led Alabama public radio station WBHM until the state followed President Trump's lead and renamed the body of water on its southern shore.",
-      "title": "He loved his public radio job. Then Alabama passed the 'Gulf of America' law"
+      "summary": "President Donald Trump was in the audience Monday to help celebrate five recipients of the 49th annual Kennedy Center Honors, held at Capital One Arena in Washington.",
+      "title": "Trump celebrates Kennedy Center Honors that was moved across town"
     },
     {
-      "link": "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html",
-      "published_at": "2026-12-07T18:07:03+00:00",
+      "link": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html",
+      "published_at": "2026-12-07T23:26:57+00:00",
       "source": "NYT > Top Stories",
       "source_feed": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-      "summary": "Dozens of data center projects in Southeast Asia have deep ties to China, including many backed by billions in American investment, a Times analysis found.",
-      "title": "How China Exploited a Loophole to Access Nvidia Chips and American Money"
+      "summary": "Recent discoveries by Anthropic and OpenAI in a common encryption standard on the internet has incited alarm within the Trump administration.",
+      "title": "A.I. May Threaten Vital Tool for Digital Security, N.S.A. Fears"
     },
     {
-      "link": "https://www.nytimes.com/2026/12/07/business/economy/jensen-huang-nvidia-taxes.html",
-      "published_at": "2026-12-07T15:18:30+00:00",
+      "link": "https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html",
+      "published_at": "2026-12-08T10:01:57+00:00",
       "source": "NYT > Top Stories",
       "source_feed": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-      "summary": "Nvidia\u2019s chief executive has sheltered shares worth tens of billions of dollars in vehicles designed to avoid estate taxes.",
-      "title": "How Jensen Huang Avoids Paying Taxes on Billions Worth of Nvidia Shares"
+      "summary": "The company is trying to better understand what happens inside an A.I. model and create new ways of policing systems during training.",
+      "title": "Inside OpenAI\u2019s Scramble to Stop A.I. Agents From Going Rogue"
     },
     {
-      "link": "https://www.nytimes.com/2026/12/05/us/politics/trump-fact-check-ai.html",
-      "published_at": "2026-12-07T18:17:04+00:00",
+      "link": "https://www.nytimes.com/2026/12/07/technology/tim-teter-nvidia-lawyer-testimony.html",
+      "published_at": "2026-12-08T01:53:29+00:00",
       "source": "NYT > Top Stories",
       "source_feed": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-      "summary": "The president has overstated the United States\u2019 lead on artificial intelligence globally and enthusiasm for data centers at home.",
-      "title": "Fact-Checking Trump\u2019s Statements on Nvidia\u2019s Chips, A.I. and Data Centers"
+      "summary": "Tim Teter, Nvidia\u2019s general counsel, told lawmakers he was no longer sure of Mr. Huang\u2019s motivations after the C.E.O. admitted to an affair with a woman linked to Chinese intelligence.",
+      "title": "Nvidia\u2019s Top Lawyer Says He Wonders if Affair Colored Jensen Huang\u2019s Decisions"
     },
     {
-      "link": "https://www.nytimes.com/2026/12/06/us/politics/trump-tiktok-settlement-dc-makeover.html",
-      "published_at": "2026-12-07T08:24:52+00:00",
+      "link": "https://www.nytimes.com/2026/12/08/us/politics/aoc-senate-2028-progressive-democrats.html",
+      "published_at": "2026-12-08T10:02:21+00:00",
       "source": "NYT > Top Stories",
       "source_feed": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-      "summary": "The government has funneled money paid by defendants to settle federal lawsuits, including $300 million from TikTok, into the president\u2019s pet projects in the capital.",
-      "title": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover"
+      "summary": "With Senator Chuck Schumer\u2019s retirement announcement, the New York representative could become the prohibitive favorite for an open Senate seat. That would leave a void in the left wing of the presidential field.",
+      "title": "If Ocasio-Cortez Runs for NY Senate Seat, Who Will Progressives Turn to in 2028?"
     },
     {
-      "link": "https://www.nytimes.com/2026/12/06/arts/design/trump-kennedy-center-renovation-truth-social.html",
-      "published_at": "2026-12-07T02:05:50+00:00",
+      "link": "https://www.nytimes.com/2026/12/08/us/democrats-state-medicaid-expansion-trump.html",
+      "published_at": "2026-12-08T10:01:30+00:00",
       "source": "NYT > Top Stories",
       "source_feed": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
-      "summary": "A day after a judge allowed the president to close the Kennedy Center for a two-year renovation, Mr. Trump posted to social media renderings of the venue wreathed in neo-Classical columns.",
-      "title": "Trump Posts Renderings of a Transformed Kennedy Center to Truth Social"
+      "summary": "Promises by incoming Democratic leaders in Georgia and other states to expand Medicaid could be hampered by reduced federal funding and new work requirements.",
+      "title": "Democrats Promised to Expand Medicaid. Trump\u2019s Cuts Complicate That."
     },
     {
-      "link": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-12-07T17:49:22+00:00",
+      "link": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-08T12:18:11+00:00",
       "source": "BBC News",
       "source_feed": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
-      "summary": "The chipmaker said those weaknesses related to Huang's affair and other policy violations.",
-      "title": "Nvidia shares fall further as Huang's affair delays financial filing"
+      "summary": "The move is intended to pressure Democrats and Republicans to come to an agreement on a budget by the 11 December deadline.",
+      "title": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down"
     },
     {
-      "link": "https://www.bbc.co.uk/news/articles/cr782l5pwg94o?at_medium=RSS&at_campaign=rss",
-      "published_at": "2026-12-07T09:27:38+00:00",
+      "link": "https://www.bbc.co.uk/news/articles/ckz6q2wg1yg3o?at_medium=RSS&at_campaign=rss",
+      "published_at": "2026-12-08T11:43:07+00:00",
       "source": "BBC News",
       "source_feed": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
-      "summary": "Liang Jie Cai, a 42-year-old chef and Chinese immigrant, was riding the train home from work in November when three teenagers attacked him.",
-      "title": "New Yorkers march to honour immigrant chef killed in subway attack"
+      "summary": "The Liberal Party's wins include in Brantford-Brant South, Ontario, a riding held by Conservatives since 2008.",
+      "title": "Carney's Liberals flip two seats but lose one in Canada special elections"
     }
   ],
-  "generated_at": "2026-12-07T13:27:32.669819-05:00",
+  "generated_at": "2026-12-08T07:30:02.754395-05:00",
   "holidays": [],
   "local_news": [
     {
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOTUgtQnc4QXVEMmxhQ2t1VHFUS2VvaFlzY1RSNWRxWlVPQWh4anJsQ2w4MEloNVFnMGl4WnNDTklVR1F1U1NWd0JibEY1U05CZDlkMGFDUmFzRDFReHRZUHpSZ2Y4LThmNlFORXZzZlU2MWtCcXFMbnV0WVhkZmNtaDBXRGpkQllCbUtYNUVvZS1ZRUFFSnlWYWFaeWV1VERuSTM1TG00aEtEQU40WjVvN09YUnc4MzYtdHVNN1J6ZkRqUjd1ZFRQaG1DcVNKcGpFNWNUTzRMZEZSWnY4bmfSAfIBQVVfeXFMTXlfZTZKdWVFeGRnNUtraWNxYndCOGhiNk5kMzJWNHpYNW5Wd2Nvd05YNE5BOHVoOVJpZE1XTDBsVGtROVRoTFNtbUJlS0x2NHZCMWRRTExrSmswMzJQTHhkYnJra3poZ2praDk5WmhLYk1KN250cjBOTVJlREFQc1diNmdKLUdIalZfcTV2Rjh3b3hFRlVOLUc2RHhDY0FOTkhRMm9sT2ltR1dyaUNCeV8wdjFfdHVYa1RaMWxFS2o4TkRITjMtcm5oQkNtQ1duY0UwSE41ZGVKTzdlVjIyTVlzNm1mbVpUZ1JnZ0VfUTZjSWc?oc=5",
-      "published_at": "2026-12-07T12:40:54+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMVk2M0dhY09xT3NNRWJVSlZBMUVXRXlhUVpfT2ZVMlNuQ3JtTUtRazNjMHAyRGNJQUkyX1c2TzZ6dmFaTk5MejRqMzhHQ0U0WUJXd3FBbWg0dnlBRGVrcXRfdHpJMWNiSUJJT3ZNR3RUYXBlclJXM3ZINHJlWThqUlVLQ3ZnYWpzR09ZZlZDRU9EaEZvN3fSAaoBQVVfeXFMTWhxeHQ5cEgwRXRudll0LVByUXFSNTFZanNibUlwZWlmdENtTXZnSWs3WVpHY3NFZWZJYzR2dnhtVmxvTlpvS09ZaVJ6Q3JaQ1RNY2ZoNUpRNElMVTMwS09uY28tREVyVk9zZFBBZ1hxOEdiamxqcWdEY1pEUEVCVERmemNGQ21zVFM0NHBSTkVGdlZZNDFIMDhwSEZmRm1lRnFpYXgwa2FTekE?oc=5",
+      "published_at": "2026-12-07T22:14:18+00:00",
       "source": "\"Atlanta Georgia local news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20Georgia%20local%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Cleanup underway across metro Atlanta after severe storms leave widespread damage 95.5 WSB",
-      "title": "Cleanup underway across metro Atlanta after severe storms leave widespread damage - 95.5 WSB"
+      "summary": "Georgia local attacked by deer WSB-TV",
+      "title": "Georgia local attacked by deer - WSB-TV"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNeV9DR0hhdEthSm9aNjVfcXd5T3ZXUFBrR281N3JmRUZZVnZJYzdJdnlFNXpLajZtdXY2UHdsUjFVRFBVWWNIeXJXeUFCd1kydjJzSzFFRjlaMGtKUzBFRzhYeU94SG1aM1dSMFBVMHJZT1JlS0dqcUVQNjZsTEgyTTV5cjhRZmRucDhVa2dKaTJmOGZVUkpQMVdFRDA2bTFLcmNhazlVOGtvbkhfank4NTJBUFpSeTJUMlgtQm5Sd9IB0wFBVV95cUxNMklHTHZ1cExrQlNEZG5vcGpTREpxdDVnQm83djB4dzIzVm9yWHVUbHg4a3J4a2FMajItYktRcnlPc20ycnVBRDIwV0Jacm9sREYwTTdDbjRYVHgyUUh1OUdJS1Z5c2JwaDl5OElwcHN4eEg3TlFKY2hibjMtMmVYZ3lKS1RKeWdwNWV2dUtiNGJIc3FZVWdlUFdid19rQWxULUN6ODVhWm1VaWpWR0NVNW4wem5DTS1POHlYQmRqOEFzcDZ1VzdkVENkUkJhNnhyUnZF?oc=5",
@@ -118,28 +118,28 @@
       "title": "First Alert Weather Day: Tornado watch issued for north Georgia, metro Atlanta - Atlanta News First"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPN1BuYVUxTVRIdlFjSVN4VDJ4VzBTUTV1X3o5VER3dkxSUUJsbmdHN3F3dmNYWGpHM2x4WU9YQXFyRDhuU2dSRUFZeGY3WFhvUk04WGNlUTU2YmlEZEFYYW45WjRQa3NsWWdBdDh1WDlGSkJ3SVhkamd6dnNxQVluSjlPdFV2RHVaOUdEQWExUlJnay13aXVhTExsSWtMMXBSTlpGaUJZWXNOX3J1RVJPRm5pRnB0bGwtOVEtWmpOY0c0eHBkTFQxMEEwdUtiQ2x0MjdXc2NkSUZkU3ZFckHSAfIBQVVfeXFMTUhGTDBIaWtQbWlXbmwxMk44elpvNjNzZ05zZUxrbzE5RDNySUU2MGtJNXR6Y2VIZmhzTEgxaHdNNmoxTlA2QjdSOTBMSjByVlRFaGFJYk1jNG5ZcTJ5aTItVDJyTWNpZVRMbkFJenJWcXZnSXVsRi1XcDlfWVBwMWItZmRETnI5VXFnak4wRE5uVXNaem5fRUxQWnNfSnNGZmhvSnZIOE1PS3hFZjREUG9RNmg4UnVlRU1qOUNKY0tlWTlvU2NDc3FCZkN6cHBSSjJHeXFSQ1ZGREFUbEN0em11cUZVWVdHSUsxeV9qSlBrMlE?oc=5",
-      "published_at": "2026-12-07T10:36:01+00:00",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWWRfMUlqa2NON3pHbWVBT3NuRDBNajZQYklJRlBlNTdrT2J6cGpxWU5FODBmU29sSnJ5QlhpaVRJY3dpSFN6dEVCcVlVWTVkcWVfSU5XS1l2MWNfUXl0ckZObS11ckVhV0Rsb0ZGcXBHN0NmZ2MxbUxRNmlZRHNfbW9XYkJUZFpmaXMxbDBadWRFRnJHajNCc2hSSDZkaVnSAaQBQVVfeXFMTXVUSGQ5N2Q1MWRVdGRyLTdITHVfWlNtdzhWSWwzZ1dYVzJiTnJuRzlTOEY4MDNTM2p5MUlMcGZvZnVTU3FOV0RMTEpDcUFqbnVrbms5UXlwb2IzUEE4SXZJU0RQZEtjYUtnbGRUZjBjUkF5aS1yUXRBenZsR215WEJZWWZHRUI3NWdXZ1RqYmxEZEhGS3ZaZHQtTGdZUUtjSDdNczM?oc=5",
+      "published_at": "2026-12-08T09:39:05+00:00",
       "source": "\"Atlanta Georgia local news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20Georgia%20local%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "VIDEO: Retaining wall collapses, swallowing at least 4 cars at apartment complex WSB-TV",
-      "title": "VIDEO: Retaining wall collapses, swallowing at least 4 cars at apartment complex - WSB-TV"
+      "summary": "Equipment outage in Atlanta causes over 1,600 Delta flight delays ABC News - Breaking News, Latest News and Videos",
+      "title": "Equipment outage in Atlanta causes over 1,600 Delta flight delays - ABC News - Breaking News, Latest News and Videos"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNUNGSk9TQVpCQXNEYWZYUE11NUVKYkd5blgxRVc1X0RtMlVBQWExNEQzak5pdnQ5RnRmZ1EwMm5rOFZUMmlIQi1BQ0NjS09QWGtmWG9oY3hkei1qV0tPWFBhYkh0bnNNVWlJMGpOTllQNGxOSXVKZXFwQVpQdEcyR1FNWmo?oc=5",
-      "published_at": "2026-12-07T14:07:01+00:00",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdGJCbzQ2WkxabFJLcThCaUd5WjJPXzd4SHU4SVFNQmh3NTZMaHJObUswYk9JcWd4NHVpZUFLODJCUnNKZVJkQVR3Z2JmR3FOOVMzYnpvalV3emtCc3JGRHg0RWc0SnlfRmpzX3FpUTZhcElzZ2tfZUlMRjVmTGNWdGtGLUxWUVEyUGxHc29iY3gwYll1bDJB0gGwAUFVX3lxTE9jd1RLVk5DMUhTTlJmUmJyT1BTSlYzdTFscHdMN0MxbF9CTWtoeWI1a1dLemtRd2hvV1JqaHYyaGI2NUhyd01YUVRBcVlnRkRDbF9VaVNXcW5OTGtXZmpxQkFNblhYMGlUSFBPRHQzWG5ETkF4cHEyQ01NWW9VeWRnQXh3Z2hmZnM2V2F3eEpMcldTQVpVVEJtWnFkdVhLWUg1M2pSVXQ4QzBWejB6OHlv?oc=5",
+      "published_at": "2026-12-07T16:12:13+00:00",
       "source": "\"Atlanta Georgia local news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20Georgia%20local%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Orange the World panel discusses fight against domestic violence in Georgia Rough Draft Atlanta",
-      "title": "Orange the World panel discusses fight against domestic violence in Georgia - Rough Draft Atlanta"
+      "summary": "Confirmed Tornado Hits GA Town As Severe Storms Drive Inundation Patch",
+      "title": "Confirmed Tornado Hits GA Town As Severe Storms Drive Inundation - Patch"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYVlaUlZ6eFJwWTRwa1ExMzNsaUlmTUNISXZvTTNCUG51MWdQSnNTQWhrazlJSWNpSTRGVlFPMmV0UzAyb1NUM0JnczlkRHlfWmRkQnBsWjEtcERNaTFFSmdWLXRLa0lySkZ4Q1VxekNnb3g1blNzTXFhRF9wZ213cS1HRFFnQXJtdEo3aXhaRk55TGRRRmFWbl9VeFdWMEU2U1R4VNIBvwFBVV95cUxPX19CNnBUR1c3d1hrcUpNRXVPbEZ4X1l4YU54VFlBbExOazFUNmYzTF9BSnRhWDVFMVQtR3lVTTFDeVRpZWhGcS1JcTBXM1BFdDNxS1NTSjZtcHVtRlNRUmZqeUpnWXhCTUwxVGNVUGx0NXJPWUFXZ0EwbDRTWjVkQUFqWnpQb2NjX2JQMzZWQmI1RFN4eUFtV2VzendwQkpaYmpjemJ6N1VITmNCLW9aWGhXOTFOZnpOdVRJVElyaw?oc=5",
-      "published_at": "2026-12-04T20:57:03+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFByTUZWOW5rNTRlamEwd25ZdFF6OGVVRERWTkk0anVWN2o4amd4RzZnNlFfUnpZVHZLYTJwbGZWellaYWpTdUNNLU4zckVQMExUNGc?oc=5",
+      "published_at": "2026-12-07T18:42:19+00:00",
       "source": "\"Atlanta Georgia local news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20Georgia%20local%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Fatal Hit-And-Run On I-85 | Holiday Events Set | Murder-Suicide Kills 2: GA News Patch",
-      "title": "Fatal Hit-And-Run On I-85 | Holiday Events Set | Murder-Suicide Kills 2: GA News - Patch"
+      "summary": "ATLANTA, Ga. (Atlanta News First) - Chamblee police are asking for help finding the suspect in a deadly stabbing at an apartment complex over the weekend. Around 1:40 a.m. Sunday, police responded to Peppertree Apartments off Buford Highway, where Ex Instagram",
+      "title": "ATLANTA, Ga. (Atlanta News First) - Chamblee police are asking for help finding the suspect in a deadly stabbing at an apartment complex over the weekend. Around 1:40 a.m. Sunday, police responded to Peppertree Apartments off Buford Highway, where Ex - Instagram"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPclJLTTIwQUNPMk9FUWJSdmh5QjNXTFdHazVZOWQ0U19felhUaWtWc2VNdllNZmVBWFZkWkxiZkdvZExwbDdzRnFxeWx3WUx2Vi1UWjJNVGRNaWM4MlB1R3JfMmV2MXNDVGV6NTBVZHRLNzdzekx3bVJUamRhdDBRanc1ZTIxZVBKRVhuWWRlQU5XTG9CX2k2S08tcVhOZUdWdkxsVDhIYlhHT0ZybU82QktYR3Q?oc=5",
@@ -150,7 +150,7 @@
       "title": "Democrats officially win control of Georgia state House with slim majority - Georgia Recorder"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPT293SDBmNm0zT3hZU3NoTXdIS0lyYmhyQ083cTYtWWVEcm1SQmJkVmF3cmFFWE1Wb3hnQ211N1cxT0J0WEhCZm1vRGdER3ZSUkRFS3JKRndEYi1FRkM4d0VtN092Vzc4ZEswWWd1NHRMaEpBT0Y3X0o0MnF3VjAtcl94TFk1V0NhSExOX1ItX2JiOEgySHU0ZklGVHVqSWkzUFR6eTdZVkM5Y2p5YWY5UXNJRnJucWZ0ekxURzBQWjZGaEJyRURBS2lDWFJkTDA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPT293SDBmNm0zT3hZU3NoTXdIS0lyYmhyQ083cTYtWWVEcm1SQmJkVmF3cmFFWE1Wb3hnQ211N1cxT0J0WEhCZm1vRGdER3ZSUkRFS3JKRndEYi1FRkM4d0VtN092Vzc4ZEswWWd1NHRMaEpBT0Y3X0o0MnF3VjAtcl94TFk1V0NhSExOX1ItX2JiOEgySHU0ZklGVHVqSWkzUFR6eTdZVkM5Y2p5YWY5UXNJRnJucWZ0ekxURzBQWjZGaEJyRURBS2lDWFJkTDDSAeMBQVVfeXFMTlg2WHp3aFZJNXdERWxISGR5eFZXRGlva1d4UzJieWFiNmhSYzhUY0hlc00xZUtNTEpTT0JuZE1qMzZ0LWp3b2swOGZQcjVlZGhfTDB2SXVNSWVXa0RKUHd0aHdwemJMQU93aEdWUE9LUHlLdUg5RzNBb3U1Y19QWWtsRk9LeUIxVDVpR1d1ckdnWHNKSEtWT2VhU1NIM1QtbUpUelpVS3BxWHBtWVlTSm53NUxFOFdSejFwN2dYTURoVG9RRTdUTG93SFhsX3NDS3pSdmJ0NHRaQWw1bUZyQWpYVWM?oc=5",
       "published_at": "2026-12-01T10:41:35+00:00",
       "source": "\"Georgia state government Atlanta\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Georgia%20state%20government%20Atlanta&hl=en-US&gl=US&ceid=US:en",
@@ -172,44 +172,44 @@
       "source_url": "https://finance.yahoo.com/news/rssindex"
     },
     {
-      "link": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html",
-      "published_at": "2026-12-07T17:45:46+00:00",
+      "link": "https://www.cnbc.com/2026/12/08/trump-nvidia-stock-investments-jensen-huang.html",
+      "published_at": "2026-12-08T11:53:36+00:00",
       "source": "US Top News and Analysis",
       "source_feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "summary": "SpaceX and Tesla ended potential merger talks after their special committees failed to agree on terms, including valuation.",
-      "title": "SpaceX and Tesla terminate merger talks after valuation clash"
+      "summary": "A CNBC analysis finds Trump stood to lose up to $104 million in Nvidia-linked stocks, while his sons have financial ties to the chipmaker through AI startups.",
+      "title": "Trump faced up to $104 million in Nvidia-linked stock losses before helping reinstate Jensen Huang"
     },
     {
-      "link": "https://www.cnbc.com/2026/12/07/amd-china-export-controls-nvidia.html",
-      "published_at": "2026-12-07T18:00:00+00:00",
+      "link": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+      "published_at": "2026-12-08T12:00:01+00:00",
       "source": "US Top News and Analysis",
       "source_feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "summary": "AMD faces questions over revenue from China, as Nvidia CEO Jensen Huang's testimony shines light on the complicated chip supply chain.",
-      "title": "AMD is under scrutiny over China, but analysts say it\u2019s not another Nvidia"
+      "summary": "Governments will inevitably step in and protect people from unsafe artificial intelligence, Smith argued.",
+      "title": "Microsoft president says AI is 'slipping beyond our control,' calls for safety regulation"
     },
     {
-      "link": "https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html",
-      "published_at": "2026-12-07T14:51:53+00:00",
+      "link": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html",
+      "published_at": "2026-12-08T12:23:41+00:00",
       "source": "US Top News and Analysis",
       "source_feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "summary": "Retail traders who want the option to trade around the clock are a step closer to seeing that become a reality.",
-      "title": "Stock trading is moving toward 24/7. Here are the risks for retail investors"
+      "summary": "Most of the survey respondents are convinced that the inflation problem facing Kevin Warsh and his Fed colleagues is broader than just energy.",
+      "title": "Fed survey: After a December hike, inflation worries point to another one by spring"
     },
     {
-      "link": "https://www.cnbc.com/2026/12/07/kalshi-wants-scotus-to-punt-on-sports-prediction-markets-case.html",
-      "published_at": "2026-12-07T18:16:06+00:00",
+      "link": "https://www.cnbc.com/2026/12/08/farm-bill-congress-groceries-ethanol.html",
+      "published_at": "2026-12-08T11:30:01+00:00",
       "source": "US Top News and Analysis",
       "source_feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "summary": "The event contract platform said in a brief on Monday that lower courts need to reconsider previous decisions based on new rules from regulators.",
-      "title": "Kalshi wants the Supreme Court to punt on sports prediction markets case"
+      "summary": "The farm bill would allow rotisserie chickens to be bought with SNAP, which has long had restrictions on hot foods.",
+      "title": "2026 farm bill deal would delay SNAP cost shift, allow year-round E15"
     },
     {
-      "link": "https://www.cnbc.com/2026/12/07/eli-lilly-monthly-obesity-drug-brenipatide.html",
-      "published_at": "2026-12-07T18:08:54+00:00",
+      "link": "https://www.cnbc.com/2026/12/08/kevin-warsh-fed-transcripts-debate.html",
+      "published_at": "2026-12-08T12:19:50+00:00",
       "source": "US Top News and Analysis",
       "source_feed": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "summary": "Lilly CEO David Ricks will speak to CNBC after the event ends on Monday.",
-      "title": "Eli Lilly unveils early data for monthly obesity drug, targets quarterly dosing for multiple treatments"
+      "summary": "The new chairman wants to reshape how the Fed debates and communicates. He faces a wall of resistance.",
+      "title": "Peterson: Kevin Warsh wants a more open debate behind the Fed's closed doors"
     },
     {
       "link": "https://www.cnbc.com/2026/12/07/eli-lilly-retatrutide-zepbound-trial.html",
@@ -246,8 +246,8 @@
   ],
   "market_watchlist": [
     {
-      "change": -6.870017089843714,
-      "change_percent": -0.9435799539318995,
+      "change": -6.940017089843764,
+      "change_percent": -0.9531942818020479,
       "currency": "USD",
       "exchange": "PCX",
       "history_6m": [
@@ -756,21 +756,21 @@
           "timestamp": 1796394600
         },
         {
-          "close": 721.2100219726562,
+          "close": 721.1400146484375,
           "timestamp": 1796653800
         }
       ],
-      "history_change_percent": -2.4363479636507104,
+      "history_change_percent": -2.4458174047878956,
       "market_state": null,
       "name": "S&P 500 ETF",
       "previous_close": 728.0800170898438,
-      "price": 721.21,
+      "price": 721.14,
       "source": "Yahoo Finance chart API",
       "symbol": "SPY"
     },
     {
-      "change": -10.359973144531295,
-      "change_percent": -1.5831013538424816,
+      "change": -10.249973144531282,
+      "change_percent": -1.5662923190608986,
       "currency": "USD",
       "exchange": "NGM",
       "history_6m": [
@@ -1279,21 +1279,21 @@
           "timestamp": 1796394600
         },
         {
-          "close": 644.0499877929688,
+          "close": 644.1599731445312,
           "timestamp": 1796653800
         }
       ],
-      "history_change_percent": -10.057676845500097,
+      "history_change_percent": -10.042315219000606,
       "market_state": null,
       "name": "Nasdaq 100 ETF",
       "previous_close": 654.4099731445312,
-      "price": 644.05,
+      "price": 644.16,
       "source": "Yahoo Finance chart API",
       "symbol": "QQQ"
     },
     {
-      "change": -2.469997558593775,
-      "change_percent": -0.4866414946951436,
+      "change": -3.139997558593734,
+      "change_percent": -0.6186455933677568,
       "currency": "USD",
       "exchange": "PCX",
       "history_6m": [
@@ -1802,21 +1802,21 @@
           "timestamp": 1796394600
         },
         {
-          "close": 505.0899963378906,
+          "close": 504.4200134277344,
           "timestamp": 1796653800
         }
       ],
-      "history_change_percent": -0.7506245966125064,
+      "history_change_percent": -0.8822785226856132,
       "market_state": null,
       "name": "Dow ETF",
       "previous_close": 507.55999755859375,
-      "price": 505.09,
+      "price": 504.42,
       "source": "Yahoo Finance chart API",
       "symbol": "DIA"
     },
     {
-      "change": -3.469987792968766,
-      "change_percent": -1.2581537152110163,
+      "change": -4.359987792968752,
+      "change_percent": -1.5808513364553185,
       "currency": "USD",
       "exchange": "PCX",
       "history_6m": [
@@ -2325,28 +2325,24 @@
           "timestamp": 1796394600
         },
         {
-          "close": 272.3299865722656,
+          "close": 271.44000244140625,
           "timestamp": 1796653800
         }
       ],
-      "history_change_percent": -4.146276427766438,
+      "history_change_percent": -4.45953539291639,
       "market_state": null,
       "name": "Russell 2000 ETF",
       "previous_close": 275.79998779296875,
-      "price": 272.33,
+      "price": 271.44,
       "source": "Yahoo Finance chart API",
       "symbol": "IWM"
     },
     {
-      "change": 1809.1607812500006,
-      "change_percent": 3.8983015381849437,
+      "change": 404.2764062499991,
+      "change_percent": 0.8528420318972458,
       "currency": "USD",
       "exchange": "CCC",
       "history_6m": [
-        {
-          "close": 63239.51953125,
-          "timestamp": 1780790400
-        },
         {
           "close": 63090.58984375,
           "timestamp": 1780876800
@@ -3076,21 +3072,25 @@
           "timestamp": 1796515200
         },
         {
-          "close": 48218.109375,
+          "close": 47403.43359375,
           "timestamp": 1796601600
+        },
+        {
+          "close": 47807.7109375,
+          "timestamp": 1796688000
         }
       ],
-      "history_change_percent": -23.753199965137505,
+      "history_change_percent": -24.223707341458596,
       "market_state": null,
       "name": "Bitcoin",
-      "previous_close": 46408.94921875,
-      "price": 48218.11,
+      "previous_close": 47403.43359375,
+      "price": 47807.71,
       "source": "Yahoo Finance chart API",
       "symbol": "BTC-USD"
     },
     {
-      "change": -8.82999755859376,
-      "change_percent": -6.361211522150261,
+      "change": -7.9399975585937455,
+      "change_percent": -5.720047329618427,
       "currency": "USD",
       "exchange": "NMS",
       "history_6m": [
@@ -3599,15 +3599,15 @@
           "timestamp": 1796394600
         },
         {
-          "close": 129.97999572753906,
+          "close": 130.8699951171875,
           "timestamp": 1796653800
         }
       ],
-      "history_change_percent": -37.701303498734156,
+      "history_change_percent": -37.27473141159669,
       "market_state": null,
       "name": "Nvidia",
       "previous_close": 138.80999755859375,
-      "price": 129.98,
+      "price": 130.87,
       "source": "Yahoo Finance chart API",
       "symbol": "NVDA"
     }
@@ -4286,79 +4286,79 @@
   },
   "tech_ai": [
     {
-      "link": "https://techcrunch.com/2026/12/07/the-plummeting-price-of-bitcoin-has-put-trump-media-in-a-difficult-spot/",
-      "published_at": "2026-12-07T17:00:03+00:00",
+      "link": "https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents/",
+      "published_at": "2026-12-08T11:00:00+00:00",
       "source": "TechCrunch",
       "source_feed": "https://techcrunch.com/feed/",
-      "summary": "TMTG borrowed $450 million from Coinbase and Blockchain.com earlier this year, backed by the company's bitcoin stockpile. Now, the price of Bitcoin has fallen far enough to trigger a margin call \u2014 essentially forcing TMTG to pay up.",
-      "title": "The plummeting price of bitcoin has put Trump Media in a difficult spot"
+      "summary": "Inco, a six-month-old startup that just raised $45 million, uses AI agents to make other AI run faster and cheaper, but because the chips it needs are expensive and its research is free for anyone to use, it's betting that its hard-earned engineering know-how will keep it ahead.",
+      "title": "Inco AI wants to speed up AI inference using, you guessed it, AI agents"
     },
     {
-      "link": "https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/",
-      "published_at": "2026-12-07T17:00:00+00:00",
+      "link": "https://techcrunch.com/2026/12/08/move-other-lithium-ion-thermal-batteries-are-heating-up/",
+      "published_at": "2026-12-08T11:00:00+00:00",
       "source": "TechCrunch",
       "source_feed": "https://techcrunch.com/feed/",
-      "summary": "The social platform is disabling teens' access to public profiles and followers, and will now only allow teens to initiate chat requests and prevent them from receiving requests from other users.",
-      "title": "Reddit tightens teens\u2019 access to chat, mature content, and more"
+      "summary": "EarthEn says its thermal batteries could power industry and data centers alike at a cost that makes them cost competitive with lithium-ion batteries.",
+      "title": "Move other lithium-ion. Thermal batteries are heating up."
     },
     {
-      "link": "https://techcrunch.com/2026/12/07/kindle-books-are-getting-their-own-version-of-a-directors-commentary-with-author-notes/",
-      "published_at": "2026-12-07T16:46:51+00:00",
+      "link": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+      "published_at": "2026-12-07T23:21:34+00:00",
       "source": "TechCrunch",
       "source_feed": "https://techcrunch.com/feed/",
-      "summary": "Colleen Hoover is among the authors embracing Kindle\u2019s new Author Notes feature, which offers readers insights into their favorite books.",
-      "title": "Kindle books are getting their own version of a director\u2019s commentary with \u2018Author Notes\u2019"
+      "summary": "Want AI to order a burrito for you? A new partnership between Instinct and DoorDash threatens to bring a new level of automation to food delivery.",
+      "title": "Instinct and DoorDash team up for agent-led deliveries"
     },
     {
-      "link": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
-      "published_at": "2026-12-07T15:47:33+00:00",
+      "link": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/",
+      "published_at": "2026-12-07T21:52:18+00:00",
       "source": "TechCrunch",
       "source_feed": "https://techcrunch.com/feed/",
-      "summary": "OpenAI seeks to dismiss the Tumbler Ridge school shooting lawsuits, denying legal responsibility days after a federal judge rejected its bid to keep excerpts of ChatGPT conversations under seal.",
-      "title": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations"
+      "summary": "In an internal video obtained by TechCrunch, Allstate\u2019s leadership discussed security threats but stopped short of confirming a cyberattack.",
+      "title": "Allstate CEO says widespread tech outage was \u2018necessary\u2019 and done \u2018intentionally\u2019"
     },
     {
-      "link": "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/",
-      "published_at": "2026-12-07T14:35:25+00:00",
+      "link": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+      "published_at": "2026-12-07T21:23:35+00:00",
       "source": "TechCrunch",
       "source_feed": "https://techcrunch.com/feed/",
-      "summary": "Letterboxd, a popular social platform where users can rate and discuss films, will remain free to access with paid subscription options, as it is today.",
-      "title": "The New York Times is acquiring Letterboxd for $330M"
+      "summary": "DeepSeek said it used technology subject to a secret deal between Nvidia and the Chinese government to train a frontier LLM in 2024.",
+      "title": "Nvidia\u2019s secret deal with Beijing regulators helped Chinese AI labs catch up"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBOai1aT3dCZjBIWVdWY1NaVGNmS3M4TXZ4VnkzMlIwLWRzdVpCVTM0dTUtYXl2bU52dnhsbUxsX294TGc5ZkVlU3Rnb3lDdVlRemI1cExZTkUtbm8?oc=5",
-      "published_at": "2026-12-06T14:43:37+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE52Mk1vclp3blVCQ1RDVG12c2tnOUV1WGVXd0NTUjh1bDMtTmljM0U0MHZ2bktmYWNwS1d4dHZCZjUzMC1raGRlazd6MEpDcENISExxVncxMTFYQlE?oc=5",
+      "published_at": "2026-12-08T09:51:06+00:00",
       "source": "\"AI technology news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=AI%20technology%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Business secretary warns against laws to slow AI development BBC",
-      "title": "Business secretary warns against laws to slow AI development - BBC"
+      "summary": "AI told the BBC how to build and detonate a bomb BBC",
+      "title": "AI told the BBC how to build and detonate a bomb - BBC"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOFlTVDhxSHJHLTRKX20xWmZxMFRQRm1VMG9oQ1RQS1A5OVplWVJTMGlheGd4aXZHcWNFMkMwN05rajN5QzhRcmdwRlJDTFZnSzRrZUNJekd5b1J4Qk1tN3lqT0VXUm00UWE2QTlzcjNrWjR4N19lX2lQaEhBSlBpbmRGT3NJaDQ?oc=5",
-      "published_at": "2026-12-05T02:05:06+00:00",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9qX2UxdDR3SXRiUWRmUUJ3eGpIbkJ6RnhvRzA2UzV2ODBiN1hkb0JLSTRoQ0o1NmNOWFk3ZUtvSUp1RmZNam9YYzBkVUMwOVFZUTBuVkR6aUJYUGc4bGVBQWRLNnJERTdhMmRqYm12WkJ6dWMxUGF1M0VzSHc?oc=5",
+      "published_at": "2026-12-07T17:53:00+00:00",
       "source": "\"AI technology news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=AI%20technology%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "First-ever fully AI movie hits theaters as Hollywood grapples with the technology's growing use CBS News",
-      "title": "First-ever fully AI movie hits theaters as Hollywood grapples with the technology's growing use - CBS News"
+      "summary": "California Lawmakers Seek to Embed Safety Auditors in AI Companies WSJ",
+      "title": "California Lawmakers Seek to Embed Safety Auditors in AI Companies - WSJ"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOc3RJUlU5eUV5YkNyVmMxTUVyd2FYOUh4SE1IVXp1bm9RMlB0OHQxRFJjVG1tbU9hbXBLb1JQc3ZseVBzU2p2WThsR2s5bHlIM2xNSEZMeDBYaGhvT0RUV2Q2MTU1elByb1FaWVA2QlExN2hxWU1Fc2pwS0FYLUNCWG5uTHdlUk1nQ1FOT211UTFxYU5YOURMNE94aGp6NjAyZE1xeFM3NFFQck1Fb3d4T1lGUHRKTVVsMENLNktfckM?oc=5",
-      "published_at": "2026-12-07T17:31:27+00:00",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZk1hb3laejE1Q0o0Ymx4UE5zUV84QXAwTkJJUGMybG9BTWtqMDBFUGhTN1doZ0ZBZVJRNXRmWVRPTU9naVNmT3RXa2xvTTJQR1d1Y3ZQTlNMa3FQT2dmVWcxX25GTjhxZzNoM2N1bVBuSnhxVFhOTGhXeWRGSWZDRXlNYWRFZ2ZhWV9WekRaWmJqSW9DclJUM3NPOW9welVidFNrMGNEZnoxdw?oc=5",
+      "published_at": "2026-12-08T11:02:37+00:00",
       "source": "\"AI technology news\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=AI%20technology%20news&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable, Bloomberg News reports Reuters",
-      "title": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable, Bloomberg News reports - Reuters"
+      "summary": "Governments Are Missing in Action in Race to Tame AI Bloomberg.com",
+      "title": "Governments Are Missing in Action in Race to Tame AI - Bloomberg.com"
     }
   ],
   "timezone": "America/New_York",
   "traffic_commute": [
     {
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRWQxaVp4UVVmZ1d2WDR2WTN1M1NHdENvdXVZQl9wSE53S3ZoYmdiLUFsOUF2a0REcEpDTk1hNlZ4Tm9sWDk4MnJ1bkVSeEFDUmg4UDNBNGdaQmZCVU82b1dsSU1BM2tUMlNEVmw0dWlGZTJuZF80Y21vNXZtb29hNDJGYXYtbF9FZXZpRkxqVDRUOEZtRG1GcFBVX1pnWVkyVVhOWjBmVndpVGVyd2JRZFZhLWFDVjdnYXdpeGt2VWVyNk94bFp5eWRCYkJvbzM4a19octIB6AFBVV95cUxNa01GNHV2bERmOVdVWnUzVzZDSF9UX1dpWWRiWHYySDhoZkp0dXlWbV9BQ2RwZ1gxS1I3M2Z0RWZMdHcwTUxKZ2dLSGJkNWtRbG5RN3NiU1NLMTR0UjVfUnQ5SHRSVUpvcmVfbmZLa002RnlqMl9JdGVoUFJUeUhqNEtDV2pLS2hDTXFBdDNVNzlDUWI4dnphcDRkTE1WcDJ5blY0eU9NN0QxLTRSUFlMUUZDVFRFRGk1MjFDdTJ5RXJ4Mnh2VTlaMWY5dEdZbDdKZkliZEctSnhndHBQVjVndGdMTnNCUTc3?oc=5",
-      "published_at": "2026-12-07T17:29:44+00:00",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOMzllQmM4V1Q4NFpxV1FERzdiWlJCcThWTnFOU0xteFFKZktHQlc3LU9GZUVmaWRDN1p3eFYtYXprZkxqMjQ0dFZJc1NDdHdZU2VKcWhhN3RQWG93OXdxV0dsemZ5UTJKU01ZTm82UlVOQTlWY2l0dEVsNjZZaUZnVEkwSU1lMzZSTVExeG5NLU1wb2p5RG1QSlpxOEFiTVFrcXdmS19OMDJkakw4YURsMkVSTl92U2NHOEZYZEljZjZ5anI3T2xueDVrdzliOGljbTQ1Q0I5QV9KSFp3NG1yci1B0gH2AUFVX3lxTE5xZWcwTlVzOHFsVkxocjI0bGRsNTBwRE9ZbEdNM2RTS1FmY2hkc2E1eG5pZllaamlhM2dhUmI4RkhHX0VoVlhtd2Ewam5CbVBYOWY5aU1FMEtKaThVcFFUdVpBUUxOeV9aZS1uM2lhWE1sU1h3SHdXY2cwWG9OMFNJcExLdV9RUHdYZ1AzSUh5aUZuaUxIc1ZBaEZkaUUyUXZwcmxzYllNVEtZS2JJZG5TVjBsQXoxNDZyeFBCUVBNeE1DbEw1ZTI2ck4zclZQY1VsTWNyaGpCM1dmTVRsaGtOZXVQVkVzQUpDSE9WX3pzd0FLcnl6dw?oc=5",
+      "published_at": "2026-12-07T22:29:21+00:00",
       "source": "\"Atlanta traffic OR MARTA OR GDOT\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20traffic%20OR%20MARTA%20OR%20GDOT&hl=en-US&gl=US&ceid=US:en",
-      "summary": "\u2018I got drugs in there\u2019: Man admits he had drugs during Atlanta traffic stop WSB-TV",
-      "title": "\u2018I got drugs in there\u2019: Man admits he had drugs during Atlanta traffic stop - WSB-TV"
+      "summary": "MARTA activates new emergency gate alarms, plans random fare checks on buses and trains WSB-TV",
+      "title": "MARTA activates new emergency gate alarms, plans random fare checks on buses and trains - WSB-TV"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWVIzOGlhTlBCT0pwTmQxVVNXT2VtYWsyVlpWVURZc3VkdzNTdFJsSnYxd0xjc25nSTRNWUxRSUFMRTczTnpWWTNLS3dDM0ZvZzN6NUtrVU0xakRMYWNiZTkxREFKOGt4Nl9RS0hMQ3FKRVFMRjAwN1NBSHJJWFNHaDhSQ1ZlRWNPVkJFWGQ1bXgydlhYdUQ3eERlNDZ1dw?oc=5",
@@ -4369,28 +4369,28 @@
       "title": "Driver admits 'I got drugs in there' during Atlanta traffic stop for tint - FOX 5 Atlanta"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBBMi1UUTNtcDA4U21zSzZOYUJHNWpwNEgzSXlCX3JiajJudlg2cGNFOWw1SDdpaUQ3QUgzczZQalZRbHdsbHFFb0c3Ty1adGlWZHVnelotcjVGU0JQRmdFckVCUWJFN2V1YXU1YnIteU1UbzRXRkJub28xM2V2UQ?oc=5",
-      "published_at": "2026-12-07T17:27:52+00:00",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPS0NVY3ZzdDh4eVZUMklyS2RGTmU0aDM2ZXM2N0ZuaDNWem5xSTFXR1dvSlVwTXZsQ1RWS3IySDd6RHV1WFpwdUQ4QUd5TTVpdTFvOFRCZTUxY1lUN0l6Wi1JUUowZGJaUFVobWN4djhPZWYxNUwtdUg5Y0JNeTVYTVhOMmlFMy1JVndsM2xvTQ?oc=5",
+      "published_at": "2026-12-07T22:53:00+00:00",
       "source": "\"Atlanta traffic OR MARTA OR GDOT\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20traffic%20OR%20MARTA%20OR%20GDOT&hl=en-US&gl=US&ceid=US:en",
-      "summary": "\u2018I got drugs in there\u2019: Man admits he had drugs during Atlanta traffic stop Yahoo",
-      "title": "\u2018I got drugs in there\u2019: Man admits he had drugs during Atlanta traffic stop - Yahoo"
+      "summary": "Wreck slows traffic on major road in Alpharetta Atlanta News First",
+      "title": "Wreck slows traffic on major road in Alpharetta - Atlanta News First"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTy04cllFbnAtT0QtTjh1ZktvaE5WSENTRmNSWDQwVGxhTHg3di1Eajh6V3lpQ0hXSXlSNjZrNDllT3VROU9BZE13S0Y2THZwWVBIeWtoQ0F6WUp5Q1BUMVBCa2VUZU5PZHVwUmtvNzVsWWZrN0pxaEdEZzlyaU5kX1N3NFVlZ2N0T0NVcFlJVkRjV3BRcVVHNmlORGtMdVI0SUVOTWJSanp6WXNGazYwMlBOSkxoWUk?oc=5",
-      "published_at": "2026-12-07T02:12:31+00:00",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZjRISGQybGZ6YThLRDFiblU2cU9HMVlIMFVpc2Nra01BNFpaTHdfbDhlNlFoaWtVd2hiQTliWXVQbk5KMEY1Y2xSR0ZjaE1LdkhwVC1HdFFEX0QyaV81ejF2Mmx6MjBrU0hPS0dsUnFwTC01MUtzY3lMRV9kNWxKaE9KMkwxSWI0SVBjM3hFdlFuRUI3SVJaM1piU3dDYzczajBaLVI0ZlJuYjNHZHJDbVc1Y3RyS2JDUXB0bjVzSHdDMjQ3bVVha2g5LV8xb3dldGFKWnhiVF9vQWJMSThMZDNsek1KRUVERXVSYU1IX183T052ZkRv?oc=5",
+      "published_at": "2026-12-06T08:32:11+00:00",
       "source": "\"Atlanta traffic OR MARTA OR GDOT\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20traffic%20OR%20MARTA%20OR%20GDOT&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Watch Atlanta police canine unit alerts on vehicle during traffic stop - Cops FOX One",
-      "title": "Watch Atlanta police canine unit alerts on vehicle during traffic stop - Cops - FOX One"
+      "summary": "What was the point of that move? \ud83d\ude05 Atlanta MARTA moment you can't look away #Atlanta #MARTA #WhatWasThePoint NewsBreak: Local News & Alerts",
+      "title": "What was the point of that move? \ud83d\ude05 Atlanta MARTA moment you can't look away #Atlanta #MARTA #WhatWasThePoint - NewsBreak: Local News & Alerts"
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcnNHcE95OUhua1hiLUZuN3dsNVNpOXp4N09UZVd3Tm53MHlvWGNPRnNTZHRmUVY1MVNybXFEQnVyRUx2X3lIZjFCbmZOUWktdmU1eHRhLWFsdmotcmVxcFU5SXlVRzJRY0lfbTFKUHNuVWstR180LXBGdFZDV0tuNnhnSDY5N19TNlEyZERzN282N09RWjNBNGxTcWthZGFKb0lXZXc0b0toZzE5TDhKMjV6VENWMm1U0gHMAUFVX3lxTFBtS1BRMmZsMDZySmRwZEt1V3Zjd25keXpCV1lkMURQZ1Z2TzlqOGhvQUdSWDhLdzRkS1lSeGR4Y2wycm9TQkVhMEF2QkVmSnBNSUJJODN3bFdBQ1l6U1BlN2p1bXFkMkM5ZjFKenBwbzBacGczVW92Z2lwSzI4UmR4NlZuZUlWOGtqMF92ZFNRVTFHR3ZFVlVqMDNpZkowRkRUQWlYU2JEUmtGOTMtZldQVFprT2NPekNQUzdVS1J0elBTcDRtUnNvSUMtag?oc=5",
-      "published_at": "2026-12-05T02:13:00+00:00",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPR09OWnRZMHFsVHBfb3M4Z2lnb0d0bkhXYmNzcUlWYndlZlQ2alhCUjlYT25wN3VKNW5URHRVWVVGUnpKMk00T2MtVkdsSHJrQmE0YXR4cmVpWFVGNkFpTkNIenFtelh5cWNEck1zRl84UHlOMFA5NDhpLWNuLXRkODBLTE5ndnBOa2dOSjVyY2lpX3RIakNuMzVjTVJsOHg1?oc=5",
+      "published_at": "2026-12-03T22:44:12+00:00",
       "source": "\"Atlanta traffic OR MARTA OR GDOT\" - Google News",
       "source_feed": "https://news.google.com/rss/search?q=Atlanta%20traffic%20OR%20MARTA%20OR%20GDOT&hl=en-US&gl=US&ceid=US:en",
-      "summary": "Flash flooding disrupts I-75 traffic as weekend holiday events are canceled Atlanta News First",
-      "title": "Flash flooding disrupts I-75 traffic as weekend holiday events are canceled - Atlanta News First"
+      "summary": "Lots hit market in shadow of MARTA station, growing neighborhood Urbanize Atlanta",
+      "title": "Lots hit market in shadow of MARTA station, growing neighborhood - Urbanize Atlanta"
     },
     {
       "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTGpVZ3NSN0dtYVRfZlJTVnMyZl8xcUtvVVhtanp4MkVEWkNsRzdyVXFnaXJ5UHlyRGxrUEpWTmFJX214SzRBOVV1ZmpmN1JCQkc2c2pyUDJWdUx3Ri1LYURhZ3pULU1Ic1hCVnRvaUJ4TDdvZlllNDR0RjNYR2dkbGFCNmxUT0FJSGl4RGZTaVQwR3dDbEwtcERUSE9XbzhFODFGSXd3N1BrOTVvUnlZV2JqYnp0QWtLbTZERFdUdTdjbG5sSEVWeVJyaDZyMjZOb3I1ZGtwOFpuSk8zcGFQQU5VLVVZRmVaSU1XOXIzMGRGMGVr?oc=5",
@@ -4406,31 +4406,9 @@
       "alerts": [],
       "forecast_periods": [
         {
-          "detailed_forecast": "Mostly sunny. High near 65, with temperatures falling to around 59 in the afternoon. Northwest wind around 10 mph, with gusts as high as 20 mph.",
-          "is_daytime": true,
-          "name": "This Afternoon",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T12:00:00-05:00",
-          "temperature": 65,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "Mostly clear, with a low around 41. North wind 0 to 5 mph.",
-          "is_daytime": false,
-          "name": "Tonight",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Clear",
-          "start_time": "2026-12-07T18:00:00-05:00",
-          "temperature": 41,
-          "temperature_unit": "F",
-          "wind": "0 to 5 mph N"
-        },
-        {
           "detailed_forecast": "Mostly sunny, with a high near 59. Northeast wind 0 to 5 mph.",
           "is_daytime": true,
-          "name": "Tuesday",
+          "name": "Today",
           "precipitation_probability": 0,
           "short_forecast": "Mostly Sunny",
           "start_time": "2026-12-08T06:00:00-05:00",
@@ -4439,125 +4417,147 @@
           "wind": "0 to 5 mph NE"
         },
         {
-          "detailed_forecast": "Mostly cloudy, with a low around 41. Northeast wind around 0 mph.",
+          "detailed_forecast": "Mostly cloudy, with a low around 42. Northeast wind around 0 mph.",
           "is_daytime": false,
-          "name": "Tuesday Night",
-          "precipitation_probability": 0,
+          "name": "Tonight",
+          "precipitation_probability": 2,
           "short_forecast": "Mostly Cloudy",
           "start_time": "2026-12-08T18:00:00-05:00",
-          "temperature": 41,
+          "temperature": 42,
           "temperature_unit": "F",
           "wind": "0 mph"
         },
         {
-          "detailed_forecast": "Rain showers likely. Cloudy, with a high near 55. Southeast wind around 0 mph. Chance of precipitation is 60%.",
+          "detailed_forecast": "Rain showers likely after 8am. Cloudy, with a high near 54. Southeast wind around 0 mph. Chance of precipitation is 60%.",
           "is_daytime": true,
           "name": "Wednesday",
-          "precipitation_probability": 61,
+          "precipitation_probability": 64,
           "short_forecast": "Rain Showers Likely",
           "start_time": "2026-12-09T06:00:00-05:00",
-          "temperature": 55,
+          "temperature": 54,
           "temperature_unit": "F",
           "wind": "0 mph"
         },
         {
-          "detailed_forecast": "Rain showers likely. Cloudy, with a low around 44. Chance of precipitation is 70%.",
+          "detailed_forecast": "Rain showers likely. Cloudy, with a low around 46. West wind around 0 mph. Chance of precipitation is 70%.",
           "is_daytime": false,
           "name": "Wednesday Night",
-          "precipitation_probability": 69,
+          "precipitation_probability": 72,
           "short_forecast": "Rain Showers Likely",
           "start_time": "2026-12-09T18:00:00-05:00",
-          "temperature": 44,
+          "temperature": 46,
           "temperature_unit": "F",
           "wind": "0 mph"
         },
         {
-          "detailed_forecast": "A chance of rain showers before 7am. Mostly sunny, with a high near 56. Chance of precipitation is 50%.",
+          "detailed_forecast": "A chance of rain showers. Partly sunny, with a high near 56. West wind 0 to 15 mph, with gusts as high as 25 mph. Chance of precipitation is 40%.",
           "is_daytime": true,
           "name": "Thursday",
-          "precipitation_probability": 49,
-          "short_forecast": "Chance Rain Showers then Mostly Sunny",
+          "precipitation_probability": 41,
+          "short_forecast": "Chance Rain Showers",
           "start_time": "2026-12-10T06:00:00-05:00",
           "temperature": 56,
           "temperature_unit": "F",
           "wind": "0 to 15 mph W"
         },
         {
-          "detailed_forecast": "Partly cloudy, with a low around 38.",
+          "detailed_forecast": "A slight chance of rain showers before 7pm. Partly cloudy, with a low around 38. Chance of precipitation is 20%.",
           "is_daytime": false,
           "name": "Thursday Night",
-          "precipitation_probability": 5,
-          "short_forecast": "Partly Cloudy",
+          "precipitation_probability": 16,
+          "short_forecast": "Slight Chance Rain Showers then Partly Cloudy",
           "start_time": "2026-12-10T18:00:00-05:00",
           "temperature": 38,
           "temperature_unit": "F",
           "wind": "10 to 15 mph W"
         },
         {
-          "detailed_forecast": "Sunny, with a high near 53.",
+          "detailed_forecast": "Sunny, with a high near 50.",
           "is_daytime": true,
           "name": "Friday",
           "precipitation_probability": 0,
           "short_forecast": "Sunny",
           "start_time": "2026-12-11T06:00:00-05:00",
-          "temperature": 53,
+          "temperature": 50,
           "temperature_unit": "F",
-          "wind": "5 to 15 mph NW"
+          "wind": "10 to 15 mph NW"
         },
         {
-          "detailed_forecast": "Clear, with a low around 34.",
+          "detailed_forecast": "Clear, with a low around 32.",
           "is_daytime": false,
           "name": "Friday Night",
           "precipitation_probability": 0,
           "short_forecast": "Clear",
           "start_time": "2026-12-11T18:00:00-05:00",
-          "temperature": 34,
+          "temperature": 32,
           "temperature_unit": "F",
           "wind": "0 to 5 mph NW"
         },
         {
-          "detailed_forecast": "Sunny, with a high near 59.",
+          "detailed_forecast": "Sunny, with a high near 56.",
           "is_daytime": true,
           "name": "Saturday",
           "precipitation_probability": 0,
           "short_forecast": "Sunny",
           "start_time": "2026-12-12T06:00:00-05:00",
-          "temperature": 59,
+          "temperature": 56,
           "temperature_unit": "F",
-          "wind": "0 to 5 mph SE"
+          "wind": "0 to 5 mph E"
         },
         {
           "detailed_forecast": "Partly cloudy, with a low around 38.",
           "is_daytime": false,
           "name": "Saturday Night",
-          "precipitation_probability": 4,
+          "precipitation_probability": 3,
           "short_forecast": "Partly Cloudy",
           "start_time": "2026-12-12T18:00:00-05:00",
           "temperature": 38,
           "temperature_unit": "F",
-          "wind": "0 to 5 mph SE"
+          "wind": "0 mph"
         },
         {
-          "detailed_forecast": "A chance of rain showers after 7am. Partly sunny, with a high near 61. Chance of precipitation is 50%.",
+          "detailed_forecast": "A chance of rain showers after 7am. Partly sunny, with a high near 59. Chance of precipitation is 30%.",
           "is_daytime": true,
           "name": "Sunday",
-          "precipitation_probability": 49,
+          "precipitation_probability": 34,
           "short_forecast": "Chance Rain Showers",
           "start_time": "2026-12-13T06:00:00-05:00",
-          "temperature": 61,
+          "temperature": 59,
           "temperature_unit": "F",
           "wind": "5 mph E"
         },
         {
-          "detailed_forecast": "Rain showers likely. Mostly cloudy, with a low around 49.",
+          "detailed_forecast": "Rain showers likely. Mostly cloudy, with a low around 50. Chance of precipitation is 70%.",
           "is_daytime": false,
           "name": "Sunday Night",
-          "precipitation_probability": 66,
+          "precipitation_probability": 70,
           "short_forecast": "Rain Showers Likely",
           "start_time": "2026-12-13T18:00:00-05:00",
-          "temperature": 49,
+          "temperature": 50,
           "temperature_unit": "F",
           "wind": "5 mph E"
+        },
+        {
+          "detailed_forecast": "Rain showers likely. Mostly cloudy, with a high near 61. Chance of precipitation is 70%.",
+          "is_daytime": true,
+          "name": "Monday",
+          "precipitation_probability": 68,
+          "short_forecast": "Rain Showers Likely",
+          "start_time": "2026-12-14T06:00:00-05:00",
+          "temperature": 61,
+          "temperature_unit": "F",
+          "wind": "5 to 10 mph N"
+        },
+        {
+          "detailed_forecast": "A chance of rain showers before 1am. Mostly cloudy, with a low around 46.",
+          "is_daytime": false,
+          "name": "Monday Night",
+          "precipitation_probability": 37,
+          "short_forecast": "Chance Rain Showers",
+          "start_time": "2026-12-14T18:00:00-05:00",
+          "temperature": 46,
+          "temperature_unit": "F",
+          "wind": "5 mph W"
         }
       ],
       "hourly_next_periods": [
@@ -4566,11 +4566,11 @@
           "is_daytime": true,
           "name": "",
           "precipitation_probability": 0,
-          "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T12:00:00-05:00",
-          "temperature": 64,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T07:00:00-05:00",
+          "temperature": 44,
           "temperature_unit": "F",
-          "wind": "10 mph NW"
+          "wind": "5 mph NE"
         },
         {
           "detailed_forecast": "",
@@ -4578,10 +4578,21 @@
           "name": "",
           "precipitation_probability": 0,
           "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T13:00:00-05:00",
-          "temperature": 63,
+          "start_time": "2026-12-08T08:00:00-05:00",
+          "temperature": 43,
           "temperature_unit": "F",
-          "wind": "10 mph NW"
+          "wind": "5 mph NE"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T09:00:00-05:00",
+          "temperature": 47,
+          "temperature_unit": "F",
+          "wind": "5 mph E"
         },
         {
           "detailed_forecast": "",
@@ -4589,10 +4600,10 @@
           "name": "",
           "precipitation_probability": 0,
           "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T14:00:00-05:00",
-          "temperature": 63,
+          "start_time": "2026-12-08T10:00:00-05:00",
+          "temperature": 50,
           "temperature_unit": "F",
-          "wind": "10 mph NW"
+          "wind": "5 mph E"
         },
         {
           "detailed_forecast": "",
@@ -4600,54 +4611,43 @@
           "name": "",
           "precipitation_probability": 0,
           "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T15:00:00-05:00",
-          "temperature": 62,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": true,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T16:00:00-05:00",
-          "temperature": 60,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": true,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T17:00:00-05:00",
-          "temperature": 59,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": false,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Clear",
-          "start_time": "2026-12-07T18:00:00-05:00",
-          "temperature": 56,
-          "temperature_unit": "F",
-          "wind": "5 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": false,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Clear",
-          "start_time": "2026-12-07T19:00:00-05:00",
+          "start_time": "2026-12-08T11:00:00-05:00",
           "temperature": 53,
           "temperature_unit": "F",
-          "wind": "5 mph NW"
+          "wind": "5 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T12:00:00-05:00",
+          "temperature": 55,
+          "temperature_unit": "F",
+          "wind": "5 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Mostly Sunny",
+          "start_time": "2026-12-08T13:00:00-05:00",
+          "temperature": 57,
+          "temperature_unit": "F",
+          "wind": "5 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Mostly Sunny",
+          "start_time": "2026-12-08T14:00:00-05:00",
+          "temperature": 58,
+          "temperature_unit": "F",
+          "wind": "5 mph E"
         }
       ],
       "latitude": 33.6676,
@@ -4660,31 +4660,9 @@
       "alerts": [],
       "forecast_periods": [
         {
-          "detailed_forecast": "Partly sunny. High near 62, with temperatures falling to around 56 in the afternoon. Northwest wind around 10 mph, with gusts as high as 20 mph.",
-          "is_daytime": true,
-          "name": "This Afternoon",
-          "precipitation_probability": 0,
-          "short_forecast": "Partly Sunny",
-          "start_time": "2026-12-07T12:00:00-05:00",
-          "temperature": 62,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "Mostly clear, with a low around 40. North wind 5 to 10 mph, with gusts as high as 20 mph.",
-          "is_daytime": false,
-          "name": "Tonight",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Clear",
-          "start_time": "2026-12-07T18:00:00-05:00",
-          "temperature": 40,
-          "temperature_unit": "F",
-          "wind": "5 to 10 mph N"
-        },
-        {
           "detailed_forecast": "Partly sunny, with a high near 59. East wind 5 to 10 mph.",
           "is_daytime": true,
-          "name": "Tuesday",
+          "name": "Today",
           "precipitation_probability": 0,
           "short_forecast": "Partly Sunny",
           "start_time": "2026-12-08T06:00:00-05:00",
@@ -4693,90 +4671,90 @@
           "wind": "5 to 10 mph E"
         },
         {
-          "detailed_forecast": "Mostly cloudy, with a low around 42. East wind 0 to 5 mph.",
+          "detailed_forecast": "Mostly cloudy, with a low around 43. East wind 0 to 5 mph.",
           "is_daytime": false,
-          "name": "Tuesday Night",
-          "precipitation_probability": 0,
+          "name": "Tonight",
+          "precipitation_probability": 3,
           "short_forecast": "Mostly Cloudy",
           "start_time": "2026-12-08T18:00:00-05:00",
-          "temperature": 42,
+          "temperature": 43,
           "temperature_unit": "F",
           "wind": "0 to 5 mph E"
         },
         {
-          "detailed_forecast": "Rain showers likely. Cloudy, with a high near 54. Southeast wind 0 to 5 mph. Chance of precipitation is 60%.",
+          "detailed_forecast": "Rain showers after 7am. Cloudy, with a high near 54. Southeast wind 0 to 5 mph. Chance of precipitation is 80%.",
           "is_daytime": true,
           "name": "Wednesday",
-          "precipitation_probability": 64,
-          "short_forecast": "Rain Showers Likely",
+          "precipitation_probability": 78,
+          "short_forecast": "Rain Showers",
           "start_time": "2026-12-09T06:00:00-05:00",
           "temperature": 54,
           "temperature_unit": "F",
           "wind": "0 to 5 mph SE"
         },
         {
-          "detailed_forecast": "Rain showers likely. Cloudy, with a low around 44. Chance of precipitation is 60%.",
+          "detailed_forecast": "Rain showers likely. Cloudy, with a low around 45. Southwest wind 0 to 5 mph. Chance of precipitation is 70%.",
           "is_daytime": false,
           "name": "Wednesday Night",
-          "precipitation_probability": 64,
+          "precipitation_probability": 72,
           "short_forecast": "Rain Showers Likely",
           "start_time": "2026-12-09T18:00:00-05:00",
-          "temperature": 44,
+          "temperature": 45,
           "temperature_unit": "F",
-          "wind": "0 to 5 mph S"
+          "wind": "0 to 5 mph SW"
         },
         {
-          "detailed_forecast": "A chance of rain showers before 7am. Partly sunny, with a high near 55. Chance of precipitation is 40%.",
+          "detailed_forecast": "A chance of rain showers. Mostly sunny, with a high near 55. West wind 5 to 15 mph, with gusts as high as 30 mph. Chance of precipitation is 40%.",
           "is_daytime": true,
           "name": "Thursday",
-          "precipitation_probability": 44,
-          "short_forecast": "Chance Rain Showers then Partly Sunny",
+          "precipitation_probability": 37,
+          "short_forecast": "Chance Rain Showers",
           "start_time": "2026-12-10T06:00:00-05:00",
           "temperature": 55,
           "temperature_unit": "F",
           "wind": "5 to 15 mph W"
         },
         {
-          "detailed_forecast": "Partly cloudy, with a low around 38.",
+          "detailed_forecast": "A slight chance of rain showers before 7pm. Partly cloudy, with a low around 38. Chance of precipitation is 20%.",
           "is_daytime": false,
           "name": "Thursday Night",
-          "precipitation_probability": 4,
-          "short_forecast": "Partly Cloudy",
+          "precipitation_probability": 16,
+          "short_forecast": "Slight Chance Rain Showers then Partly Cloudy",
           "start_time": "2026-12-10T18:00:00-05:00",
           "temperature": 38,
           "temperature_unit": "F",
           "wind": "15 mph W"
         },
         {
-          "detailed_forecast": "Sunny, with a high near 52.",
+          "detailed_forecast": "Sunny, with a high near 50.",
           "is_daytime": true,
           "name": "Friday",
           "precipitation_probability": 0,
           "short_forecast": "Sunny",
           "start_time": "2026-12-11T06:00:00-05:00",
-          "temperature": 52,
+          "temperature": 50,
           "temperature_unit": "F",
           "wind": "10 to 15 mph NW"
         },
         {
-          "detailed_forecast": "Clear, with a low around 34.",
+          "detailed_forecast": "Clear, with a low around 32.",
           "is_daytime": false,
           "name": "Friday Night",
           "precipitation_probability": 0,
           "short_forecast": "Clear",
           "start_time": "2026-12-11T18:00:00-05:00",
-          "temperature": 34,
+          "temperature": 32,
           "temperature_unit": "F",
           "wind": "0 to 5 mph NW"
         },
         {
-          "detailed_forecast": "Sunny, with a high near 58.",
+          "detailed_forecast": "Sunny, with a high near 56.",
           "is_daytime": true,
           "name": "Saturday",
           "precipitation_probability": 0,
           "short_forecast": "Sunny",
           "start_time": "2026-12-12T06:00:00-05:00",
-          "temperature": 58,
+          "temperature": 56,
           "temperature_unit": "F",
           "wind": "0 to 5 mph SE"
         },
@@ -4784,7 +4762,7 @@
           "detailed_forecast": "Partly cloudy, with a low around 39.",
           "is_daytime": false,
           "name": "Saturday Night",
-          "precipitation_probability": 9,
+          "precipitation_probability": 4,
           "short_forecast": "Partly Cloudy",
           "start_time": "2026-12-12T18:00:00-05:00",
           "temperature": 39,
@@ -4792,26 +4770,48 @@
           "wind": "5 mph SE"
         },
         {
-          "detailed_forecast": "A chance of rain showers after 7am. Partly sunny, with a high near 60. Chance of precipitation is 50%.",
+          "detailed_forecast": "A chance of rain showers after 7am. Partly sunny, with a high near 58. Chance of precipitation is 40%.",
           "is_daytime": true,
           "name": "Sunday",
-          "precipitation_probability": 52,
+          "precipitation_probability": 40,
           "short_forecast": "Chance Rain Showers",
           "start_time": "2026-12-13T06:00:00-05:00",
-          "temperature": 60,
+          "temperature": 58,
           "temperature_unit": "F",
-          "wind": "5 to 10 mph SE"
+          "wind": "5 to 10 mph E"
         },
         {
-          "detailed_forecast": "Rain showers likely. Mostly cloudy, with a low around 49.",
+          "detailed_forecast": "Rain showers likely. Mostly cloudy, with a low around 49. Chance of precipitation is 70%.",
           "is_daytime": false,
           "name": "Sunday Night",
-          "precipitation_probability": 67,
+          "precipitation_probability": 68,
           "short_forecast": "Rain Showers Likely",
           "start_time": "2026-12-13T18:00:00-05:00",
           "temperature": 49,
           "temperature_unit": "F",
           "wind": "5 to 10 mph E"
+        },
+        {
+          "detailed_forecast": "Rain showers likely. Mostly cloudy, with a high near 60. Chance of precipitation is 70%.",
+          "is_daytime": true,
+          "name": "Monday",
+          "precipitation_probability": 66,
+          "short_forecast": "Rain Showers Likely",
+          "start_time": "2026-12-14T06:00:00-05:00",
+          "temperature": 60,
+          "temperature_unit": "F",
+          "wind": "5 to 10 mph NE"
+        },
+        {
+          "detailed_forecast": "A chance of rain showers before 1am. Mostly cloudy, with a low around 45.",
+          "is_daytime": false,
+          "name": "Monday Night",
+          "precipitation_probability": 37,
+          "short_forecast": "Chance Rain Showers",
+          "start_time": "2026-12-14T18:00:00-05:00",
+          "temperature": 45,
+          "temperature_unit": "F",
+          "wind": "5 to 10 mph W"
         }
       ],
       "hourly_next_periods": [
@@ -4821,32 +4821,10 @@
           "name": "",
           "precipitation_probability": 0,
           "short_forecast": "Partly Sunny",
-          "start_time": "2026-12-07T13:00:00-05:00",
-          "temperature": 60,
+          "start_time": "2026-12-08T07:00:00-05:00",
+          "temperature": 44,
           "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": true,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Partly Sunny",
-          "start_time": "2026-12-07T14:00:00-05:00",
-          "temperature": 60,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": true,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Partly Sunny",
-          "start_time": "2026-12-07T15:00:00-05:00",
-          "temperature": 59,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
+          "wind": "5 mph E"
         },
         {
           "detailed_forecast": "",
@@ -4854,54 +4832,76 @@
           "name": "",
           "precipitation_probability": 0,
           "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T16:00:00-05:00",
+          "start_time": "2026-12-08T08:00:00-05:00",
+          "temperature": 42,
+          "temperature_unit": "F",
+          "wind": "5 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T09:00:00-05:00",
+          "temperature": 48,
+          "temperature_unit": "F",
+          "wind": "5 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T10:00:00-05:00",
+          "temperature": 51,
+          "temperature_unit": "F",
+          "wind": "10 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T11:00:00-05:00",
+          "temperature": 53,
+          "temperature_unit": "F",
+          "wind": "10 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T12:00:00-05:00",
+          "temperature": 55,
+          "temperature_unit": "F",
+          "wind": "10 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Partly Sunny",
+          "start_time": "2026-12-08T13:00:00-05:00",
+          "temperature": 57,
+          "temperature_unit": "F",
+          "wind": "10 mph E"
+        },
+        {
+          "detailed_forecast": "",
+          "is_daytime": true,
+          "name": "",
+          "precipitation_probability": 0,
+          "short_forecast": "Mostly Sunny",
+          "start_time": "2026-12-08T14:00:00-05:00",
           "temperature": 58,
           "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": true,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Sunny",
-          "start_time": "2026-12-07T17:00:00-05:00",
-          "temperature": 56,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": false,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Clear",
-          "start_time": "2026-12-07T18:00:00-05:00",
-          "temperature": 54,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": false,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Mostly Clear",
-          "start_time": "2026-12-07T19:00:00-05:00",
-          "temperature": 52,
-          "temperature_unit": "F",
-          "wind": "10 mph NW"
-        },
-        {
-          "detailed_forecast": "",
-          "is_daytime": false,
-          "name": "",
-          "precipitation_probability": 0,
-          "short_forecast": "Clear",
-          "start_time": "2026-12-07T20:00:00-05:00",
-          "temperature": 50,
-          "temperature_unit": "F",
-          "wind": "5 mph NW"
+          "wind": "5 mph E"
         }
       ],
       "latitude": 33.749,
