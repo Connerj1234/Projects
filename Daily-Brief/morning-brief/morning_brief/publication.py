@@ -15,16 +15,26 @@ def fields(item: dict, *names: str) -> dict:
     return {key: item[key] for key in names if key in item and isinstance(item[key], (str, int, float, type(None)))}
 
 
-def widget_feed(facts: dict[str, Any]) -> dict[str, Any]:
+def widget_feed(facts: dict[str, Any], briefing: dict[str, Any] | None = None) -> dict[str, Any]:
     result = fields(facts, "date", "generated_at", "markets_updated_at")
+    if briefing is None:
+        from morning_brief.prioritization import build_briefing
+        briefing = build_briefing(facts)
+    # Publish only identifiers for cards actually rendered in this dated edition.
     for section in NEWS:
         result[section] = [
-            fields(item, "title", "source") for item in facts.get(section, [])
-            if item.get("title") and not item.get("error")
+            {**fields(item, "title", "source"), "target": f"{section}-{index}"}
+            for index, item in enumerate(briefing.get("news", {}).get(section, [])[:6])
         ]
-        for story in result[section]:
-            if "Google News" in (story.get("source") or ""):
-                story["source"] = "Google News"
+    lead = briefing.get("one_thing", {})
+    result["highlights"] = []
+    if lead.get("title") and lead.get("kind") != "status":
+        result["highlights"].append({"title": lead["title"], "source": "One thing to know", "target": "lead"})
+    for index, item in enumerate(briefing.get("highlights", [])):
+        result["highlights"].append({
+            "title": item["title"], "source": item.get("source") or item["kind"].title(),
+            "target": f"highlight-{index}",
+        })
     result["market_watchlist"] = [
         {**fields(item, "symbol"), "error": "Unavailable"} if item.get("error")
         else fields(item, "symbol", "price", "change_percent")

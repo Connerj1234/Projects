@@ -7,6 +7,7 @@ const [ink, muted, green, red, dim] = light
   ? ["#17201d", "#58635e", "#1c5b47", "#a13f37", "#c4c4ba"]
   : ["#f5f5f6", "#b3b3bb", "#94debf", "#ff948c", "#525258"]
 const home = "https://dailybrief.connerjamison.com/"
+let edition = home
 const widget = new ListWidget()
 widget.url = home
 const background = new LinearGradient()
@@ -68,14 +69,14 @@ function stories(items) {
   const seen = new Set()
   const result = []
   for (const item of items || []) {
-    if (!item.title || item.error) continue
+    if (!item.title || item.error || /add us on google|add as a preferred source/i.test(item.title)) continue
     const google = item.source?.includes("Google News")
     const split = google ? item.title.lastIndexOf(" - ") : -1
     const title = split < 0 ? item.title : item.title.slice(0, split)
     if (seen.has(title)) continue
     seen.add(title)
     const source = split < 0 ? item.source : item.title.slice(split + 3)
-    result.push({ title, caption: source?.replace(/^NPR Topics:.*/, "NPR") || "News" })
+    result.push({ title, target:item.target, caption: source?.replace(/^NPR Topics:.*/, "NPR") || "News" })
   }
   return result
 }
@@ -103,9 +104,12 @@ function renderItems(items, lap) {
   for (let i = 0; i < count; i++) {
     const item = items[(lap * count + i) % items.length]
     widget.addSpacer()
-    label(widget, item.caption, Font.semiboldSystemFont(12), muted)
-    widget.addSpacer(3)
-    label(widget, item.title, Font.mediumSystemFont(large ? 16 : 14), ink, 2)
+    const card = widget.addStack()
+    card.layoutVertically()
+    card.url = item.target ? edition + "#" + item.target : widget.url
+    label(card, item.caption, Font.semiboldSystemFont(12), muted)
+    card.addSpacer(3)
+    label(card, item.title, Font.mediumSystemFont(large ? 16 : 14), ink, 2)
   }
 }
 
@@ -136,7 +140,9 @@ function render(data, cached) {
   const elapsed = Math.max(0, now - generated)
   const slot = Math.floor(elapsed / interval)
   const quotes = (data.market_watchlist || []).filter(q => q.symbol && !q.error)
+  const highlights = stories(data.highlights)
   const sections = [
+    {name:"Highlights", items:highlights},
     {name:"Atlanta", items:stories(data.local_news)},
     {name:"Sports", items:sports(data, generated)},
     {name:"Markets", items:stories(data.market_news), quotes},
@@ -149,16 +155,19 @@ function render(data, cached) {
   try {
     if (fm.fileExists(navigation)) {
       const last = JSON.parse(fm.readString(navigation))
-      if (last.stamp === data.generated_at) {
+      if (last.stamp === data.generated_at && last.count === sections.length) {
         const step = action === "next" ? 1 : action === "previous" ? -1 : slot - last.slot
         index = (last.index + step + sections.length) % sections.length
       }
     }
-    fm.writeString(navigation, JSON.stringify({stamp:data.generated_at, slot, index}))
+    fm.writeString(navigation, JSON.stringify({stamp:data.generated_at, slot, index, count:sections.length}))
   } catch (e) { console.log(String(e)) }
   const lap = Math.floor(slot / sections.length)
   const section = sections[index]
+  edition = home + data.date + ".html"
+  widget.url = edition + "#" + (section.quotes ? "markets" : section.name === "Sports" ? "sports" : section.items[0].target || "lead")
   const header = row()
+  header.url = edition
   label(header, "Daily Brief", new Font("Georgia", large ? 26 : 20))
   header.addSpacer()
   const stamp = eastern(generated, {month:"short", day:"numeric"})
@@ -168,7 +177,11 @@ function render(data, cached) {
   if (section.quotes) {
     renderMarkets(section.quotes, section.items, lap)
   }
-  else renderItems(section.items, section.name === "Sports" ? 0 : lap)
+  else if (section.items === highlights) {
+    const rest = highlights.slice(1)
+    const start = rest.length ? (lap * 2) % rest.length : 0
+    renderItems([highlights[0], ...rest.slice(start), ...rest.slice(0, start)], 0)
+  } else renderItems(section.items, section.name === "Sports" ? 0 : lap)
   widget.addSpacer()
   const footer = row()
   const buttons = large && sections.length > 1 && typeof footer.addButton === "function"

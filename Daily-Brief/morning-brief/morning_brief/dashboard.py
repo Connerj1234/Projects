@@ -12,7 +12,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from morning_brief.markdown_email import markdown_to_html
-from morning_brief.prioritization import NEWS_SECTIONS, SECTION_LABELS
+from morning_brief.prioritization import NEWS_SECTIONS, SECTION_LABELS, display_highlights
 from morning_brief.publication import check_public_text, widget_feed
 from morning_brief.time_format import format_eastern, eastern_datetime
 
@@ -32,7 +32,7 @@ def write_dashboard(
     refresh_archive_navigation(output_dir, date_slug)
     write_archive(output_dir, archive)
     page = render_dashboard(facts, briefing, archive[:30], ai_summary)
-    feed = json.dumps(widget_feed(facts), separators=(",", ":"), sort_keys=True, allow_nan=False)
+    feed = json.dumps(widget_feed(facts, briefing), separators=(",", ":"), sort_keys=True, allow_nan=False)
     check_public_text(page)
     check_public_text(feed)
     dated_path = output_dir / f"{date_slug}.html"
@@ -268,12 +268,8 @@ def render_dashboard(
         """
 
     weather = "".join(weather_card(item) for item in facts.get("weather", []))
-    lead_identity = (one.get("title"), one.get("link"))
-    highlights = [
-        item for item in briefing.get("actions", [])
-        if not one.get("title") or (item.get("title"), item.get("link")) != lead_identity
-    ]
-    actions = "".join(action_card(item) for item in highlights[:4])
+    highlights = display_highlights(briefing)
+    actions = "".join(action_card(item, index) for index, item in enumerate(highlights[:4]))
     if not actions:
         actions = '<p class="empty">No additional highlights this morning.</p>'
     changes = "".join(news_card(item, compact=True) for item in briefing.get("new_items", [])[:6])
@@ -295,7 +291,7 @@ def render_dashboard(
     body = f"""
       {dashboard_header(date, max(archive, default=date))}
       <main>
-        <section class="signal">
+        <section class="signal" id="lead">
           <p class="eyebrow">ONE THING TO KNOW</p>
           <h2>{escape(one.get('title', 'A quiet start'))}</h2>
           <p>{escape(one.get('detail') or one.get('summary') or '')}</p>
@@ -303,7 +299,7 @@ def render_dashboard(
           {alert_details(one)}
         </section>
         {ai_block}
-        <section>
+        <section id="highlights">
           <div class="section-heading"><div><p class="eyebrow">RIGHT NOW</p><h2>Today’s highlights</h2></div></div>
           <div class="card-grid actions">{actions}</div>
         </section>
@@ -311,11 +307,11 @@ def render_dashboard(
           <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Weather</h2></div></div>
           <div class="card-grid weather-grid">{weather or '<p class="empty">Weather unavailable.</p>'}</div>
         </section>
-        <section>
+        <section id="sports">
           <div class="section-heading"><div><p class="eyebrow">COMING UP</p><h2>Sports & events</h2></div></div>
           <div class="sport-groups">{sports_groups}</div>
         </section>
-        <section>
+        <section id="markets">
           <div class="section-heading"><div><p class="eyebrow">WATCHLIST</p><h2>Markets</h2></div></div>
           <div class="ticker-grid">{markets or '<p class="empty">Market data unavailable.</p>'}</div>
         </section>
@@ -406,9 +402,9 @@ def daily_weather_rows(periods: list[dict[str, Any]]) -> str:
     return '<div class="daily-forecast"><div class="daily-labels"><span>Day / conditions</span><span>Low / high</span></div>' + ''.join(rows) + '</div>'
 
 
-def action_card(item: dict[str, Any]) -> str:
+def action_card(item: dict[str, Any], index: int = 0) -> str:
     return (
-        f'<article class="card action {escape(item.get("kind", "status"))}">'
+        f'<article class="card action {escape(item.get("section") or item.get("kind", "status"))}" id="highlight-{index}">'
         f'<p class="eyebrow">{escape(str(item.get("kind", "notice")).upper())}</p>'
         f'<h3>{escape(item.get("title"))}</h3><p>{escape(item.get("detail"))}</p>'
         f'{optional_link(item.get("link"), "Details")}{alert_details(item)}</article>'
@@ -425,7 +421,7 @@ def alert_details(item: dict[str, Any]) -> str:
 
 
 def news_section(section: str, items: list[dict[str, Any]]) -> str:
-    stories = "".join(news_card(item) for item in items[:6])
+    stories = "".join(news_card(item, target=f"{section}-{index}") for index, item in enumerate(items[:6]))
     if not stories:
         stories = '<p class="empty">No items collected.</p>'
     return (
@@ -436,16 +432,17 @@ def news_section(section: str, items: list[dict[str, Any]]) -> str:
     )
 
 
-def news_card(item: dict[str, Any], compact: bool = False) -> str:
+def news_card(item: dict[str, Any], compact: bool = False, target: str = "") -> str:
+    anchor = f' id="{escape(target)}"' if target else ""
     summary = str(item.get("summary", ""))
     if compact or len(summary) > 260:
         summary = summary[:257].rstrip() + ("…" if len(summary) > 257 else "")
     return f"""
-      <article class="story">
+      <article class="story"{anchor}>
         <div class="story-copy">
           <p class="source">{escape(item.get('source'))} · {escape(format_eastern(item.get('published_at')))}</p>
           <h4>{news_headline_link(item.get('link'), item.get('title'))}</h4>
-          {f'<p>{escape(summary)}</p>' if summary else ''}
+{f'          <p>{escape(summary)}</p>' if summary else ''}
         </div>
       </article>
     """
@@ -623,6 +620,7 @@ NAVIGATION_CSS = """
 
 
 CSS = """
+main :target{outline:3px solid var(--green);outline-offset:5px;scroll-margin:16px}
 :root{--ink:#17201d;--muted:#66706b;--paper:#f3f0e8;--card:#fffdf8;--line:#d9d5ca;--green:#1c5b47;--lime:#dce9a8;--red:#a13f37;--shadow:0 14px 35px rgba(34,45,40,.08)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}a{color:inherit}body>header,main,footer{width:min(1120px,calc(100% - 32px));margin-inline:auto}.hero{display:flex;justify-content:space-between;gap:40px;padding:64px 0 34px;border-bottom:1px solid var(--line)}.hero.compact{display:block}.hero h1{font-family:Georgia,serif;font-size:clamp(3rem,8vw,6.4rem);font-weight:500;letter-spacing:-.055em;line-height:.96;margin:.16em 0}.hero.compact h1{font-size:clamp(2.6rem,6vw,5rem)}.eyebrow{color:var(--green);font-size:.72rem;font-weight:800;letter-spacing:.14em;margin:0 0 8px}.lede{color:var(--muted);font-size:1.08rem;max-width:620px}main>section{padding:42px 0;border-bottom:1px solid var(--line)}.signal{background:var(--green);color:white;margin-top:30px;padding:36px;border-radius:18px;border:0;box-shadow:var(--shadow)}.signal .eyebrow{color:var(--lime)}.signal h2{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:500;line-height:1.05;max-width:800px;margin:10px 0}.signal p:not(.eyebrow){max-width:760px;color:#e7eee9}.editorial{padding:26px 30px;margin-top:18px;background:#e7eadb;border:1px solid #cdd3b4;border-radius:14px}.editorial p:last-child{margin-bottom:0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-heading h2{font-family:Georgia,serif;font-size:2.25rem;font-weight:500;letter-spacing:-.03em;margin:0}.quiet,.empty{color:var(--muted)}.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 18px rgba(34,45,40,.035)}.card h3{margin:4px 0 8px;font-size:1.05rem}.card p:last-child{margin-bottom:0}.action{border-top:4px solid var(--green)}.action.weather{border-top-color:var(--red)}.story-list{display:grid;gap:8px}.story{display:flex;justify-content:space-between;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.story h4{font-size:1.05rem;line-height:1.35;margin:3px 0}.story p{color:var(--muted);font-size:.9rem;margin:7px 0 0}.story .source{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}.story-link{text-decoration:underline;text-decoration-color:#92aa9f;text-decoration-thickness:1px;text-underline-offset:3px}.story-link:hover{color:var(--green);text-decoration-thickness:2px}.story-link:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:2px}.link-arrow{display:inline-block;color:var(--green);font-size:.82em;font-weight:800;text-decoration:none}.badge{display:inline-block;background:#eee9dd;border-radius:20px;padding:2px 7px;margin-left:5px;text-transform:none;letter-spacing:0}.badge.new{background:var(--lime);color:#334018}.save{align-self:start;border:0;background:transparent;color:var(--green);font-size:1.45rem;cursor:pointer}.save.saved{color:#bd7d16}.news-group{padding:20px 0}.news-group h3{font-family:Georgia,serif;font-size:1.55rem;font-weight:500}.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.filter{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:transparent;color:var(--ink);cursor:pointer}.filter.active{background:var(--ink);color:white}.ticker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.ticker{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.ticker span{display:block;color:var(--muted);font-size:.75rem}.ticker .price{text-align:right;font-weight:700}.ticker .up{color:var(--green)}.ticker .down{color:var(--red)}.text-link,.back{display:inline-block;margin-top:8px;font-weight:700;text-underline-offset:3px}.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;padding:30px 0}.compare-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}.compare-card h2{font-family:Georgia,serif;font-size:2rem;margin:0}.model-output{margin-top:24px}.meta{color:var(--muted);font-size:.8rem}footer{padding:30px 0 60px;color:var(--muted);font-size:.8rem}
 .sport-groups{display:grid;gap:28px}.sport-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}.sport-heading h3{font-family:Georgia,serif;font-size:1.55rem;font-weight:500;margin:0}.sport-heading span{color:var(--muted);font-size:.75rem}.news-group{padding:0;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.news-group summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;cursor:pointer;font-family:Georgia,serif;font-size:1.55rem;list-style:none}.news-group summary::-webkit-details-marker{display:none}.news-group summary:after{content:'+';font-family:Inter,sans-serif;color:var(--green);font-size:1.5rem}.news-group[open] summary:after{content:'−'}.news-group .story-list{padding:0 12px 12px}.story-count{margin-left:auto;color:var(--muted);font-family:Inter,sans-serif;font-size:.75rem}.filters{scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x;overscroll-behavior-inline:contain}.filters::-webkit-scrollbar{display:none}
@@ -650,6 +648,18 @@ CSS = """
 
 
 SCRIPT = """
+function revealStory() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  const group = target.closest('.news-group');
+  if (group) {
+    if (group.hidden) document.querySelector('[data-filter="all"]').click();
+    group.open = true;
+  }
+  target.scrollIntoView({block:'center'});
+}
+window.addEventListener('hashchange',revealStory);
+window.addEventListener('load',revealStory);
 const filters=document.querySelectorAll('.filter');filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));button.classList.add('active');const wanted=button.dataset.filter;document.querySelectorAll('.news-group').forEach(group=>{const matches=wanted==='all'||group.dataset.section===wanted;group.hidden=!matches;if(wanted!=='all')group.open=matches})}));
 """
 

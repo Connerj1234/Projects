@@ -5,15 +5,16 @@ const path = require('node:path')
 const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor
 const script = fs.readFileSync(path.join(__dirname, 'Daily Brief.js'), 'utf8')
 const run = new AsyncFunction('api', 'const { Date, ListWidget, Font, LinearGradient, Color, FileManager, Request, Script, config, args, console } = api;\n' + script)
-let clock, action, output, widget, preview
+let links, clock, action, output, widget, preview
 class Clock extends Date { constructor(...args){ super(...(args.length ? args : [clock])) } }
 class Stack {
   addButton(text, options){ assert(options.id) }
   addStack(){ return new Stack() }
   centerAlignContent(){}
+  layoutVertically(){}
   setPadding(){}
   addSpacer(){}
-  addText(text){ output.push(text); return {} }
+  addText(text){ if(this.url) links.set(text,this.url); output.push(text); return {} }
   presentLarge(){ preview = true }
 }
 class Font {
@@ -28,6 +29,7 @@ const fm = {documentsDirectory(){}, joinPath(_,name){return name}, fileExists:na
 const interval = 45 * 60000
 async function check(feed, slot, theme='', family='large'){
   if (feed) clock = Date.parse(feed.generated_at) + interval * slot
+  links = new Map()
   output = []
   await run({
     Date: Clock, ListWidget: Stack, Font, LinearGradient: class {}, Color: class { constructor(hex){this.hex=hex} },
@@ -50,9 +52,14 @@ async function main(){
   const feed = JSON.parse(fs.readFileSync(feedPath))
   clock = Date.parse(feed.generated_at)
   assert((await check(null)).join(' ').includes('Couldn’t'))
-  for (const [slot,name] of ['ATLANTA','SPORTS','MARKETS','HEADLINES','TECH & AI','ATLANTA'].entries()){
+  for (const [slot,name] of ['HIGHLIGHTS','ATLANTA','SPORTS','MARKETS','HEADLINES','TECH & AI','HIGHLIGHTS'].entries()){
     const result = await check(feed,slot)
     assert.equal(result[2],name)
+    if(name === 'HIGHLIGHTS') assert.equal(result[4],feed.highlights[0].title)
+    for(const item of [...feed.highlights,...feed.local_news,...feed.general_news,...feed.tech_ai]){
+      if(result.includes(item.title) && (name==='HIGHLIGHTS')===feed.highlights.includes(item))
+        assert.equal(links.get(item.title),'https://dailybrief.connerjamison.com/'+feed.date+'.html#'+item.target)
+    }
     if (name === 'MARKETS' && fs.existsSync(path.join(outputDir,'index.html'))) {
       const config = JSON.parse(fs.readFileSync(path.join(__dirname,'../morning-brief/config.json')))
       assert.deepEqual(feed.market_watchlist.map(q=>q.symbol),config.market_watchlist.map(q=>q.symbol))
@@ -71,24 +78,24 @@ async function main(){
     assert.equal(widget.refreshAfterDate-clock, stale ? 15 * 60000 : interval)
     if(slot<5) console.log(result.slice(2,5).join(' | '))
   }
-  for(const [id,name] of [["previous","TECH & AI"],["next","ATLANTA"],["next","SPORTS"]]){
+  for(const [id,name] of [["previous","TECH & AI"],["next","HIGHLIGHTS"],["next","ATLANTA"]]){
     action = {id}
     assert.equal((await check(null))[2],name)
   }
   action = null
-  assert.equal((await check(feed,5))[2],"SPORTS")
+  assert.equal((await check(feed,6))[2],"ATLANTA")
   files.delete("dailybrief-position.json")
   clock += interval
-  assert.equal((await check(null))[2],'SPORTS')
+  assert.equal((await check(null))[2],'ATLANTA')
   assert(output[1].includes('Saved'))
   await check(feed,0,'light',null)
   assert(preview)
   files.clear()
-  await check({...feed,sports:null},1,'','medium')
+  await check({...feed,sports:null},2,'','medium')
   assert.equal(output[2],'MARKETS')
   files.clear()
   const quotes = Array.from({length:8}, (_,i)=>({symbol:"TEST"+i,price:100+i,change_percent:i-4}))
-  const markets = await check({...feed,market_watchlist:quotes},2)
+  const markets = await check({...feed,market_watchlist:quotes},3)
   for (const quote of quotes) assert(markets.includes(quote.symbol))
   files.clear()
   for (const file of archives){

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from morning_brief.prioritization import NEWS_SECTIONS, SECTION_LABELS, build_briefing
+from morning_brief.prioritization import NEWS_SECTIONS, SECTION_LABELS, build_briefing, display_highlights
 from morning_brief.time_format import format_eastern
 
 
@@ -29,13 +29,10 @@ def render_fallback(
         lines.extend(["## Editor’s Note", ai_summary.strip(), ""])
 
     lines.append("## Right Now")
-    actions = [
-        item for item in briefing.get("actions", [])
-        if (item.get("title"), item.get("link")) != (one.get("title"), one.get("link"))
-    ][:4]
+    actions = display_highlights(briefing)
     if actions:
         for item in actions:
-            lines.append(f"- **{item.get('title')}** — {item.get('detail', '')}")
+            lines.append(f"- **{markdown_link(item.get('title'), item.get('link'))}** — {item.get('detail', '')}")
     else:
         lines.append("- No additional highlights this morning.")
 

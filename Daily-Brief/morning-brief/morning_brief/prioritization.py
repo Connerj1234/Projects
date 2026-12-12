@@ -28,6 +28,70 @@ SECTION_LABELS = {
 WORD_RE = re.compile(r"[a-z0-9]+")
 
 
+def normalize_story(item: dict[str, Any]) -> dict[str, Any] | None:
+    title = str(item.get("title") or "").strip()
+    if item.get("error") or not title or re.search(
+        r"add us on google|add (?:us )?as a preferred source|^sign in to (?:instagram|facebook)", title, re.I
+    ):
+        return None
+    source = item.get("source") or "News"
+    summary = item.get("summary") or ""
+    if "Google News" in source:
+        headline, separator, publisher = title.rpartition(" - ")
+        if separator and headline and 1 < len(publisher) <= 60:
+            title, source = headline, publisher
+        else:
+            source = "Google News"
+    if story_fingerprint(summary) in {story_fingerprint(title), story_fingerprint(f"{title} {source}")}:
+        summary = ""
+    return {**item, "title": title, "source": source, "summary": summary}
+
+
+def select_highlights(
+    lead: dict[str, Any], actions: list[dict[str, Any]],
+    new_items: list[dict[str, Any]], generated_at: str | None,
+) -> list[dict[str, Any]]:
+    """Prefer qualifying actions, then fresh, linked stories from other sections."""
+    selected = []
+    seen = set()
+
+    def keys(item):
+        title = item["title"]
+        result = {("title", story_fingerprint(title))}
+        if item.get("link"):
+            result.add(("link", item["link"]))
+        # Several local outlets often cover the same fleet rollout.
+        if (re.search(r"\bMARTA\b", title, re.I)
+                and re.search(r"\b(?:railcars?|new (?:\w+ )?trains?)\b", title, re.I)
+                and re.search(r"\b(?:service|launch|run|running|operating|roll(?:ing)? out)\b", title, re.I)):
+            result.add(("topic", "MARTA fleet rollout"))
+        return result
+
+    seen.update(keys(lead))
+    for item in actions + new_items:
+        if "section" in item:
+            if item["section"] == "traffic_commute" or not is_recent(item.get("published_at"), generated_at, 36):
+                continue
+            if not str(item.get("link") or "").startswith(("https://", "http://")):
+                continue
+            item = {**item, "kind": item["section_label"], "detail": item.get("summary") or item["source"]}
+        identity = keys(item)
+        if seen.isdisjoint(identity):
+            seen.update(identity)
+            selected.append(item)
+            if len(selected) == 4:
+                break
+    return selected
+
+
+def display_highlights(briefing: dict[str, Any]) -> list[dict[str, Any]]:
+    if "highlights" in briefing:
+        return briefing["highlights"]
+    lead = briefing.get("one_thing", {})
+    return [item for item in briefing.get("actions", [])
+            if (item.get("title"), item.get("link")) != (lead.get("title"), lead.get("link"))][:4]
+
+
 def build_briefing(
     facts: dict[str, Any],
     previous_facts: dict[str, Any] | None = None,
@@ -45,7 +109,8 @@ def build_briefing(
         ranked: list[dict[str, Any]] = []
         seen: set[str] = set()
         for item in facts.get(section, []):
-            if item.get("error") or not item.get("title"):
+            item = normalize_story(item)
+            if not item:
                 continue
             fingerprint = story_fingerprint(str(item.get("title", "")))
             if not fingerprint or fingerprint in seen:
@@ -69,7 +134,7 @@ def build_briefing(
         news[section] = ranked
         all_news.extend(ranked)
 
-    actions = build_actions(facts, today, market_move_threshold)
+    actions = build_actions({**facts, "traffic_commute": news["traffic_commute"]}, today, market_move_threshold)
     new_items = balanced_new_items(news, limit=8)
     repeated_items = sum(1 for item in all_news if item["repeated"])
     one_thing = choose_one_thing(actions, new_items)
@@ -78,6 +143,7 @@ def build_briefing(
         "date": today,
         "generated_at": facts.get("generated_at"),
         "one_thing": one_thing,
+        "highlights": select_highlights(one_thing, actions, new_items, facts.get("generated_at")),
         "actions": actions,
         "news": news,
         "new_items": new_items,
@@ -201,9 +267,10 @@ def build_actions(
         ):
             continue
         actions.append(
-                {
-                    "kind": "traffic",
-                    "title": concise_headline(title),
+            {
+                "kind": "traffic",
+                "source": item.get("source"),
+                "title": concise_headline(title),
                 "detail": item.get("summary") or f"Reported by {item.get('source', 'a configured source')}.",
                 "link": item.get("link"),
                 "score": 78,
@@ -334,8 +401,9 @@ def collect_story_fingerprints(facts: dict[str, Any]) -> set[str]:
     values: set[str] = set()
     for section in NEWS_SECTIONS:
         for item in facts.get(section, []):
-            if item.get("title"):
-                values.add(story_fingerprint(str(item["title"])))
+            story = normalize_story(item)
+            if story:
+                values.add(story_fingerprint(story["title"]))
     return values
 
 
