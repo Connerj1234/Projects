@@ -1,10 +1,26 @@
 # Daily Brief
 
-Daily Brief is a personal morning briefing system that turns weather, sports, markets, traffic, and news into a concise email and mobile-friendly static dashboard each morning.
+[Open Daily Brief](https://dailybrief.connerjamison.com) · [Past briefs](https://dailybrief.connerjamison.com/archive) · [Scriptable widget](widget/Daily%20Brief.js)
 
-The current architecture is deterministic and local-first. Python collects facts from configured public sources, ranks and deduplicates them, renders the email and dashboard, and preserves the source JSON for inspection. OpenAI is no longer required to produce the brief: it is an optional, narrowly scoped editorial layer that can be disabled entirely.
+Daily Brief collects weather, Atlanta sports, market prices, traffic and news at **7:30 AM Eastern**. A home server ranks the stories once and produces an email, a mobile dashboard and a feed for the iPhone Home Screen widget. Netlify serves the generated site after the server pushes it to GitHub.
 
-The intended production workflow runs unattended on a home server at 7:30 AM Eastern. The server sends the email, writes the static dashboard, commits the generated site to GitHub, and Netlify publishes it at [dailybrief.connerjamison.com](https://dailybrief.connerjamison.com).
+## Reading the brief
+
+The dashboard follows the device theme until you use the sun or moon button. It remembers that choice across dated editions. The lead appears first. Up to four additional highlights prioritize active alerts, games, traffic and watchlist moves, then use fresh stories to fill open slots. A quiet day can have fewer highlights.
+
+The [configuration](morning-brief/config.json) controls the shared watchlist and movement threshold. All three formats use the same public quotes. There is no brokerage connection. The dashboard adds six-month charts.
+
+## iPhone widget
+
+1. Install Scriptable and copy [Daily Brief.js](widget/Daily%20Brief.js) into the Scriptable folder in iCloud Drive, or paste the script into a new script named `Daily Brief`.
+2. Run it once in Scriptable to preview the large layout. Add the large 4×4 Scriptable widget to the Home Screen and select **Daily Brief** under **Edit Widget**.
+3. Leave the parameter blank for dark mode or enter `light` for the paper theme.
+
+The widget reads [latest.json](https://dailybrief.connerjamison.com/latest.json). It requests a new view every 45 minutes, subject to iOS scheduling. The arrows step through Highlights, Atlanta, Sports, Markets, Headlines and Tech & AI. Empty sections are skipped. Rotation changes the view of the morning snapshot. It does not fetch live prices or scores.
+
+Tap a story to open its card in the matching dated brief. The dashboard expands the section and outlines the card. Sports and Markets open their sections. Tap the title for the full edition. The last successful feed is cached for offline use.
+
+Feed changes arrive on refresh. After editing the JavaScript itself, sync the repository copy to Scriptable separately. A Netlify deployment does not update installed scripts.
 
 The [server handoff](docs/server-handoff.md) documents the installed cron job and recovery checks.
 
@@ -20,7 +36,7 @@ The project now treats those responsibilities as application logic:
 | Prioritization | Primarily delegated to the model | Explicit local scoring and urgency rules |
 | Repeated stories | Included in the model input | Fingerprinted and deprioritized locally |
 | Formatting | OpenAI-generated prose | Deterministic Python email and HTML renderers |
-| Main interface | Daily email | Concise email plus a responsive static dashboard and dated archive |
+| Main interface | Daily email | Email, dashboard, archive and Scriptable widget |
 | OpenAI dependency | Part of the normal daily path | Optional short editor's note only |
 | Default API cost | Small recurring charge | Zero when `BRIEF_AI_MODE=off` |
 | Publishing | Email delivery | Email plus Git-connected Netlify deployment |
@@ -45,10 +61,10 @@ This keeps the useful part of the original premise—one personalized brief asse
 2. Python collectors fetch structured facts from public APIs and RSS feeds.
 3. The complete fact set is saved locally as JSON for traceability.
 4. Local rules rank urgent and new items, while stories repeated from the previous brief are deprioritized.
-5. A static HTML dashboard, dated archive, source JSON, and concise email are generated without requiring an API.
+5. Python renders the dashboard, archive, compact widget feed and email. OpenAI is optional and off by default.
 6. Optionally, the OpenAI Responses API writes a short editorial note from a compact set of top-ranked facts.
 7. A multipart HTML and plain-text email is delivered over authenticated SMTP.
-8. The server publishing script commits only the generated `site` directory and pushes it to GitHub.
+8. The server publishing script commits only the approved public files in `site/` and pushes it to GitHub.
 9. Netlify detects the push and deploys the static files; it performs no data collection or AI processing.
 
 The model does not browse the web or collect its own facts. It is an optional editorial layer rather than the renderer, so disabling AI still produces the complete dashboard and email.
@@ -67,7 +83,7 @@ Source selection, followed teams, major-event windows, locations, watchlist symb
 
 ## Technical Highlights
 
-- Python standard library only; no third-party runtime packages
+- Python standard library for collection and publishing
 - Deterministic local ranking, deduplication, email rendering, and dashboard generation
 - Optional OpenAI Responses API editor's note over a bounded set of top-ranked facts
 - Explicit per-source error handling so one unavailable feed does not stop all collection
@@ -84,25 +100,22 @@ Source selection, followed teams, major-event windows, locations, watchlist symb
 Requirements:
 
 - Python 3.10 or newer
+- Node.js for the widget simulator only
 - SMTP credentials only when sending email
 - An OpenAI API key only if the optional editor's note is enabled
 
-From this directory:
+From this directory, generate and test a preview without email credentials or an API key.
 
 ```bash
 cd morning-brief
-cp .env.example .env
+BRIEF_OUTPUT_DIR=./out python3 run_brief.py --dry-run --no-ai
+python3 -m unittest discover -s tests
+node ../widget/test.cjs out/latest.json
 ```
 
-Add the required credentials to `.env`, then preview a brief without sending email:
-
-```bash
-python3 run_brief.py --dry-run --no-ai
-```
+Open `out/index.html` and compare the headlines with the dated email text in `out/`. The simulator checks rotation, saved data, story targets and watchlist consistency. It also exercises any local archived records. Check the actual layout and tap behavior on an iPhone.
 
 If Python on macOS cannot find its trusted certificates, use `SSL_CERT_FILE=/etc/ssl/cert.pem python3 run_brief.py --dry-run --no-ai` with the system CA bundle. A run without any usable weather, sports, news or quotes stops before sending or replacing the published edition. Use `--collect-only` with a separate output directory for diagnostics.
-
-To check a preview from the default output directory, run `python3 -m unittest discover -s tests` and `node ../widget/test.cjs out/latest.json` from `morning-brief`. The widget simulation checks the dashboard and email symbols alongside the feed and exercises the saved archive.
 
 Collect and inspect the source facts without calling OpenAI:
 
@@ -110,7 +123,7 @@ Collect and inspect the source facts without calling OpenAI:
 python3 run_brief.py --collect-only
 ```
 
-Send the finished brief:
+For delivery, copy `.env.example` to `.env` if it does not already exist and add SMTP settings. The following command collects a new edition and sends a real email.
 
 ```bash
 python3 run_brief.py --send
@@ -166,6 +179,7 @@ Daily-Brief/
 │   │   ├── emailer.py         # SMTP delivery
 │   │   ├── markdown_email.py  # Markdown-to-HTML email rendering
 │   │   ├── dashboard.py       # Static dashboard, archive, and comparison UI
+│   │   ├── publication.py     # Public file checks and widget feed fields
 │   │   ├── prioritization.py  # Ranking, deduplication, and compact AI input
 │   │   ├── openai_renderer.py # Optional short AI editorial note
 │   │   ├── render_fallback.py # Deterministic email and Markdown renderer
@@ -174,6 +188,7 @@ Daily-Brief/
 │   ├── scripts/
 │   │   └── update-and-push.sh # Unattended email and static-site publisher
 │   └── run_brief.py           # Command-line entry point
+├── widget/                    # Scriptable source and Node.js simulator
 ├── site/                      # Generated files published by Netlify
 ├── netlify.toml
 └── README.md

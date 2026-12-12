@@ -1,4 +1,6 @@
-# Portfolio Handoff: Add Daily Brief to Personal Projects
+# Historical portfolio handoff
+
+This document records the original email-only portfolio request. For current features and deployment details, use the [project README](../README.md). Daily Brief now includes a [public dashboard](https://dailybrief.connerjamison.com), dated archives and a Scriptable widget. AI is optional. The original card copy below predates these changes.
 
 ## Objective
 

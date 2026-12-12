@@ -1,6 +1,6 @@
 # Morning Brief
 
-Daily email brief for weather, sports, market news, holidays/events, and broad news.
+Python generator for the [dashboard](https://dailybrief.connerjamison.com), email and [Scriptable widget](../README.md#iphone-widget).
 
 The current implementation is intentionally simple to operate:
 
@@ -17,21 +17,17 @@ OpenAI is optional. With `BRIEF_AI_MODE=off`, the complete email and dashboard a
 
 ```bash
 cd morning-brief
-cp .env.example .env
+cp -n .env.example .env
 ```
 
 Edit `.env` with your email settings. Add an API key only if you want the optional editor's note.
 
-Run a local dry run:
+Collect public data with the optional AI note disabled and check the three outputs together.
 
 ```bash
-python3 run_brief.py --dry-run
-```
-
-Generate without any API call:
-
-```bash
-python3 run_brief.py --dry-run --no-ai
+BRIEF_OUTPUT_DIR=./out python3 run_brief.py --dry-run --no-ai
+python3 -m unittest discover -s tests
+node ../widget/test.cjs out/latest.json
 ```
 
 Compare the complete free brief with the same brief plus its live API-written editor's note (this makes one paid API call by default):
@@ -40,7 +36,7 @@ Compare the complete free brief with the same brief plus its live API-written ed
 python3 run_brief.py --dry-run --compare-ai
 ```
 
-Open `out/index.html` for the dashboard. For the Git-connected Netlify deployment, the server publisher writes the same output to the tracked `Daily-Brief/site` directory. Set `BRIEF_BASE_URL` so the email can link back to it.
+Open `out/index.html` for the dashboard. Keep preview output private. The production publisher writes HTML, the compact widget feed, headers and robots file to `Daily-Brief/site/`. Full facts, comparison pages and email text stay in the ignored `morning-brief/private/` directory. Set `BRIEF_BASE_URL` so the email can link back to it.
 
 Send a real email:
 
@@ -50,7 +46,7 @@ python3 run_brief.py --send
 
 ## Server Schedule
 
-The intended production schedule is 7:30 AM Eastern every day. Its cron entry checks the current time in `America/New_York`, so delivery follows daylight-saving changes even though the server itself uses UTC. The systemd examples in `deploy/systemd` provide an alternative scheduler that also pins the timer to `America/New_York`.
+The installed cron schedule is 7:30 AM Eastern every day. Its cron entry checks the current time in `America/New_York`, so delivery follows daylight-saving changes even though the server itself uses UTC. The systemd examples in `deploy/systemd` provide an alternative scheduler that also pins the timer to `America/New_York`.
 
 If the server continues to use cron, do not assume its cron implementation supports `CRON_TZ`. A `30 7 * * *` entry interpreted in UTC runs at 3:30 AM Eastern during daylight saving time. This portable cron entry checks Eastern local time every 30 minutes and sends only at 7:30 AM:
 
@@ -70,17 +66,13 @@ The normal workflow is:
 4. Pull `main` in the server checkout.
 5. Update cron only when the schedule command itself changes.
 
-The most recent known SSH target is:
-
-```bash
-ssh conner@server
-```
+Use the SSH target in the private home server runbook.
 
 Once connected, pull the server checkout:
 
 ```bash
 cd /home/conner/repos/Projects/Daily-Brief
-git pull origin main
+git pull --ff-only origin main
 ```
 
 If that directory ever changes, locate the checkout:
@@ -93,14 +85,14 @@ Then `cd` into the path that command prints and pull:
 
 ```bash
 cd /path/printed/by/find
-git pull origin main
+git pull --ff-only origin main
 ```
 
 After pulling code changes, run a dry run from the app directory:
 
 ```bash
 cd morning-brief
-python3 run_brief.py --dry-run
+BRIEF_OUTPUT_DIR=./out python3 run_brief.py --dry-run --no-ai
 ```
 
 To inspect or change the live schedule:
@@ -200,6 +192,6 @@ Good next additions:
 
 - Google Calendar or iCloud `.ics` events.
 - Gmail digest for important unread/action-needed mail.
-- Portfolio watchlist and earnings calendar.
-- More major-event sports windows, such as World Cup, Olympics, Grand Slams, and major boxing/UFC cards.
+- Earnings dates for the existing watchlist.
+- More major-event sports windows, such as the Olympics and major boxing cards.
 - Delivery to Discord or Pushover in addition to email.

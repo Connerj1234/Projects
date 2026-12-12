@@ -2,9 +2,9 @@
 
 ## Current Setup
 
-The morning brief currently uses the OpenAI API, not a ChatGPT subscription.
+The default configuration uses local ranking and rendering with `BRIEF_AI_MODE=off`. Only the optional editorial note and explicit model comparisons use the OpenAI API.
 
-The server runs `morning-brief/run_brief.py` from cron. The script fetches weather, sports, news RSS, and holiday facts itself, writes the facts to JSON, then locally ranks and renders a static dashboard and concise email. When enabled, the model writes only a short editorial note from a bounded selection of the highest-ranked facts.
+The server runs `morning-brief/scripts/update-and-push.sh` from cron, which invokes `run_brief.py --send`. The script fetches weather, sports, news RSS, and holiday facts itself, writes the facts to JSON, then locally ranks and renders a static dashboard and concise email. When enabled, the model writes only a short editorial note from a bounded selection of the highest-ranked facts.
 
 Default model:
 
@@ -12,7 +12,7 @@ Default model:
 OPENAI_MODEL=gpt-5.4-nano
 ```
 
-This is the cost-first default because the remaining model task is short, constrained synthesis. Use `BRIEF_AI_MODE=off` for a completely local brief, `daily` for a daily note, or `weekly` for a Sunday recap. Run `python3 run_brief.py --dry-run --compare-ai` to compare the complete free brief with the same brief plus the live API-written note before deciding whether to keep it.
+This is the cost-first default because the remaining model task is short, constrained synthesis. Use `BRIEF_AI_MODE=off` for a completely local brief, `daily` for a daily note, or `weekly` for a note on the configured weekday (Sunday by default). Run `python3 run_brief.py --dry-run --compare-ai` to compare the complete free brief with the same brief plus the live API-written note before deciding whether to keep it.
 
 ## Subscription Versus API
 

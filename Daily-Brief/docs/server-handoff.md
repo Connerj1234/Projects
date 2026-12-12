@@ -1,6 +1,8 @@
 # Daily Brief server handoff
 
-The November 24, 2026 audit confirmed one installed cron job for `conner`. It runs at 7:30 a.m. Eastern, sends the email, commits the generated `Daily-Brief/site` files, and pushes `main` for Netlify. The November 24 run completed and served the current brief. Inbox delivery was unverified. Use the checklist below to maintain or recover the job.
+The December 11, 2026 check confirmed one cron entry at 7:30 AM Eastern, a completed email and push, and inbox receipt. The server checkout was updated after that run. A no-send preview and the widget simulation passed on the updated server. The next scheduled run will exercise the updated publisher.
+
+The server now keeps full facts and email text in the ignored `morning-brief/private/` directory. All 91 pairs of historical records were copied and verified before upgrading. The public dashboard includes dated HTML and a reduced `latest.json` feed. Check the [widget setup](../README.md#iphone-widget) when updating the installed script.
 
 Read the private home server runbook at `~/Documents/Codex/HOME-SERVER.md` before changing this setup. Update its inventory and change log when a change affects deployment, scheduling, routing, storage, or shared infrastructure.
 
@@ -45,7 +47,19 @@ git config user.email
 
 If the existing Atlanta United publisher already pushes successfully from this checkout, no additional Git authentication should be necessary.
 
-## 4. Run one complete manual test
+## 4. Verify the checkout
+
+Run these checks from the server’s `Daily-Brief/morning-brief` directory. Use an isolated preview so the production files stay untouched.
+
+```bash
+bash -n scripts/update-and-push.sh
+python3 -m unittest discover -s tests
+preview=$(mktemp -d)
+BRIEF_OUTPUT_DIR="$preview" python3 run_brief.py --dry-run --no-ai
+node ../widget/test.cjs "$preview/latest.json"
+```
+
+### Optional live send and publish
 
 ```bash
 cd /home/conner/repos/Projects/Daily-Brief/morning-brief
@@ -59,7 +73,7 @@ This intentionally sends the email, regenerates `Daily-Brief/site`, commits only
 2. `https://dailybrief.connerjamison.com` shows the new date.
 3. Netlify reports a successful production deploy for the automated commit.
 
-## 5. Replace the old Daily Brief cron entry
+## 5. Verify or restore the single cron entry
 
 Create the log directory before installing the cron command:
 

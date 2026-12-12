@@ -32,7 +32,7 @@ Use these settings for the new project:
 
 The checked-in `Daily-Brief/netlify.toml` also declares `site` as the publish directory and supplies privacy-oriented response headers.
 
-The first deployment will contain only the placeholder until the server runs the publisher once.
+Production serves the generated dashboard, dated archive and `latest.json`. Keep the publish directory set to `site` so local previews and private records stay outside the deployment.
 
 ## Add the subdomain
 
@@ -58,7 +58,7 @@ The repository includes `morning-brief/scripts/update-and-push.sh`. It mirrors t
 2. Pulls the latest `main` with `--ff-only`.
 3. Loads the existing private `.env`.
 4. Generates the site into `Daily-Brief/site` and sends the email.
-5. Stages only `Daily-Brief/site`.
+5. Stages only approved HTML pages, `latest.json`, `_headers` and `robots.txt` under `Daily-Brief/site/`.
 6. Commits and pushes only when the published files changed.
 
 On the server:
@@ -69,7 +69,7 @@ chmod +x morning-brief/scripts/update-and-push.sh
 morning-brief/scripts/update-and-push.sh
 ```
 
-After that succeeds, point the existing 7:30 AM Eastern cron entry at the updater script instead of calling `run_brief.py` directly. Keep cron logging enabled so a failed pull, collection, email, or push remains visible.
+The installed 7:30 AM Eastern cron entry calls the updater script. Avoid scheduling a second job. Keep cron logging enabled so a failed pull, collection, email, or push remains visible.
 
 ## Public-site considerations
 
