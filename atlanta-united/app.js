@@ -593,7 +593,7 @@
     const generatedAt = data.standings?.generatedAt;
     if (generatedAt) {
       const ts = new Date(generatedAt);
-      sidebarLastUpdated.textContent = `Last updated: ${ts.toLocaleString()}`;
+      sidebarLastUpdated.textContent = `Updated ${ts.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`;
     } else {
       sidebarLastUpdated.hidden = true;
     }
