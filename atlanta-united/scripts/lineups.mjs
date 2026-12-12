@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { saveFile } from "./feeds.mjs";
+import { mkdir, readFile } from "node:fs/promises";
 
 const base = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const teamId = "18418";
@@ -95,7 +96,7 @@ export async function syncLineups({ years, fixtures = [], seasonForDate, localDa
     }
     if (JSON.stringify(rows) === JSON.stringify(existing)) continue;
     const output = rows.map(row => JSON.stringify(row)).join(",\n");
-    await writeFile(new URL(`${key}.js`, dir), `${prefix(key)}[\n${output}\n];\n`);
+    await saveFile(new URL(`${key}.js`, dir), `${prefix(key)}[\n${output}\n];\n`);
     console.log(`Saved ${rows.filter(row => row.players).length}/${rows.length} starting XIs for ${key}.`);
   }
 }

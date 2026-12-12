@@ -6,6 +6,19 @@
     return;
   }
 
+  function matchOpponent(match) {
+    const link = document.createElement("a");
+    link.textContent = match.opponent || "-";
+    if (!/^\d+$/.test(match.eventId)) return link.innerHTML;
+    link.href = "https://www.espn.com/soccer/match/_/gameId/" + match.eventId;
+    link.className = "match-link";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = "View match on ESPN (opens in a new tab)";
+    link.setAttribute("aria-label", link.textContent + ", " + formatCompactDate(match.date) + " on ESPN (opens in a new tab)");
+    return link.outerHTML;
+  }
+
   function parseResult(result) {
     if (typeof result !== "string") return null;
     const m = result.match(/^\s*(\d+)\s*-\s*(\d+)\s*\((Win|Draw|Loss)\)\s*$/i);
@@ -77,6 +90,7 @@
       const parsed = parseResult(match.result);
       return {
         date: match.date,
+        eventId: match.eventId,
         opponent: match.opponent,
         venue: match.venue,
         score: parsed?.score ?? "-",
@@ -386,7 +400,7 @@
             return `
               <tr>
                 <td>${formatCompactDate(match.date)}</td>
-                <td>${match.opponent}</td>
+                <td>${matchOpponent(match)}</td>
                 <td>${match.venue}</td>
                 <td>
                   ${match.score}
@@ -521,6 +535,9 @@
   if (westStandingsBody && !preseason) {
     westStandingsBody.innerHTML = renderStandingsRows(data.standings?.west);
   }
+
+  const credit = document.querySelector(".feed-credit");
+  if (credit) credit.hidden = data.standings?.source !== "ASA" && !data.results?.some(m => m.source === "ASA");
 
   if (sidebarLastUpdated) {
     const generatedAt = data.standings?.generatedAt;
@@ -996,7 +1013,7 @@
             return `
               <tr>
                 <td>${formatCompactDate(match.date)}</td>
-                <td>${valueOrDash(match.opponent)}</td>
+                <td>${matchOpponent(match)}</td>
                 <td>${valueOrDash(match.venue)}</td>
                 <td>${resultCell}</td>
               </tr>
@@ -1020,6 +1037,7 @@
         historicalSeasons.find((season) => historicalSeasonKey(season) === String(seasonValue)) ?? historicalSeasons[0];
       if (!selected) return;
       activeHistoricalSeason = selected;
+      if (credit) credit.hidden = selected.tableSource !== "ASA" && !selected.fullSchedule?.some(m => m.source === "ASA");
 
       const pulse = selected.seasonPulse ?? {};
       const roster = Array.isArray(selected.rosterStats) ? selected.rosterStats : [];

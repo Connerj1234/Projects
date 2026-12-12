@@ -1461,3 +1461,21 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     flex: 1;
   }
 }
+
+.match-link {
+  color: inherit;
+  text-decoration: none;
+}
+.match-link::after {
+  content: "\00a0↗";
+  font-size: .85em;
+  color: var(--gold);
+}
+.match-link:hover, .match-link:focus-visible, .feed-credit a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.feed-credit {
+  color: var(--muted);
+}

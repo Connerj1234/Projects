@@ -1,5 +1,6 @@
 import { syncLineups, readLineups } from "./lineups.mjs";
-import { readFile, writeFile } from "node:fs/promises";
+import { createReader, fromASA, validTable, matchKey, saveFile } from "./feeds.mjs";
+import { readFile } from "node:fs/promises";
 
 const TEAM_NAME = "Atlanta United";
 const TEAM_ID = "18418";
@@ -59,7 +60,7 @@ function buildHistoricalSeasons(seasonRows, fixturesBySeason, standingsBySeason,
           : record;
       const pulsePoints = completedCount > 0 ? snapshot.stats.points : row.points;
       const standings = standingsBySeason.get(season) ?? { east: [], west: [], atlanta: null };
-      const tableSnapshot = standings.east.length > 0 ? standings.east : standings.west;
+      const tableSnapshot = standings.east;
       const rosterStats = (rosterBySeason?.get(season) ?? []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
 
       return {
@@ -83,6 +84,7 @@ function buildHistoricalSeasons(seasonRows, fixturesBySeason, standingsBySeason,
         },
         fullSchedule: fixtures.map((match) => ({
           date: match.date,
+          eventId: match.eventId,
           opponent: match.opponent,
           venue: match.venue,
           competition: match.competition,
@@ -98,45 +100,12 @@ function buildHistoricalSeasons(seasonRows, fixturesBySeason, standingsBySeason,
     });
 }
 
-function buildHistoricalSeasonsFallback() {
-  return STATIC_SEASON_HISTORY
-    .slice()
-    .sort((a, b) => b.season - a.season)
-    .map((row) => {
-      const record = parseRecord(row.record);
-      return {
-        season: Number(row.season),
-        seasonLabel: `${row.season} MLS Regular Season`,
-        seasonPulse: {
-          wins: record.wins,
-          draws: record.draws,
-          losses: record.losses,
-          points: row.points,
-          finish: row.finish,
-          playoffs: row.playoffs,
-        },
-        seasonLongStats: {
-          goalsFor: null,
-          goalsAgainst: null,
-          homeRecord: null,
-          awayRecord: null,
-          cleanSheets: null,
-          avgAttendance: null,
-        },
-        fullSchedule: [],
-        tableSnapshot: [],
-        rosterStats: [],
-        notes: "Historical backfill pending. Run: npm run backfill-historical",
-      };
-    });
-}
-
 async function loadHistoricalDataFromFile() {
   try {
     const raw = await readFile(HISTORICAL_DATA_FILE, "utf8");
     const parsed = JSON.parse(raw);
     const seasons = Array.isArray(parsed?.seasons) ? parsed.seasons : Array.isArray(parsed) ? parsed : null;
-    if (seasons) {
+    if (seasons?.length) {
       return seasons.map((season) => {
         const scheduleLen = Array.isArray(season?.fullSchedule) ? season.fullSchedule.length : 0;
         const stats = season?.seasonLongStats ?? {};
@@ -161,9 +130,9 @@ async function loadHistoricalDataFromFile() {
         };
       });
     }
-    return buildHistoricalSeasonsFallback();
-  } catch {
-    return buildHistoricalSeasonsFallback();
+    throw new Error("Invalid historical archive");
+  } catch (error) {
+    throw new Error("Cannot load saved seasons: " + error.message);
   }
 }
 
@@ -176,7 +145,7 @@ async function writeHistoricalDataFile(seasons) {
     null,
     2,
   );
-  await writeFile(HISTORICAL_DATA_FILE, `${output}\n`, "utf8");
+  await saveFile(HISTORICAL_DATA_FILE, `${output}\n`);
 }
 
 function normalizeHistoricalSeasonForDiff(season) {
@@ -219,6 +188,9 @@ function normalizeHistoricalSeasonForDiff(season) {
   const schedule = Array.isArray(season?.fullSchedule)
     ? season.fullSchedule.map((match) => ({
         date: match?.date ?? "",
+        eventId: match?.eventId,
+        source: match?.source,
+        attendance: match?.attendance,
         dateISO: match?.dateISO,
         opponent: match?.opponent ?? "",
         venue: match?.venue ?? "",
@@ -236,6 +208,7 @@ function normalizeHistoricalSeasonForDiff(season) {
     seasonLongStats: season?.seasonLongStats ?? {},
     fullSchedule: schedule,
     tableSnapshot: table,
+    tableSource: season.tableSource,
     rosterStats: roster,
   };
 }
@@ -261,9 +234,7 @@ function buildInSeasonHistoricalEntry({ definition, fixtures, regularSeasonFixtu
   const snapshot = deriveSeasonSnapshot(regularFixtures);
   const completedCount = regularFixtures.filter((m) => m.completed && m.outcome).length;
   const seasonDefaults = mergeSeasonHistoryRow(year, existingSeason);
-  const east = standings?.east ?? [];
-  const west = standings?.west ?? [];
-  const tableSnapshot = (east.length > 0 ? east : west).slice();
+  const tableSnapshot = standings?.east?.length ? standings.east : existingSeason?.tableSnapshot ?? [];
   const incomingRoster = dedupeRosterStats(rosterStats ?? []);
   const existingRoster = dedupeRosterStats(existingSeason?.rosterStats ?? []);
   const sortedRoster =
@@ -297,10 +268,13 @@ function buildInSeasonHistoricalEntry({ definition, fixtures, regularSeasonFixtu
       homeRecord: completedCount > 0 ? snapshot.stats.homeRecord : null,
       awayRecord: completedCount > 0 ? snapshot.stats.awayRecord : null,
       cleanSheets: completedCount > 0 ? snapshot.stats.cleanSheets : null,
-      avgAttendance: completedCount > 0 ? snapshot.stats.avgAttendance : null,
+      avgAttendance: completedCount > 0 ? snapshot.stats.avgAttendance ?? existingSeason?.seasonLongStats?.avgAttendance : null,
     },
     fullSchedule: dedupedFixtures.map((match) => ({
       date: match.date,
+      eventId: match.eventId,
+      source: match.source,
+      attendance: match.attendance > 0 ? match.attendance : undefined,
       dateISO: match.dateISO,
       opponent: match.opponent,
       venue: match.venue,
@@ -308,8 +282,9 @@ function buildInSeasonHistoricalEntry({ definition, fixtures, regularSeasonFixtu
       result: formatHistoricalResult(match),
     })),
     tableSnapshot,
+    tableSource: standings?.source,
     rosterStats: sortedRoster,
-    notes,
+    notes: existingSeason?.notes?.startsWith("https://") ? existingSeason.notes : notes,
   };
 }
 
@@ -345,22 +320,7 @@ function upsertSeasonIfChanged(existingSeasons, nextSeason) {
   };
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, {
-    headers: {
-      "user-agent":
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-      accept: "application/json",
-      "accept-language": "en-US,en;q=0.9",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Request failed (${response.status}) for ${url}`);
-  }
-
-  return response.json();
-}
+const fetchJson = createReader();
 
 async function fetchJsonSafe(url, fallback = {}) {
   try {
@@ -370,28 +330,8 @@ async function fetchJsonSafe(url, fallback = {}) {
   }
 }
 
-async function fetchText(url) {
-  const response = await fetch(url, {
-    headers: {
-      "user-agent":
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-      accept: "text/html,application/xhtml+xml",
-      "accept-language": "en-US,en;q=0.9",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Request failed (${response.status}) for ${url}`);
-  }
-  return response.text();
-}
-
 async function fetchTextSafe(url, fallback = "") {
-  try {
-    return await fetchText(url);
-  } catch {
-    return fallback;
-  }
+  return fetchJson(url, "text").catch(() => fallback);
 }
 
 function decodeHtmlEntities(text) {
@@ -490,11 +430,12 @@ function parseFixture(event) {
   const atlScore = parseScore(atl?.score);
   const oppScore = parseScore(opp?.score);
   const hasScore = Number.isFinite(atlScore) && Number.isFinite(oppScore);
-  const statusState = String(event?.status?.type?.state ?? "").toLowerCase();
+  const status = event.status?.type ?? event.competitions?.[0]?.status?.type;
+  const statusState = String(status?.state ?? "").toLowerCase();
   const isPostState = statusState === "post" || statusState === "final";
-  const oldEnoughToBeFinal = parsed <= Date.now() - UPCOMING_GRACE_MS;
 
-  const completed = Boolean(event?.status?.type?.completed) || (hasScore && (isPostState || oldEnoughToBeFinal));
+
+  const completed = hasScore && (status?.completed === true || isPostState);
   let outcome = null;
   if (hasScore && completed) {
     if (atlScore > oppScore) outcome = "Win";
@@ -532,7 +473,7 @@ function parseFixture(event) {
 function dedupeFixtures(fixtures) {
   const map = new Map();
   for (const fixture of fixtures) {
-    const key = `${fixture.dateISO}|${fixture.opponent}|${fixture.venue}`;
+    const key = matchKey(fixture);
     const existing = map.get(key);
     if (!existing || isBetterFixture(fixture, existing)) {
       map.set(key, fixture);
@@ -554,7 +495,7 @@ function restoreHistoricalScores(fixtures, historicalSeason) {
     });
     if (!match) return fixture;
     const [, atlScore, oppScore, outcome] = match.result.match(/^(\d+)-(\d+) \((Win|Draw|Loss)\)$/);
-    return { ...fixture, completed: true, outcome, atlScore: Number(atlScore),
+    return { ...fixture, source: match.source, completed: true, outcome, atlScore: Number(atlScore),
       oppScore: Number(oppScore), score: `${atlScore}-${oppScore}` };
   });
 }
@@ -703,7 +644,7 @@ function validateSeasonRouting() {
   console.log(`Season routing checks passed (${cases.length} calendar cases + cross-year grouping + finale rollover).`);
 }
 
-async function loadSeasonFixtures(seasonYear) {
+async function loadSeasonFixtures(seasonYear, daily = false) {
   const urls = [
     `${ESPN_API_BASE}/teams/${TEAM_ID}/schedule?season=${seasonYear}`,
     `${ESPN_API_BASE}/teams/${TEAM_ID}/schedule?season=${seasonYear}&seasontype=2`,
@@ -713,10 +654,11 @@ async function loadSeasonFixtures(seasonYear) {
   ];
 
   const all = [];
-  for (const url of urls) {
+  for (const url of daily ? urls.slice(0, 2) : urls) {
     try {
       const payload = await fetchJson(url);
       all.push(...extractFixturesFromPayload(payload));
+      if (daily && all.length) break;
     } catch {
       // keep going; some variants may not exist for this sport/season
     }
@@ -735,23 +677,6 @@ async function loadSeasonFixturesHistorical(seasonYear) {
   ]);
 
   return dedupeFixtures([...seasonFixtures, ...rangeFixtures]);
-}
-
-async function loadGeneralFixtures() {
-  const urls = [
-    `${ESPN_API_BASE}/teams/${TEAM_ID}/schedule`,
-    `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}/schedule`,
-  ];
-  const all = [];
-  for (const url of urls) {
-    try {
-      const payload = await fetchJson(url);
-      all.push(...extractFixturesFromPayload(payload));
-    } catch {
-      // try next url variant
-    }
-  }
-  return dedupeFixtures(all);
 }
 
 function formatDateYYYYMMDD(date) {
@@ -783,23 +708,6 @@ async function loadLeagueFixturesRange(fromDate, toDate) {
     for (const page of pages) all.push(...(page.events ?? []).map(parseFixture).filter(Boolean));
   }
 
-  return dedupeFixtures(all);
-}
-
-async function loadTeamOverviewNextEvents() {
-  const urls = [
-    `${ESPN_API_BASE}/teams/${TEAM_ID}`,
-    `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}`,
-  ];
-  const all = [];
-  for (const url of urls) {
-    try {
-      const payload = await fetchJson(url);
-      all.push(...extractFixturesFromPayload(payload));
-    } catch {
-      // continue with fallback variant
-    }
-  }
   return dedupeFixtures(all);
 }
 
@@ -903,7 +811,8 @@ function deriveSeasonSnapshot(fixtures) {
       homeRecord: `${homeWins}-${homeDraws}-${homeLosses}`,
       awayRecord: `${awayWins}-${awayDraws}-${awayLosses}`,
       cleanSheets,
-      avgAttendance: homeAttendanceMatches > 0 ? Math.round(homeAttendanceTotal / homeAttendanceMatches) : null,
+      avgAttendance: homeAttendanceMatches > 0 && homeAttendanceMatches === homeWins + homeDraws + homeLosses
+        ? Math.round(homeAttendanceTotal / homeAttendanceMatches) : null,
     },
     formLastFive: completed
       .slice(-5)
@@ -914,6 +823,8 @@ function deriveSeasonSnapshot(fixtures) {
       .reverse()
       .map((m) => ({
         date: m.date,
+        eventId: m.eventId,
+        source: m.source,
         opponent: m.opponent,
         venue: m.venue,
         score: m.score,
@@ -1088,7 +999,7 @@ function flattenStandingsGroups(standingsPayload) {
   return [...byName.values()];
 }
 
-async function loadStandingsSnapshot(primarySeasonYear = new Date().getUTCFullYear(), fallbackSeasonYear = null) {
+async function loadStandingsSnapshot(primarySeasonYear, fallbackSeasonYear, record, previous) {
   const seasonYears = [...new Set([primarySeasonYear, fallbackSeasonYear].map(Number).filter(Number.isFinite))];
   const urls = [
     `${ESPN_API_BASE}/standings`,
@@ -1109,7 +1020,7 @@ async function loadStandingsSnapshot(primarySeasonYear = new Date().getUTCFullYe
     const west = conferences.find((c) => /west/i.test(c.conference));
     const atlantaRow = [...(east?.rows ?? []), ...(west?.rows ?? [])].find((r) => r.isAtlanta) ?? null;
 
-    if ((east?.rows?.length ?? 0) > 0 || (west?.rows?.length ?? 0) > 0) {
+    if (validTable({ east: east?.rows, west: west?.rows, atlanta: atlantaRow }, record, previous)) {
       return {
         east: east?.rows ?? [],
         west: west?.rows ?? [],
@@ -1625,7 +1536,7 @@ async function resolveMlsSeasonId(seasonYear) {
   return match?.season_id ? String(match.season_id) : null;
 }
 
-async function loadRosterStatsFromMlsStatsApi(seasonYear) {
+async function loadRosterStatsFromMlsStatsApi(seasonYear, preseason = false) {
   const seasonId = await resolveMlsSeasonId(seasonYear);
   if (!seasonId) return [];
 
@@ -1634,7 +1545,7 @@ async function loadRosterStatsFromMlsStatsApi(seasonYear) {
       `${MLS_STATS_API_BASE}/players/seasons/${seasonId}/clubs/${MLS_ATLANTA_CLUB_ID}?per_page=1000&page=1`,
       {},
     ),
-    fetchJsonSafe(
+    preseason ? {} : fetchJsonSafe(
       `${MLS_STATS_API_BASE}/statistics/players/competitions/${MLS_COMPETITION_ID}/seasons/${seasonId}?club_id=${MLS_ATLANTA_CLUB_ID}&per_page=1000&page=1`,
       {},
     ),
@@ -1652,6 +1563,9 @@ async function loadRosterStatsFromMlsStatsApi(seasonYear) {
     });
   }
 
+  if (preseason) return [...byPlayerId].filter(([,p]) => p.name).map(([id,p]) => ({
+    ...p, id: "mls-" + seasonYear + "-" + id, appearances: 0, starts: 0, goals: 0, assists: 0, minutes: 0,
+  }));
   const rows = Array.isArray(statsPayload?.player_statistics) ? statsPayload.player_statistics : [];
   const mapped = rows
     .map((row) => {
@@ -1755,59 +1669,47 @@ function buildRosterStatsFromPayloads(rosterPayload, teamPayload, statsPayload) 
   return dedupeRosterStats(mergedRows);
 }
 
-async function loadPlayerStatsSnapshot(seasonYear = new Date().getUTCFullYear(), preseason = false) {
-  if (preseason) {
-    const roster = await fetchJsonSafe(`${ESPN_API_BASE}/teams/${TEAM_ID}/roster?season=${seasonYear}`, {});
-    return dedupeRosterStats(buildRosterStatsFromPayloads(roster, {}, {}));
+function usableRoster(rows, games, saved) {
+  if (rows.length < 11 || rows.some(row => !row.name)) return false;
+  if (!games) return rows.length >= saved.length && !hasMeaningfulRosterStats(rows);
+  const total = (list, key) => list.reduce((n, r) => n + (Number(r[key]) || 0), 0);
+  return saved.filter(p => p.appearances > 0).every(p =>
+    rows.some(row => row.id === p.id || normalizeNameKey(row.name) === normalizeNameKey(p.name))) &&
+    rows.every(p => !(p.appearances > games || p.starts > games)) &&
+    total(rows, "appearances") >= 11 * games &&
+    ["appearances", "minutes", "starts", "goals", "assists"].every(key => total(rows,key) >= total(saved,key)) &&
+    total(rows, "minutes") > 0;
+}
+
+async function loadPlayerStatsSnapshot(year, games, saved) {
+  const base = ESPN_API_BASE + "/teams/" + TEAM_ID;
+  const query = "?season=" + year;
+  const [roster, team, stats] = await Promise.all([
+    fetchJsonSafe(base + "/roster" + query),
+    games ? fetchJsonSafe(base + query) : {},
+    games ? fetchJsonSafe(base + "/statistics" + query) : {},
+  ]);
+  const rows = dedupeRosterStats(buildRosterStatsFromPayloads(roster, team, stats));
+  if (usableRoster(rows, games, saved)) {
+    if (!games) return rows.map(row => ({ ...row, appearances: 0, starts: 0, minutes: 0, goals: 0, assists: 0 }));
+    return rows;
   }
-  const nowYear = seasonYear;
-  const urlSets = [
-    [
-      `${ESPN_API_BASE}/teams/${TEAM_ID}/roster`,
-      `${ESPN_API_BASE}/teams/${TEAM_ID}`,
-      `${ESPN_API_BASE}/teams/${TEAM_ID}/statistics`,
-    ],
-    [
-      `${ESPN_API_BASE}/teams/${TEAM_ID}/roster?season=${nowYear}`,
-      `${ESPN_API_BASE}/teams/${TEAM_ID}?season=${nowYear}`,
-      `${ESPN_API_BASE}/teams/${TEAM_ID}/statistics?season=${nowYear}`,
-    ],
-    [
-      `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}/roster`,
-      `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}`,
-      `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}/statistics`,
-    ],
-    [
-      `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}/roster?season=${nowYear}`,
-      `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}?season=${nowYear}`,
-      `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/teams/${TEAM_ID}/statistics?season=${nowYear}`,
-    ],
-  ];
-
-  const merged = [];
-  for (const [rosterUrl, teamUrl, statsUrl] of urlSets) {
-    const [rosterPayload, teamPayload, statsPayload] = await Promise.all([
-      fetchJsonSafe(rosterUrl, {}),
-      fetchJsonSafe(teamUrl, {}),
-      fetchJsonSafe(statsUrl, {}),
-    ]);
-    merged.push(...buildRosterStatsFromPayloads(rosterPayload, teamPayload, statsPayload));
+  const official = await loadRosterStatsFromMlsStatsApi(year, !games);
+  // The MLS statistics feed can omit starts and squad metadata.
+  for (const player of official) {
+    const matches = candidate => normalizeNameKey(candidate.name) === normalizeNameKey(player.name);
+    const old = saved.find(matches);
+    const espn = rows.find(matches);
+    if (!player.number) player.number = espn?.number || old?.number || "";
+    if (!player.position || player.position === "-") player.position = espn?.position || old?.position || "-";
+    player.starts ??= espn?.starts ?? old?.starts ?? null;
   }
-
-  const rows = dedupeRosterStats(merged);
-  if (rows.length > 0 && hasUsableRosterStats(rows) && hasMeaningfulRosterStats(rows)) return rows;
-
-  const mlsRows = await loadRosterStatsFromMlsStatsApi(nowYear);
-  if (mlsRows.length > 0 && hasUsableRosterStats(mlsRows) && hasMeaningfulRosterStats(mlsRows)) {
-    if (rows.length === 0) return mlsRows;
-    return mergeRosterStats(rows, mlsRows);
+  if (usableRoster(official, games, saved)) {
+    console.warn("Using official MLS roster for " + year);
+    return official;
   }
-
-  const seasonal = await loadRosterStatsForSeason(nowYear);
-  const seasonalRows = seasonal?.rows ?? [];
-  if (rows.length === 0) return seasonalRows;
-  if (seasonalRows.length === 0) return rows;
-  return mergeRosterStats(rows, seasonalRows);
+  console.warn("Roster incomplete. Keeping saved players for " + year);
+  return saved;
 }
 
 async function loadRosterStatsForSeason(seasonYear) {
@@ -1918,44 +1820,79 @@ function syncPreviousSeason(seasons, selected, fixtures) {
   }
   previous.seasonLongStats = { ...stats, avgAttendance: stats.avgAttendance ?? previous.seasonLongStats.avgAttendance };
   previous.fullSchedule = matches.map(({ date, opponent, venue, competition, ...match }) =>
-    ({ date, opponent, venue, competition, result: formatHistoricalResult(match) }));
+    ({ date, opponent, venue, competition, eventId: match.eventId, source: match.source, result: formatHistoricalResult(match) }));
   previous.notes = "Completed MLS schedule.";
   return true;
 }
 
+async function loadBackup(definition) {
+  const api = "https://app.americansocceranalysis.com/api/v1/mls/";
+  const years = [...new Set([definition.queryYear, definition.archiveYear])];
+  const pages = await Promise.all(years.map(year => fetchJsonSafe(api + "games?season_name=" + year, [])));
+  const games = pages.filter(Array.isArray).flat();
+  if (!games.length) return { fixtures: [] };
+  const teams = await fetchJsonSafe(api + "teams", []);
+  return fromASA(Array.isArray(teams) ? teams : [], games,
+    date => getSeasonDefinitionForDate(date)?.id === definition.id, formatAtlantaMatchDate);
+}
+
+async function savedHome() {
+  const raw = await readFile(new URL("../data.js", import.meta.url), "utf8");
+  return JSON.parse(raw.replace(/^window\.ATL_DATA = /, "").trim().replace(/;$/, ""));
+}
+
 async function buildLiveData() {
   const nowYear = new Date().getUTCFullYear();
-  const rangeStart = new Date(Date.UTC(nowYear - 1, 0, 1));
-  const rangeEnd = new Date(Date.UTC(nowYear + 1, 11, 31));
   const historicalSeasons = await loadHistoricalDataFromFile();
-
-  const [prevSeason, currentSeason, nextSeason, generalFixtures, leagueRangeFixtures, overviewNextEvents] = await Promise.all([
-    loadSeasonFixtures(nowYear - 1),
-    loadSeasonFixtures(nowYear),
-    loadSeasonFixtures(nowYear + 1),
-    loadGeneralFixtures(),
-    loadLeagueFixturesRange(rangeStart, rangeEnd),
-    loadTeamOverviewNextEvents(),
-  ]);
-
-  const allFixtures = dedupeFixtures([
-    ...leagueRangeFixtures,
-    ...generalFixtures,
-    ...overviewNextEvents,
-    ...prevSeason,
-    ...currentSeason,
-    ...nextSeason,
-  ]);
-  // Keep announced kickoffs during feed gaps. Prefer live times for rescheduled games.
-  if (!allFixtures.length) throw new Error("No fixtures returned by ESPN endpoints.");
   const cached = historicalSeasons[0];
-  const liveSeason = allFixtures.filter(f => getSeasonDefinitionForDate(f.dateISO)?.id === cached?.seasonId);
-  for (const match of cached?.fullSchedule ?? []) {
-    if (!match.dateISO || match.result !== "-") continue;
-    const found = liveSeason.some(f => f.venue === match.venue &&
-      (f.opponent === match.opponent || f.date === match.date));
-    if (!found) allFixtures.push({ ...match, completed: false, venueFull: match.venue, broadcast: "Apple TV" });
+  const prior = await savedHome();
+  const saved = cached.fullSchedule ?? [];
+  const definition = getSeasonDefinitionForDate(saved[0]?.date ?? new Date());
+  const years = new Set([nowYear, nowYear + 1, definition.queryYear]);
+  if (historicalSeasons[1]?.fullSchedule?.some(m => m.result === "-")) years.add(nowYear - 1);
+  const schedules = await Promise.all([...years].map(year => loadSeasonFixtures(year, true)));
+  let allFixtures = dedupeFixtures(schedules.flat());
+  const overdue = m => Date.parse(m.dateISO ?? m.date) < Date.now() - UPCOMING_GRACE_MS;
+  const missing = () => saved.some(m => overdue(m) && !allFixtures.some(f => matchKey(f) === matchKey(m) && f.outcome));
+  if (!allFixtures.length || missing() || !allFixtures.some(m => !m.completed)) {
+    const base = ESPN_API_BASE + "/teams/" + TEAM_ID;
+    const extra = await Promise.all([
+      fetchJsonSafe(base + "/schedule").then(extractFixturesFromPayload),
+      fetchJsonSafe(base).then(extractFixturesFromPayload),
+      missing() ? loadLeagueFixturesRange(new Date(Date.now() - 6 * 86400000), new Date()) : []]);
+    allFixtures = dedupeFixtures([...allFixtures, ...extra.flat()]);
   }
+  const active = allFixtures.filter(f => getSeasonDefinitionForDate(f.dateISO)?.id === definition.id);
+  if (!active.length || missing() || active.some(m => overdue(m) && !m.outcome) ||
+      active.length < definition.expectedRegularSeasonMatches && active.some(overdue)) {
+    const backup = await loadBackup(definition);
+    let recovered = 0;
+    for (const match of backup.fixtures) {
+      const live = active.find(m => matchKey(m) === matchKey(match));
+      if (live?.outcome) continue;
+      if (live) Object.assign(live, match);
+      else allFixtures.push(match);
+      recovered++;
+    }
+    if (recovered) console.warn("Recovered " + recovered + " results from American Soccer Analysis.");
+    if (!active.length && !backup.fixtures.length && !allFixtures.some(m =>
+      getSeasonDefinitionForDate(m.dateISO)?.sortValue > definition.sortValue)) {
+      throw new Error("No current fixtures from ESPN or ASA. Keeping saved files.");
+    }
+  }
+  for (const match of saved) {
+    const live = allFixtures.find(m => matchKey(m) === matchKey(match));
+    if (live) {
+      live.eventId ??= match.eventId;
+      if (!(live.attendance > 0)) live.attendance = match.attendance;
+      continue;
+    }
+    if (match.result === "-" && active.some(m => m.venue === match.venue && m.opponent === match.opponent &&
+        (match.eventId ? m.eventId === match.eventId : !m.completed || Math.abs(Date.parse(m.date) - Date.parse(match.date)) < 7 * 86400000))) continue;
+    allFixtures.push({ ...match, dateISO: match.dateISO ?? match.date + "T16:00Z",
+      completed: false, venueFull: match.venue, broadcast: "Apple TV" });
+  }
+  allFixtures = restoreHistoricalScores(dedupeFixtures(allFixtures), cached);
   const selected = pickActiveSeason(allFixtures);
   if (selected.archiveYear < cached?.season && cached.fullSchedule?.length) {
     throw new Error("Feed regressed to a prior season. Keeping the latest snapshot.");
@@ -1977,13 +1914,32 @@ async function buildLiveData() {
   if (pastFixtures.length >= 3 && completedCount === 0) {
     throw new Error(`No completed scores for ${selected.id} despite ${pastFixtures.length} past fixtures; keeping existing data files.`);
   }
+  if (pastFixtures.some(f => !f.outcome)) console.warn("Waiting for overdue match results.");
   const regularSeasonFixtures = seasonFixtures.slice(0, selected.expectedRegularSeasonMatches);
-  const [standings, playerStats] = await Promise.all([
-    completedCount ? loadStandingsSnapshot(selected.queryYear, selected.archiveYear)
-      : { east: [], west: [], atlanta: null, generatedAt: new Date().toISOString() },
-    loadPlayerStatsSnapshot(selected.queryYear, completedCount === 0),
-  ]);
   const snapshot = deriveSeasonSnapshot(regularSeasonFixtures);
+  snapshot.stats.avgAttendance ??= existingActiveSeason?.seasonLongStats?.avgAttendance ?? null;
+  const previous = prior.seasonId === selected.id && prior.standings?.east?.length
+    ? prior.standings : existingActiveSeason?.tableSnapshot?.length ? {
+      east: existingActiveSeason.tableSnapshot, west: [], generatedAt: null,
+      atlanta: existingActiveSeason.tableSnapshot.find(row => row.isAtlanta), source: existingActiveSeason.tableSource,
+    } : null;
+  const savedRoster = dedupeRosterStats(existingActiveSeason?.rosterStats ?? []);
+  const [primary, resolvedPlayerStats] = await Promise.all([
+    completedCount ? loadStandingsSnapshot(selected.queryYear, selected.archiveYear, snapshot.record, previous) : null,
+    loadPlayerStatsSnapshot(selected.queryYear, snapshot.results.length, savedRoster),
+  ]);
+  let standings = primary;
+  if (completedCount && !primary?.atlanta) {
+    const backup = await loadBackup(selected);
+    if (validTable(backup.standings, snapshot.record, previous)) {
+      standings = backup.standings;
+      console.warn("Estimated standings from American Soccer Analysis.");
+    } else {
+      console.warn("Incomplete standings. Keeping saved table.");
+      standings = previous;
+    }
+  }
+  standings ??= { east: [], west: [], atlanta: null, generatedAt: completedCount ? null : new Date().toISOString() };
   const nextMatch = pickNextMatch(allFixtures);
   const quickSnapshot = buildQuickSnapshot(
     regularSeasonFixtures,
@@ -1996,12 +1952,6 @@ async function buildLiveData() {
     atlantaStanding && Number.isFinite(Number(atlantaStanding.rank))
       ? { rank: Number(atlantaStanding.rank), conference: atlantaStanding.conference ?? "Conference" }
       : null;
-
-  const activeSeasonHistoricalRoster = dedupeRosterStats(existingActiveSeason?.rosterStats ?? []);
-  const useIncomingRoster = completedCount === 0
-    ? playerStats.length > 0 && !hasMeaningfulRosterStats(playerStats)
-    : hasMeaningfulRosterStats(playerStats) || !activeSeasonHistoricalRoster.length;
-  const resolvedPlayerStats = useIncomingRoster ? playerStats : activeSeasonHistoricalRoster;
 
   const inSeasonHistorical = buildInSeasonHistoricalEntry({
     definition: selected,
@@ -2049,8 +1999,16 @@ async function buildLiveData() {
 
 async function writeDataFile(data) {
   const { historicalSeasons, ...home } = data;
+  for (const season of historicalSeasons) {
+    const games = await readLineups(season.seasonId ?? season.season);
+    const ids = new Map(games.filter(g => g.league === "usa.1").map(g => [matchKey(g), g.id]));
+    for (const match of season.fullSchedule) match.eventId ??= ids.get(matchKey(match));
+  }
   const history = { historicalSeasons };
   const activeLineups = await readLineups(home.seasonId);
+  for (const match of home.results) {
+    match.eventId ??= activeLineups.find(g => g.league === "usa.1" && matchKey(match) === matchKey(g))?.id;
+  }
   home.lineupSeasonId = activeLineups.length || home.results.length
     ? home.seasonId : String(historicalSeasons[0]?.seasonId ?? historicalSeasons[0]?.season ?? home.seasonId);
   // Home needs schedules for comparisons and anniversaries, plus one season for the preview mode.
@@ -2058,20 +2016,39 @@ async function writeDataFile(data) {
     const { seasonLabel, seasonPulse, fullSchedule } = season;
     return index === 0 ? season : { season: season.season, seasonLabel, seasonPulse, fullSchedule };
   });
-  const save = (name, payload) => writeFile(new URL(name, import.meta.url),
-    `window.ATL_DATA = ${JSON.stringify(payload)};\n`, "utf8");
+  const save = (name, payload) => saveFile(new URL(name, import.meta.url),
+    `window.ATL_DATA = ${JSON.stringify(payload)};\n`);
   await Promise.all([save("../data.js", home), save("../history-data.js", history)]);
 }
 
 async function main() {
   try {
+    if (process.argv.includes("--rebuild-pages")) {
+      const home = await savedHome();
+      const archive = await loadHistoricalDataFromFile();
+      home.historicalSeasons = archive.filter(s => String(s.seasonId ?? s.season) !== home.seasonId);
+      return await writeDataFile(home);
+    }
     if (process.argv.includes("--validate-season-routing")) {
       validateSeasonRouting();
       return;
     }
 
     if (process.argv.includes("--backfill-history")) {
-      const historicalSeasons = await fetchHistoricalSeasonsFromNetwork();
+      const archive = await loadHistoricalDataFromFile();
+      const updates = await fetchHistoricalSeasonsFromNetwork();
+      for (const season of updates) {
+        const index = archive.findIndex(row => String(row.seasonId ?? row.season) === String(season.season));
+        const saved = archive[index];
+        if (!season.fullSchedule.length || !season.tableSnapshot.length || !season.rosterStats.length ||
+            season.fullSchedule.some(m => m.result === "-") ||
+            (saved && ["fullSchedule", "tableSnapshot", "rosterStats"].some(k => season[k].length < saved[k].length))) {
+          throw new Error("Incomplete historical backfill for " + season.season);
+        }
+        if (saved) archive[index] = season;
+        else archive.push(season);
+      }
+      const historicalSeasons = archive.sort((a,b) => b.season - a.season);
       await writeHistoricalDataFile(historicalSeasons);
       console.log(`Backfilled historical-data.json with ${historicalSeasons.length} seasons.`);
       return;
@@ -2097,11 +2074,11 @@ async function main() {
       console.log(`Historical sync unchanged for season ${historicalSync.season}; no write to historical-data.json.`);
     }
     await writeDataFile(liveData);
-    console.log("Updated data.js from ESPN live feeds + local historical-data.json.");
+    console.log("Updated home and history snapshots.");
   } catch (error) {
     console.error(`Live update failed: ${error.message}`);
     process.exitCode = 1;
   }
 }
 
-main();
+await main();
