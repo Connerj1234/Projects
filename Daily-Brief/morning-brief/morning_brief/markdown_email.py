@@ -64,11 +64,15 @@ def format_inline(text: str) -> str:
     parts: list[str] = []
     cursor = 0
     for match in LINK_RE.finditer(text):
-        parts.append(format_bold(text[cursor:match.start()]))
+        bold = (match.start() - cursor >= 2 and text[match.start()-2:match.start()] == "**"
+                and text[match.end():match.end()+2] == "**")
+        parts.append(format_bold(text[cursor:match.start() - (2 if bold else 0)]))
         label = format_bold(match.group(1))
         url = html.escape(match.group(2), quote=True)
         parts.append(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>')
-        cursor = match.end()
+        if bold:
+            parts[-1] = f"<strong>{parts[-1]}</strong>"
+        cursor = match.end() + (2 if bold else 0)
     parts.append(format_bold(text[cursor:]))
     return "".join(parts)
 

@@ -1,1 +1,10 @@
 .netlify/
+
+/site/*
+!/site/.gitkeep
+!/site/_headers
+!/site/robots.txt
+!/site/latest.json
+!/site/index.html
+!/site/archive.html
+!/site/????-??-??.html

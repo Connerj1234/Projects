@@ -27,14 +27,14 @@ def collect_weather(locations: list[dict[str, Any]]) -> list[dict[str, Any]]:
         hourly_periods = []
         alerts = []
 
-        if forecast_url:
+        if isinstance(forecast_url, str) and forecast_url.startswith("https://api.weather.gov/"):
             forecast, error = safe_get_json(forecast_url)
             if isinstance(forecast, dict):
                 forecast_periods = forecast.get("properties", {}).get("periods", [])[:14]
             elif error:
                 forecast_periods = [{"error": error}]
 
-        if hourly_url:
+        if isinstance(hourly_url, str) and hourly_url.startswith("https://api.weather.gov/"):
             hourly, error = safe_get_json(hourly_url)
             if isinstance(hourly, dict):
                 hourly_periods = hourly.get("properties", {}).get("periods", [])[:8]

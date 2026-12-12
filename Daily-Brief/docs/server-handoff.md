@@ -100,4 +100,4 @@ The expected flow is: pull `main`, collect public data, optionally request the A
 - The site updates but no email arrives: inspect the SMTP values in `.env` and `logs/cron.log`.
 - `git push` fails: restore the same GitHub authentication used by the other server publishers.
 - The OpenAI API is called unexpectedly: set `BRIEF_AI_MODE=off` in the server `.env` and rerun.
-- A source fails temporarily: the deterministic renderer continues with the sources that succeeded; check the saved facts JSON and cron log for the failed source.
+- A source fails temporarily: the deterministic renderer continues with the sources that succeeded; check the local `morning-brief/private/YYYY-MM-DD-facts.json` and cron log for the failed source.

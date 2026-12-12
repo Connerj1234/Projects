@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import smtplib
+import ssl
 from email.message import EmailMessage
 
 
@@ -22,7 +23,7 @@ def send_email(subject: str, body: str, html_body: str | None = None) -> None:
         message.add_alternative(html_body, subtype="html")
 
     with smtplib.SMTP(host, port, timeout=60) as smtp:
-        smtp.starttls()
+        smtp.starttls(context=ssl.create_default_context())
         smtp.login(username, password)
         smtp.send_message(message)
 

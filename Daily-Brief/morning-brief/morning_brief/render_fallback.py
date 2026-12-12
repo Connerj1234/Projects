@@ -29,12 +29,15 @@ def render_fallback(
         lines.extend(["## Editor’s Note", ai_summary.strip(), ""])
 
     lines.append("## Right Now")
-    actions = briefing.get("actions", [])[:4]
+    actions = [
+        item for item in briefing.get("actions", [])
+        if (item.get("title"), item.get("link")) != (one.get("title"), one.get("link"))
+    ][:4]
     if actions:
         for item in actions:
             lines.append(f"- **{item.get('title')}** — {item.get('detail', '')}")
     else:
-        lines.append("- Nothing urgent was detected this morning.")
+        lines.append("- No additional highlights this morning.")
 
     lines.extend(["", "## Weather"])
     append_weather(lines, facts.get("weather", []))
@@ -88,6 +91,8 @@ def append_weather(lines: list[str], weather: list[dict[str, Any]]) -> None:
         periods = item.get("forecast_periods", [])[:2]
         details = []
         for period in periods:
+            if period.get("error"):
+                continue
             temp = period.get("temperature")
             temp_text = f"{temp}°{period.get('temperature_unit', '')}" if temp is not None else ""
             details.append(
@@ -97,7 +102,7 @@ def append_weather(lines: list[str], weather: list[dict[str, Any]]) -> None:
                     if value
                 )
             )
-        lines.append(f"- **{item.get('location')}**: {'; '.join(details)}")
+        lines.append(f"- **{item.get('location')}**: {'; '.join(details) or 'Forecast unavailable'}")
 
 
 def append_sports(lines: list[str], sports: Any) -> None:

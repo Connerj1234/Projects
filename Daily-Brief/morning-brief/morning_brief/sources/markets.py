@@ -43,6 +43,10 @@ def collect_market_watchlist(items: list[dict[str, Any]]) -> list[dict[str, Any]
         previous_close = meta.get("previousClose")
         if not isinstance(previous_close, (int, float)) and len(history) > 1:
             previous_close = history[-2]["close"]
+        if not isinstance(price, (int, float)):
+            results.append({"symbol": symbol, "name": item.get("name", symbol),
+                            "error": "Price unavailable", "source": "Yahoo Finance chart API"})
+            continue
         change = None
         change_percent = None
         if isinstance(price, (int, float)) and isinstance(previous_close, (int, float)):

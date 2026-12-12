@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 
 from morning_brief.markdown_email import markdown_to_html
 from morning_brief.prioritization import NEWS_SECTIONS, SECTION_LABELS
+from morning_brief.publication import check_public_text, widget_feed
 from morning_brief.time_format import format_eastern, eastern_datetime
 
 
@@ -31,12 +32,13 @@ def write_dashboard(
     refresh_archive_navigation(output_dir, date_slug)
     write_archive(output_dir, archive)
     page = render_dashboard(facts, briefing, archive[:30], ai_summary)
+    feed = json.dumps(widget_feed(facts), separators=(",", ":"), sort_keys=True, allow_nan=False)
+    check_public_text(page)
+    check_public_text(feed)
     dated_path = output_dir / f"{date_slug}.html"
     dated_path.write_text(page, encoding="utf-8")
     shutil.copyfile(dated_path, output_dir / "index.html")
-    (output_dir / "latest.json").write_text(
-        json.dumps(facts, indent=2, sort_keys=True), encoding="utf-8"
-    )
+    (output_dir / "latest.json").write_text(feed, encoding="utf-8")
     (output_dir / "robots.txt").write_text(
         "User-agent: *\nDisallow: /\n", encoding="utf-8"
     )
@@ -120,7 +122,14 @@ def refresh_archive_navigation(output_dir: Path, latest_date: str) -> int:
     """Refresh navigation and sports disclosure while preserving saved report data."""
     updated = 0
     for path in output_dir.glob("????-??-??.html"):
+        if path.stem == latest_date:
+            continue
         page = path.read_text(encoding="utf-8")
+        # Already migrated pages are immutable snapshots. Bump the marker
+        # when archive navigation or sports markup needs another migration.
+        marker = "<!-- archive-layout-v1 -->"
+        if marker in page:
+            continue
         header = dashboard_header(path.stem, latest_date)
         revised = re.sub(r'<header class="hero">.*?</header>', lambda match: header, page, count=1, flags=re.DOTALL)
         facts_path = output_dir / f"{path.stem}-facts.json"
@@ -146,6 +155,7 @@ def refresh_archive_navigation(output_dir: Path, latest_date: str) -> int:
             revised = re.sub(r'<style data-brief-theme>.*?</script>', lambda _: THEME_HEAD, revised, count=1, flags=re.DOTALL)
         else:
             revised = revised.replace('</head>', THEME_HEAD + '</head>', 1)
+        revised = revised.replace("</head>", marker + "</head>", 1)
         if revised != page:
             path.write_text(revised, encoding="utf-8")
             updated += 1
@@ -319,7 +329,7 @@ def render_dashboard(
           <div id="news-sections">{news_sections}</div>
         </section>
       </main>
-      <footer>Generated locally from your selected sources · <a href="latest.json">View source facts</a></footer>
+      <footer>Generated locally from your selected sources</footer>
       <script>{SCRIPT}</script>
     """
     return document(f"Daily Brief · {date}", body)

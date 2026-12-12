@@ -132,7 +132,6 @@
       "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"
     ],
     "market_news": [
-      "https://finance.yahoo.com/news/rssindex",
       "https://www.cnbc.com/id/100003114/device/rss/rss.html",
       "https://www.cnbc.com/id/10001147/device/rss/rss.html"
     ],

@@ -43,25 +43,32 @@ async function check(feed, slot, theme='', family='large'){
 }
 async function main(){
   const dir = path.join(__dirname,'../site')
-  const archives = fs.readdirSync(dir).filter(f=>f.endsWith('-facts.json'))
-  const feed = JSON.parse(fs.readFileSync(process.argv[2] || path.join(dir,'latest.json')))
+  const records = path.join(__dirname,'../morning-brief/private')
+  const archives = fs.existsSync(records) ? fs.readdirSync(records).filter(f=>f.endsWith('-facts.json')) : []
+  const feedPath = process.argv[2] || path.join(dir,'latest.json')
+  const outputDir = path.dirname(feedPath)
+  const feed = JSON.parse(fs.readFileSync(feedPath))
   clock = Date.parse(feed.generated_at)
   assert((await check(null)).join(' ').includes('Couldn’t'))
   for (const [slot,name] of ['ATLANTA','SPORTS','MARKETS','HEADLINES','TECH & AI','ATLANTA'].entries()){
     const result = await check(feed,slot)
     assert.equal(result[2],name)
-    if (name === 'MARKETS' && !process.argv[2]) {
+    if (name === 'MARKETS' && fs.existsSync(path.join(outputDir,'index.html'))) {
       const config = JSON.parse(fs.readFileSync(path.join(__dirname,'../morning-brief/config.json')))
       assert.deepEqual(feed.market_watchlist.map(q=>q.symbol),config.market_watchlist.map(q=>q.symbol))
       const symbols = feed.market_watchlist.filter(q=>!q.error).map(q=>q.symbol)
-      const page = fs.readFileSync(path.join(dir,'index.html'),'utf8')
-      const email = fs.readFileSync(path.join(dir,feed.date+'-brief.txt'),'utf8')
-      const marketText = email.split('## Market Watchlist')[1].split('##')[0]
+      const page = fs.readFileSync(path.join(outputDir,'index.html'),'utf8')
+      const emailPath = path.join(outputDir === dir ? records : outputDir,feed.date+'-brief.txt')
       assert.deepEqual([...page.matchAll(/class="ticker-top"><div><strong>([^<]+)/g)].map(m=>m[1]), symbols)
-      assert.deepEqual([...marketText.matchAll(/^- [*][*]([^*]+)/gm)].map(m=>m[1]), symbols)
+      if (fs.existsSync(emailPath)) {
+        const marketText = fs.readFileSync(emailPath,'utf8').split('## Market Watchlist')[1].split('##')[0]
+        assert.deepEqual([...marketText.matchAll(/^- [*][*]([^*]+)/gm)].map(m=>m[1]), symbols)
+      } else console.log('Local email unavailable, skipped email comparison')
       assert.deepEqual(result.filter(text=>symbols.includes(text)),symbols)
     }
-    assert.equal(widget.refreshAfterDate-clock, interval)
+    const easternDay = timestamp => new Date(timestamp).toLocaleDateString('en-US',{timeZone:'America/New_York'})
+    const stale = easternDay(clock) !== easternDay(Date.parse(feed.generated_at))
+    assert.equal(widget.refreshAfterDate-clock, stale ? 15 * 60000 : interval)
     if(slot<5) console.log(result.slice(2,5).join(' | '))
   }
   for(const [id,name] of [["previous","TECH & AI"],["next","ATLANTA"],["next","SPORTS"]]){
@@ -85,7 +92,7 @@ async function main(){
   for (const quote of quotes) assert(markets.includes(quote.symbol))
   files.clear()
   for (const file of archives){
-    const data = JSON.parse(fs.readFileSync(path.join(dir,file)))
+    const data = JSON.parse(fs.readFileSync(path.join(records,file)))
     for(let i=0;i<5;i++) await check(data,i)
   }
   console.log(archives.length,'archive days passed')

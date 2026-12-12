@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import logging
+import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -8,31 +11,7 @@ from morning_brief.time_format import parse_datetime, eastern_date
 
 
 def collect_sports(teams: list[dict[str, Any]], start_date: date, lookahead_days: int, as_of: datetime | None = None) -> list[dict[str, Any]]:
-    games: list[dict[str, Any]] = []
-    seen: set[str] = set()
-
-    for team in teams:
-        for offset in range(lookahead_days + 1):
-            day = start_date + timedelta(days=offset)
-            url = (
-                "https://site.api.espn.com/apis/site/v2/sports/"
-                f"{team['sport_path']}/scoreboard?dates={day.strftime('%Y%m%d')}"
-            )
-            data, error = safe_get_json(url)
-            if error or not isinstance(data, dict):
-                continue
-            for event in data.get("events", []):
-                if not event_matches_team(event, team.get("match_terms", [])):
-                    continue
-                game_id = str(event.get("id") or event.get("uid") or f"{team['name']}-{day}")
-                if game_id in seen:
-                    continue
-                seen.add(game_id)
-                normalized = normalize_event(event, team["name"], team["sport_path"])
-                if is_upcoming_event(normalized, as_of, start_date):
-                    games.append(normalized)
-
-    return sorted(games, key=lambda item: item.get("starts_at") or "")
+    return collect_schedule(teams, [], start_date, lookahead_days, as_of)["followed_teams"]
 
 
 def collect_major_events(
@@ -41,40 +20,55 @@ def collect_major_events(
     default_lookahead_days: int,
     as_of: datetime | None = None,
 ) -> list[dict[str, Any]]:
-    games: list[dict[str, Any]] = []
-    seen: set[str] = set()
+    return collect_schedule([], events, start_date, default_lookahead_days, as_of)["major_events"]
 
-    for event_config in events:
-        if not is_active_event(event_config, start_date):
-            continue
 
-        lookahead_days = int(event_config.get("lookahead_days", default_lookahead_days))
-        for offset in range(lookahead_days + 1):
-            day = start_date + timedelta(days=offset)
-            url = (
-                "https://site.api.espn.com/apis/site/v2/sports/"
-                f"{event_config['sport_path']}/scoreboard?dates={day.strftime('%Y%m%d')}"
-            )
-            data, error = safe_get_json(url)
-            if error or not isinstance(data, dict):
+def collect_schedule(
+    teams: list[dict[str, Any]],
+    events: list[dict[str, Any]],
+    start_date: date,
+    lookahead_days: int,
+    as_of: datetime | None,
+) -> dict[str, list[dict[str, Any]]]:
+    # One scoreboard per league/day, even when a team and a tournament overlap.
+    requests = {}
+    games = {"followed_teams": [], "major_events": []}
+    seen = set()
+    for group, configs in (("followed_teams", teams), ("major_events", events)):
+        for config in configs:
+            if not is_active_event(config, start_date):
                 continue
-            for event in data.get("events", []):
-                match_terms = event_config.get("match_terms", [])
-                if match_terms and not event_matches_team(event, match_terms):
-                    continue
-                game_id = str(
-                    event.get("id")
-                    or event.get("uid")
-                    or f"{event_config['name']}-{event.get('name')}-{day}"
-                )
-                if game_id in seen:
-                    continue
-                seen.add(game_id)
-                normalized = normalize_event(event, event_config["name"], event_config["sport_path"])
-                if is_upcoming_event(normalized, as_of, start_date):
-                    games.append(normalized)
+            for offset in range(int(config.get("lookahead_days", lookahead_days)) + 1):
+                day = start_date + timedelta(days=offset)
+                url = (f"https://site.api.espn.com/apis/site/v2/sports/"
+                       f"{config['sport_path']}/scoreboard?dates={day:%Y%m%d}")
+                requests.setdefault(url, []).append((group, config))
 
-    return sorted(games, key=lambda item: item.get("starts_at") or "")
+    # Ordered results preserve the configured team priority regardless of latency.
+    failures = 0
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for url, (data, error) in zip(requests, pool.map(safe_get_json, requests)):
+            if error or not isinstance(data, dict) or not isinstance(data.get("events"), list):
+                failures += 1
+                continue
+            for group, config in requests[url]:
+                terms = config.get("match_terms", [])
+                for event in data["events"]:
+                    if not isinstance(event, dict) or (terms and not event_matches_team(event, terms)):
+                        continue
+                    key = (config["sport_path"], event.get("id") or event.get("uid")
+                           or (event.get("name"), event.get("date")))
+                    if key in seen:
+                        continue
+                    item = normalize_event(event, config["name"], config["sport_path"])
+                    if is_upcoming_event(item, as_of, start_date):
+                        games[group].append(item)
+                        seen.add(key)
+    if failures:
+        logging.warning("ESPN scoreboards unavailable: %d of %d", failures, len(requests))
+    for items in games.values():
+        items.sort(key=lambda item: item["starts_at"])
+    return games
 
 
 def is_upcoming_event(item: dict[str, Any], as_of: datetime | None = None, start_date: date | None = None) -> bool:
@@ -122,7 +116,7 @@ def event_matches_team(event: dict[str, Any], match_terms: list[str]) -> bool:
                 ]
             )
     haystack = " | ".join(str(part).lower() for part in haystack_parts)
-    return any(term.lower() in haystack for term in match_terms)
+    return any(re.search(r"\b" + re.escape(term.lower()) + r"\b", haystack) for term in match_terms)
 
 
 def normalize_event(event: dict[str, Any], followed_team: str, sport_path: str) -> dict[str, Any]:

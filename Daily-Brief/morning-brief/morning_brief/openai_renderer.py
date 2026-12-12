@@ -64,10 +64,14 @@ def render_summary_with_openai(
         with urllib.request.urlopen(request, timeout=120) as response:
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"OpenAI API error {exc.code}: {detail}") from exc
+        raise RuntimeError(f"OpenAI API error {exc.code}") from exc
+    except (OSError, ValueError) as exc:
+        raise RuntimeError("OpenAI request failed") from exc
 
-    text = extract_response_text(result)
+    try:
+        text = extract_response_text(result)
+    except (AttributeError, TypeError) as exc:
+        raise RuntimeError("Invalid OpenAI response") from exc
     if not text:
         raise RuntimeError("OpenAI response did not contain output text")
     return text.strip(), result.get("usage", {})
