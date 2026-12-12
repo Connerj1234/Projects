@@ -85,8 +85,8 @@
     container.removeAttribute("aria-busy");
     container.replaceChildren();
     const meta = element("div", "xi-meta");
-    meta.append(element("strong", "", caption),
-      element("span", "", [match.competition, match.formation].filter(Boolean).join(" · ")));
+    meta.append(element("strong", "", caption));
+    if (match.formation) meta.append(element("span", "", match.formation));
     container.append(meta);
     if (match.players?.length === 11) {
       const body = element("div", "xi-body");
