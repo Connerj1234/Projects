@@ -6,8 +6,6 @@
 ## Right Now
 - **New MARTA railcars will go into service on Dec. 15** — New MARTA railcars will go into service on Dec. 15 Rough Draft Atlanta
 - **MARTA to begin rolling out new trains Tuesday** — MARTA to begin rolling out new trains Tuesday Atlanta News First
-- **NVDA is down 5.46%** — Nvidia crossed your 2.0% movement threshold.
-- **QQQ is down 3.23%** — Nasdaq 100 ETF crossed your 2.0% movement threshold.
 
 ## Weather
 - **Conyers**: Today · 53°F · Sunny; Tonight · 33°F · Clear
@@ -20,12 +18,14 @@
 - **Atlanta Hawks**: Atlanta Hawks at Denver Nuggets · Dec 17, 2026 · 9:00 PM ET
 
 ## Market Watchlist
-- **SPY** 703.5 USD · -2.93%
-- **QQQ** 632.6 USD · -3.23%
-- **DIA** 491.58 USD · -3.16%
-- **IWM** 264.13 USD · -3.05%
-- **BTC-USD** 46799.01 USD · -0.17%
-- **NVDA** 125.57 USD · -5.46%
+- **AMZN** 252.39 USD · +1.00%
+- **GOOG** 264.8 USD · -1.32%
+- **BRK-B** 560.72 USD · -0.50%
+- **NVDA** 127.53 USD · +1.56%
+- **COST** 1048.88 USD · -1.64%
+- **VOO** 648.43 USD · +0.26%
+- **SCHD** 34.02 USD · -0.96%
+- **IBIT** 26.28 USD · -1.78%
 
 ## New Since Yesterday
 - [New MARTA railcars will go into service on Dec. 15 - Rough Draft Atlanta](https://news.google.com/rss/articles/CBMiekFVX3lxTE02TU4tZUVQaEd6bXI1XzZJT3JHLXJ4ZnNMbExIa3RWemNWMENiX25rQkQ1QjU1TThIXzQyWkswLU1PR2N3VUE5YTJ4Z3BXM3JvQl9oUGpyWkxRc0g4ZWFMS3cwR2h3OVRSNEJUc0hxdEVhYlFGcmJTeEpn?oc=5) · "Atlanta traffic OR MARTA OR GDOT" - Google News
