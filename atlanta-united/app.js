@@ -218,12 +218,6 @@
 
   const preseason = Boolean(seasonLabel && !data.results?.length);
   if (seasonLabel) seasonLabel.textContent = data.season.replace(/\s*\(Upcoming\)$/i, "");
-  if (seasonLabel) {
-    const recapButton = document.querySelector(".season-card [data-open-xi]");
-    recapButton.hidden = !preseason;
-    if (preseason) recapButton.textContent = data.lineupSeasonId === data.seasonId
-      ? "Current XIs" : "Starting XIs";
-  }
   if (preseason) {
     for (const node of [resultsBody, eastStandingsBody, formTrendCard, playoffCard]) {
       node.closest(node.matches("tbody") ? "section" : "article").hidden = true;

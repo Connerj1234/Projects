@@ -76,10 +76,10 @@
     return pitch;
   }
 
-  function render(container, match) {
+  function render(container, match, caption = `${dateLabel(match)} · ${opponent(match)}`) {
     container.replaceChildren();
     const meta = element("div", "xi-meta");
-    meta.append(element("strong", "", `${dateLabel(match)} · ${opponent(match)}`),
+    meta.append(element("strong", "", caption),
       element("span", "", [match.competition, match.formation].filter(Boolean).join(" · ")));
     container.append(meta);
     if (match.players?.length === 11) {
@@ -131,59 +131,73 @@
     return;
   }
 
-  const dialog = document.createElement("dialog");
-  dialog.className = "xi-dialog";
-  dialog.setAttribute("aria-labelledby", "xiTitle");
-  dialog.innerHTML = `
-    <div class="card-head"><h3 id="xiTitle">Starting XIs</h3>
-      <form method="dialog"><button class="history-toggle-btn">Close</button></form></div>
-    <div class="xi-tools" hidden>
-      <select class="formation-select" aria-label="Competition" id="xiCompetition">
-        <option value="all">All competitions</option><option value="mls">MLS only</option>
-      </select>
-      <button type="button" class="history-toggle-btn" id="xiFirst">First match</button>
-      <button type="button" class="history-toggle-btn" id="xiLast">Last match</button>
-      <select class="formation-select" aria-label="Match" id="xiMatch"></select>
-    </div>
-    <div id="xiSheet" aria-live="polite"></div>`;
-  document.body.append(dialog);
-  const tools = dialog.querySelector(".xi-tools");
-  const select = dialog.querySelector("#xiMatch");
-  const competition = dialog.querySelector("#xiCompetition");
-  const panel = dialog.querySelector("#xiSheet");
+  const section = document.getElementById("lineups");
+  if (!section) return;
+  const season = document.getElementById("historySeasonSelect");
+  const tools = section.querySelector(".xi-tools");
+  const select = document.getElementById("xiMatch");
+  const competition = document.getElementById("xiCompetition");
+  const panel = document.getElementById("xiSheet");
+  const first = document.getElementById("xiFirst");
+  const last = document.getElementById("xiLast");
   let games = [];
   let filtered = [];
+  let request = 0;
+
   function show(index) {
     select.selectedIndex = index;
-    render(panel, filtered[index]);
+    render(panel, filtered[index], `Match ${index + 1} of ${filtered.length}`);
   }
+
   function filter() {
     filtered = games.filter(m => competition.value === "all" || m.league === "usa.1");
     select.replaceChildren(...filtered.map(m => new Option(`${dateLabel(m)} · ${opponent(m)}`, m.id)));
+    first.hidden = last.hidden = filtered.length < 2;
     show(filtered.length - 1);
   }
+
+  async function showSeason() {
+    const key = season ? season.value : window.ATL_DATA.lineupSeasonId;
+    const current = ++request;
+    section.hidden = !key;
+    if (!key) return;
+    document.getElementById("xiTitle").textContent = `${key.replace("-sprint", " Sprint")} Starting XIs`;
+    tools.hidden = competition.hidden = true;
+    panel.textContent = "Loading starters…";
+    try {
+      const rows = await loadSeason(key);
+      if (current !== request) return;
+      games = rows;
+      competition.hidden = !games.some(m => m.league === "usa.1") || games.every(m => m.league === "usa.1");
+      if (competition.hidden) competition.value = "all";
+      tools.hidden = false;
+      filter();
+    } catch {
+      if (current !== request) return;
+      const retry = element("button", "history-toggle-btn", "Retry");
+      retry.addEventListener("click", showSeason);
+      panel.replaceChildren("Lineups unavailable for this season. ", retry);
+    }
+  }
+
   competition.addEventListener("change", filter);
   select.addEventListener("change", () => show(select.selectedIndex));
-  dialog.querySelector("#xiFirst").addEventListener("click", () => show(0));
-  dialog.querySelector("#xiLast").addEventListener("click", () => show(filtered.length - 1));
+  first.addEventListener("click", () => show(0));
+  last.addEventListener("click", () => show(filtered.length - 1));
 
-  for (const button of document.querySelectorAll("[data-open-xi]")) {
-    button.addEventListener("click", async () => {
-      const key = document.getElementById("historySeasonSelect")?.value ?? window.ATL_DATA.lineupSeasonId;
-      dialog.querySelector("h3").textContent = `${key.replace("-sprint", " Sprint")} Starting XIs`;
-      tools.hidden = true;
-      panel.textContent = "Loading starters…";
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      try {
-        games = await loadSeason(key);
-        competition.value = "all";
-        competition.hidden = !games.some(m => m.league === "usa.1") || games.every(m => m.league === "usa.1");
-        tools.hidden = false;
-        filter();
-      } catch {
-        panel.textContent = "No lineup is available right now. Close and reopen to retry.";
-      }
-    });
+  // Keep the initial page light. Read the latest year selection when the section comes into view.
+  function start() {
+    season?.addEventListener("change", showSeason);
+    showSeason();
+  }
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      start();
+    }, { rootMargin: "350px" });
+    observer.observe(section);
+  } else {
+    start();
   }
 })();

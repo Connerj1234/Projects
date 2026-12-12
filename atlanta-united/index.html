@@ -50,10 +50,7 @@
           <section class="card season-card">
             <div class="card-head">
               <h3 id="pulseHeading">Season Pulse</h3>
-              <div class="card-head-actions">
-                <button class="history-toggle-btn" data-open-xi type="button">Starting XIs</button>
-                <a class="archive-link" href="history.html" hidden>View season →</a>
-              </div>
+              <a class="archive-link" href="history.html" hidden>View season →</a>
             </div>
             <div class="record-wrap">
               <div class="record-copy">
@@ -125,7 +122,6 @@
             <div class="card-head">
               <h3>Recent Results</h3>
               <div class="card-head-actions">
-                <button class="history-toggle-btn" data-open-xi type="button">Starting XIs</button>
                 <button id="resultsToggle" class="history-toggle-btn" type="button" style="display: none"></button>
               </div>
             </div>
@@ -142,6 +138,22 @@
                 <tbody id="resultsBody"></tbody>
               </table>
             </div>
+          </section>
+
+          <section class="card full" id="lineups" aria-labelledby="xiTitle">
+            <div class="card-head">
+              <h3 id="xiTitle">Starting XIs</h3>
+              <select class="formation-select" aria-label="Lineup competition" id="xiCompetition" hidden>
+                <option value="all">All competitions</option>
+                <option value="mls">MLS only</option>
+              </select>
+            </div>
+            <div class="xi-tools" hidden>
+              <select class="formation-select" aria-label="Lineup match" id="xiMatch"></select>
+              <button type="button" class="history-toggle-btn" id="xiFirst">First match</button>
+              <button type="button" class="history-toggle-btn" id="xiLast">Last match</button>
+            </div>
+            <div id="xiSheet" aria-live="polite"></div>
           </section>
 
           <section class="card full">
