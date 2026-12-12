@@ -726,32 +726,15 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 }
 
 .atlanta-row td {
-  background: rgba(255, 255, 255, 0.025);
-  font-weight: 700;
-  border-top: 1px solid rgba(201, 163, 79, 0.24);
-  border-bottom: 1px solid rgba(201, 163, 79, 0.24);
+  background: rgba(201, 163, 79, 0.09);
 }
 
 .atlanta-row td:first-child {
+  box-shadow: inset 2px 0 var(--gold);
+}
+
+.atlanta-row td:nth-child(-n+2) {
   color: var(--gold);
-  box-shadow: inset 3px 0 0 var(--gold);
-  padding-left: 0.65rem;
-}
-
-.atlanta-row td:nth-child(2) {
-  color: #ffffff;
-}
-
-.atlanta-row td:nth-child(2)::before {
-  content: "";
-  display: inline-block;
-  width: 0.42rem;
-  height: 0.42rem;
-  margin-right: 0.42rem;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 0 2px rgba(190, 22, 34, 0.18);
-  vertical-align: 0.08rem;
 }
 
 .standings-empty {
@@ -872,6 +855,25 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 
 #matches td:first-child {
   color: var(--muted);
+}
+
+/* Leave the remaining width to club names in both conferences. */
+#standings table {
+  table-layout: fixed;
+}
+
+#standings th:first-child,
+#standings th:nth-child(n+3) {
+  width: clamp(1.35rem, 8%, 2.75rem);
+}
+
+#standings th:nth-child(7),
+#standings th:last-child {
+  width: clamp(1.85rem, 9%, 3rem);
+}
+
+#standings td:nth-child(2) {
+  overflow-wrap: anywhere;
 }
 
 #standings :is(th, td):nth-child(n+3) {
