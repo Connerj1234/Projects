@@ -1,6 +1,10 @@
 (function () {
   let data = window.ATL_DATA;
-  if (!data) return;
+  if (!data) {
+    const main = document.querySelector("main");
+    main.innerHTML = '<p class="card full" role="alert">Season data could not load. Please refresh the page.</p>';
+    return;
+  }
 
   function parseResult(result) {
     if (typeof result !== "string") return null;
@@ -160,193 +164,9 @@
 
   const search = new URLSearchParams(window.location.search);
   const simulateFirstFive = search.get("simulate") === "first5";
-  if (simulateFirstFive) {
+  if (simulateFirstFive && data.record) {
     data = buildSimulatedFirstFive(data);
   }
-
-  const DEFAULT_FORMATION_TEMPLATES = [
-    {
-      id: "4-3-3",
-      label: "4-3-3",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LB", x: 18, y: 72 },
-        { role: "LCB", x: 38, y: 74 },
-        { role: "RCB", x: 62, y: 74 },
-        { role: "RB", x: 82, y: 72 },
-        { role: "LCM", x: 30, y: 52 },
-        { role: "CM", x: 50, y: 48 },
-        { role: "RCM", x: 70, y: 52 },
-        { role: "LW", x: 20, y: 28 },
-        { role: "ST", x: 50, y: 20 },
-        { role: "RW", x: 80, y: 28 },
-      ],
-    },
-    {
-      id: "4-2-3-1",
-      label: "4-2-3-1",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LB", x: 18, y: 72 },
-        { role: "LCB", x: 38, y: 74 },
-        { role: "RCB", x: 62, y: 74 },
-        { role: "RB", x: 82, y: 72 },
-        { role: "LDM", x: 40, y: 57 },
-        { role: "RDM", x: 60, y: 57 },
-        { role: "LAM", x: 22, y: 38 },
-        { role: "CAM", x: 50, y: 38 },
-        { role: "RAM", x: 78, y: 38 },
-        { role: "ST", x: 50, y: 20 },
-      ],
-    },
-    {
-      id: "4-4-2",
-      label: "4-4-2",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LB", x: 18, y: 72 },
-        { role: "LCB", x: 38, y: 74 },
-        { role: "RCB", x: 62, y: 74 },
-        { role: "RB", x: 82, y: 72 },
-        { role: "LM", x: 18, y: 48 },
-        { role: "LCM", x: 38, y: 48 },
-        { role: "RCM", x: 62, y: 48 },
-        { role: "RM", x: 82, y: 48 },
-        { role: "LST", x: 40, y: 27 },
-        { role: "RST", x: 60, y: 27 },
-      ],
-    },
-    {
-      id: "4-3-1-2",
-      label: "4-3-1-2",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LB", x: 18, y: 72 },
-        { role: "LCB", x: 38, y: 74 },
-        { role: "RCB", x: 62, y: 74 },
-        { role: "RB", x: 82, y: 72 },
-        { role: "LCM", x: 30, y: 55 },
-        { role: "CM", x: 50, y: 55 },
-        { role: "RCM", x: 70, y: 55 },
-        { role: "CAM", x: 50, y: 40 },
-        { role: "LST", x: 40, y: 24 },
-        { role: "RST", x: 60, y: 24 },
-      ],
-    },
-    {
-      id: "3-5-2",
-      label: "3-5-2",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LCB", x: 28, y: 74 },
-        { role: "CB", x: 50, y: 76 },
-        { role: "RCB", x: 72, y: 74 },
-        { role: "LWB", x: 15, y: 54 },
-        { role: "LCM", x: 35, y: 50 },
-        { role: "CM", x: 50, y: 52 },
-        { role: "RCM", x: 65, y: 50 },
-        { role: "RWB", x: 85, y: 54 },
-        { role: "LST", x: 40, y: 26 },
-        { role: "RST", x: 60, y: 26 },
-      ],
-    },
-    {
-      id: "3-4-2-1",
-      label: "3-4-2-1",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LCB", x: 28, y: 74 },
-        { role: "CB", x: 50, y: 76 },
-        { role: "RCB", x: 72, y: 74 },
-        { role: "LM", x: 17, y: 54 },
-        { role: "LCM", x: 43, y: 55 },
-        { role: "RCM", x: 57, y: 55 },
-        { role: "RM", x: 83, y: 54 },
-        { role: "LAM", x: 40, y: 36 },
-        { role: "RAM", x: 60, y: 36 },
-        { role: "ST", x: 50, y: 20 },
-      ],
-    },
-    {
-      id: "5-3-2",
-      label: "5-3-2",
-      slots: [
-        { role: "GK", x: 50, y: 88 },
-        { role: "LWB", x: 12, y: 68 },
-        { role: "LCB", x: 32, y: 74 },
-        { role: "CB", x: 50, y: 76 },
-        { role: "RCB", x: 68, y: 74 },
-        { role: "RWB", x: 88, y: 68 },
-        { role: "LCM", x: 35, y: 50 },
-        { role: "CM", x: 50, y: 52 },
-        { role: "RCM", x: 65, y: 50 },
-        { role: "LST", x: 40, y: 25 },
-        { role: "RST", x: 60, y: 25 },
-      ],
-    },
-  ];
-  const DEFAULT_NOTABLE_LINEUPS = [
-    {
-      id: "2018-mls-cup-final",
-      label: "2018 MLS Cup Final vs Portland",
-      date: "2018-12-08",
-      competition: "MLS Cup Final",
-      formation: "4-3-3",
-      players: {
-        GK: "Brad Guzan",
-        LB: "Greg Garza",
-        LCB: "Leandro Gonzalez Pirez",
-        RCB: "Michael Parkhurst",
-        RB: "Franco Escobar",
-        LCM: "Eric Remedi",
-        CM: "Darlington Nagbe",
-        RCM: "Jeff Larentowicz",
-        LW: "Miguel Almiron",
-        ST: "Josef Martinez",
-        RW: "Julian Gressel",
-      },
-    },
-    {
-      id: "2019-us-open-cup-final",
-      label: "2019 U.S. Open Cup Final vs Minnesota",
-      date: "2019-08-27",
-      competition: "U.S. Open Cup Final",
-      formation: "3-5-2",
-      players: {
-        GK: "Brad Guzan",
-        LCB: "Florentin Pogba",
-        CB: "Miles Robinson",
-        RCB: "Leandro Gonzalez Pirez",
-        LWB: "Justin Meram",
-        LCM: "Eric Remedi",
-        CM: "Darlington Nagbe",
-        RCM: "Ezequiel Barco",
-        RWB: "Julian Gressel",
-        LST: "Pity Martinez",
-        RST: "Josef Martinez",
-      },
-    },
-    {
-      id: "2019-campeones-cup",
-      label: "2019 Campeones Cup vs Club America",
-      date: "2019-08-14",
-      competition: "Campeones Cup",
-      formation: "4-3-3",
-      players: {
-        GK: "Alec Kann",
-        LB: "Franco Escobar",
-        LCB: "Florentin Pogba",
-        RCB: "Leandro Gonzalez Pirez",
-        RB: "Julian Gressel",
-        LCM: "Darlington Nagbe",
-        CM: "Emerson Hyndman",
-        RCM: "Jeff Larentowicz",
-        LW: "Josef Martinez",
-        ST: "Gonzalo Martinez",
-        RW: "Dion Pereira",
-      },
-    },
-  ];
 
   const seasonLabel = document.getElementById("seasonLabel");
   const recordLine = document.getElementById("recordLine");
@@ -402,33 +222,71 @@
     return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
   }
 
-  if (seasonLabel) {
-    const seasonText = String(data.season ?? "").replace(/\s*\(upcoming\)\s*$/i, "").trim();
-    const hasPlayedMatch = (Number(data.record?.wins) || 0) + (Number(data.record?.draws) || 0) + (Number(data.record?.losses) || 0) > 0;
-    const nextMatchTs = new Date(data.nextMatch?.dateISO ?? "").getTime();
-    const isMatchdayStarted = Number.isFinite(nextMatchTs) && nextMatchTs <= Date.now();
-    const shouldShowSeasonPill = !hasPlayedMatch && !isMatchdayStarted;
-
-    seasonLabel.textContent = seasonText;
-    seasonLabel.style.display = shouldShowSeasonPill ? "inline-flex" : "none";
+  const preseason = Boolean(seasonLabel && !data.results?.length);
+  if (seasonLabel) seasonLabel.textContent = data.season.replace(/\s*\(Upcoming\)$/i, "");
+  if (preseason) {
+    for (const node of [resultsBody, eastStandingsBody, formTrendCard, playoffCard]) {
+      node.closest(node.matches("tbody") ? "section" : "article").hidden = true;
+    }
+    const upcoming = data.quickSnapshot?.nextThree ?? [];
+    nextThreeCard.closest("section").hidden = upcoming.length <= 1;
+    nextThreeCard.closest("article").classList.add("full");
+    nextThreeCard.closest("section").querySelector("h3").textContent = "Upcoming Matches";
+    nextThreeCard.previousElementSibling.hidden = true;
+    rosterTable.classList.add("preseason-roster");
+    rosterTable.closest("section").querySelector("h3").textContent = "Roster";
+    homeRosterSort = { key: "name", dir: "asc", type: "text" };
+    seasonProgressChart.closest("section").querySelector("h3").textContent = "Previous Seasons";
+    const previous = data.historicalSeasons?.[0];
+    const pulse = previous?.seasonPulse;
+    if (pulse?.points != null) {
+      recordLine.closest("section").classList.add("season-recap");
+      document.getElementById("pulseHeading").textContent = `${previous.season} Season Recap`;
+      document.querySelector(".archive-link").hidden = false;
+      recordChart.closest(".record-chart-wrap").hidden = true;
+      const finale = previous.fullSchedule?.at(-1);
+      const result = parseResult(finale?.result);
+      if (result) {
+        lastFive.previousElementSibling.textContent = "Final match";
+        lastFive.textContent = `${result.score} ${result.outcome.toLowerCase()} ${finale.venue === "Home" ? "vs" : "at"} ${finale.opponent}`;
+      } else {
+        lastFive.parentElement.hidden = true;
+      }
+      recordLine.textContent = `${pulse.wins}W · ${pulse.draws}D · ${pulse.losses}L`;
+      const stats = previous.seasonLongStats;
+      renderStats([["Points", pulse.points], ["Finish", pulse.finish ?? "—"],
+        ["Goals for", stats.goalsFor], ["Goals against", stats.goalsAgainst]]);
+    } else {
+      recordLine.closest("section").hidden = true;
+      nextMatch.closest("section").classList.add("full");
+    }
   }
-  if (recordLine) {
-    const simulationTag = simulateFirstFive ? " (temporary simulation mode)" : "";
+
+  function renderStats(entries) {
+    metaStats.innerHTML = entries.map(([label, value]) => `
+      <div class="meta-item">
+        <div class="meta-label">${label}</div>
+        <div class="meta-value">${value}</div>
+      </div>`).join("");
+  }
+
+  if (recordLine && !preseason) {
+    const simulationTag = simulateFirstFive ? " (preview)" : "";
     recordLine.textContent = `${data.clubName}: ${data.record.wins}-${data.record.draws}-${data.record.losses}${simulationTag}`;
   }
 
-  if (metaStats) {
+  if (metaStats && !preseason) {
     const positionText =
       data.position && Number.isFinite(Number(data.position.rank))
         ? `${ordinal(Number(data.position.rank))}`
         : "-";
     const avgAttendance =
-      Number.isFinite(Number(data.stats.avgAttendance)) ? Number(data.stats.avgAttendance).toLocaleString() : "-";
+      Number(data.stats.avgAttendance) > 0 ? Number(data.stats.avgAttendance).toLocaleString() : "-";
 
     const statsEntries = [
       ["Points", data.stats.points],
-      ["GF", data.stats.goalsFor],
-      ["GA", data.stats.goalsAgainst],
+      ["Goals for", data.stats.goalsFor],
+      ["Goals against", data.stats.goalsAgainst],
       ["Position", positionText],
       ["Home", data.stats.homeRecord],
       ["Away", data.stats.awayRecord],
@@ -436,19 +294,10 @@
       ["Avg Attendance", avgAttendance],
     ];
 
-    metaStats.innerHTML = statsEntries
-      .map(
-        ([label, value]) => `
-        <div class="meta-item">
-          <div class="meta-label">${label}</div>
-          <div class="meta-value">${value}</div>
-        </div>
-      `,
-      )
-      .join("");
+    renderStats(statsEntries);
   }
 
-  if (lastFive) {
+  if (lastFive && !preseason) {
     lastFive.innerHTML = data.formLastFive
       .map((r) => `<div class="form-chip ${r.toLowerCase()}">${r}</div>`)
       .join("");
@@ -467,7 +316,7 @@
     }
   }
 
-  if (recordLegend) {
+  if (recordLegend && !preseason) {
     const total = data.record.wins + data.record.draws + data.record.losses;
     const pct = (value) => (total > 0 ? `${Math.round((value / total) * 100)}%` : "0%");
     recordLegend.innerHTML = `
@@ -490,10 +339,11 @@
       if (countdown) countdown.innerHTML = "";
     } else {
       nextMatch.innerHTML = `
-        <div class="next-opponent">vs ${next.opponent}</div>
-        <div class="next-meta">${next.competition} | ${next.venue}</div>
+        <div class="next-opponent">${next.venue === "Away" ? "at" : "vs"} ${next.opponent}</div>
+        <div class="next-meta">${next.competition} · ${next.stadium ?? next.venue}</div>
         <div class="next-meta">${nextDate.toLocaleString(undefined, {
           weekday: "short",
+          timeZoneName: "short",
           month: "short",
           day: "numeric",
           hour: "numeric",
@@ -503,32 +353,33 @@
       `;
 
       if (countdown) {
+        const counters = ["Days", "Hours", "Min", "Sec"].map(label => {
+          const item = document.createElement("div");
+          item.className = "count-item";
+          item.innerHTML = `<strong></strong><span>${label}</span>`;
+          countdown.append(item);
+          return item.firstElementChild;
+        });
         function updateCountdown() {
-          const diff = nextDate.getTime() - Date.now();
-          if (diff <= 0) {
-            countdown.innerHTML = "<div class='count-item'><strong>Live</strong><span>Matchday</span></div>";
+          const seconds = Math.floor((nextDate.getTime() - Date.now()) / 1000);
+          if (seconds <= 0) {
+            clearInterval(timer);
+            countdown.textContent = "Kickoff time has passed";
             return;
           }
-          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-          const minutes = Math.floor((diff / (1000 * 60)) % 60);
-          const seconds = Math.floor((diff / 1000) % 60);
-
-          countdown.innerHTML = `
-            <div class="count-item"><strong>${days}</strong><span>Days</span></div>
-            <div class="count-item"><strong>${hours}</strong><span>Hours</span></div>
-            <div class="count-item"><strong>${minutes}</strong><span>Min</span></div>
-            <div class="count-item"><strong>${seconds}</strong><span>Sec</span></div>
-          `;
+          const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+            Math.floor(seconds / 60) % 60, seconds % 60];
+          values.forEach((value, i) => {
+            if (counters[i].textContent !== String(value)) counters[i].textContent = value;
+          });
         }
-
+        const timer = setInterval(updateCountdown, 1000);
         updateCountdown();
-        setInterval(updateCountdown, 1000);
       }
     }
   }
 
-  if (resultsBody) {
+  if (resultsBody && !preseason) {
     const renderHomeResults = () => {
       const allResults = Array.isArray(data.results) ? data.results : [];
       const visible = homeResultsExpanded ? allResults : allResults.slice(0, HOME_RESULTS_PREVIEW_LIMIT);
@@ -625,6 +476,16 @@
     });
   }
 
+  for (const header of document.querySelectorAll("th[data-sort-key]")) {
+    header.tabIndex = 0;
+    header.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        header.click();
+      }
+    });
+  }
+
   function updateSortHeaderIndicators(tableEl, sort) {
     if (!tableEl) return;
     const headers = tableEl.querySelectorAll("th[data-sort-key]");
@@ -659,11 +520,11 @@
       .join("");
   }
 
-  if (eastStandingsBody) {
+  if (eastStandingsBody && !preseason) {
     eastStandingsBody.innerHTML = renderStandingsRows(data.standings?.east);
   }
 
-  if (westStandingsBody) {
+  if (westStandingsBody && !preseason) {
     westStandingsBody.innerHTML = renderStandingsRows(data.standings?.west);
   }
 
@@ -673,11 +534,11 @@
       const ts = new Date(generatedAt);
       sidebarLastUpdated.textContent = `Last updated: ${ts.toLocaleString()}`;
     } else {
-      sidebarLastUpdated.textContent = "Last updated: unavailable";
+      sidebarLastUpdated.hidden = true;
     }
   }
 
-  if (formTrendCard) {
+  if (formTrendCard && !preseason) {
     const trend = data.quickSnapshot?.formTrend;
     const wdl = trend?.wdlLast5;
     const wdlGames =
@@ -751,7 +612,7 @@
     }
   }
 
-  if (playoffCard) {
+  if (playoffCard && !preseason) {
     const playoff = data.quickSnapshot?.playoffLine;
     if (!playoff) {
       playoffCard.innerHTML = `<div>Playoff line data unavailable right now.</div>`;
@@ -1000,6 +861,24 @@
     }
   }
 
+  function renderPlayerRows(players) {
+    return players
+      .map(
+        (p) => `
+        <tr>
+          <td>${valueOrDash(p.number)}</td>
+          <td>${valueOrDash(p.name)}</td>
+          <td>${valueOrDash(p.position)}</td>
+          <td>${valueOrDash(p.appearances)}</td>
+          <td>${valueOrDash(p.goals)}</td>
+          <td>${valueOrDash(p.assists)}</td>
+          <td>${valueOrDash(p.minutes)}</td>
+        </tr>
+      `,
+      )
+      .join("");
+  }
+
   if (rosterBody) {
     const renderHomeRoster = () => {
       const players = data.playerStats ?? [];
@@ -1008,7 +887,7 @@
         const seasonPrefix = seasonMatch ? `${seasonMatch[1]} ` : "";
         homeRosterMeta.textContent =
           players.length > 0
-            ? `${seasonPrefix}roster rows: ${players.length}`
+            ? `${seasonPrefix}· ${players.length} players`
             : "Roster stats unavailable right now.";
       }
       if (players.length === 0) {
@@ -1016,21 +895,7 @@
       } else {
         const sorted = sortRosterRows(players, homeRosterSort);
         const visible = homeRosterExpanded ? sorted : sorted.slice(0, HOME_ROSTER_PREVIEW_LIMIT);
-        rosterBody.innerHTML = visible
-          .map(
-            (p) => `
-            <tr>
-              <td>${valueOrDash(p.number)}</td>
-              <td>${valueOrDash(p.name)}</td>
-              <td>${valueOrDash(p.position)}</td>
-              <td>${valueOrDash(p.appearances)}</td>
-              <td>${valueOrDash(p.goals)}</td>
-              <td>${valueOrDash(p.assists)}</td>
-              <td>${valueOrDash(p.minutes)}</td>
-            </tr>
-          `,
-          )
-          .join("");
+        rosterBody.innerHTML = renderPlayerRows(visible);
       }
       if (rosterToggle) {
         if (players.length <= HOME_ROSTER_PREVIEW_LIMIT) {
@@ -1084,39 +949,11 @@
     let activeHistoricalSeason = null;
     let activeRosterSeasonValue = null;
 
-    const fallbackHistoricalSeasons = (data.seasonHistory ?? [])
-      .slice()
-      .sort((a, b) => b.season - a.season)
-      .map((row) => {
-        const m = String(row.record ?? "").match(/(\d+)-(\d+)-(\d+)/);
-        return {
-          season: row.season,
-          seasonLabel: `${row.season} MLS Regular Season`,
-          seasonPulse: {
-            wins: m ? Number(m[1]) : null,
-            draws: m ? Number(m[2]) : null,
-            losses: m ? Number(m[3]) : null,
-            points: row.points,
-            finish: row.finish,
-            playoffs: row.playoffs,
-          },
-          seasonLongStats: {
-            goalsFor: null,
-            goalsAgainst: null,
-            homeRecord: null,
-            awayRecord: null,
-            cleanSheets: null,
-            avgAttendance: null,
-          },
-          fullSchedule: [],
-          tableSnapshot: [],
-          rosterStats: [],
-          notes: "Schedule/table/season-long stat data to be populated in the historical data pass.",
-        };
-      });
-
-    const historicalSeasons =
-      Array.isArray(data.historicalSeasons) && data.historicalSeasons.length > 0 ? data.historicalSeasons : fallbackHistoricalSeasons;
+    const historicalSeasons = data.historicalSeasons ?? [];
+    if (!historicalSeasons.length) {
+      historySeasonMeta.textContent = "No archived seasons available.";
+      return;
+    }
     const historicalSeasonKey = (season) => String(season?.seasonId ?? season?.season ?? "");
     const historicalSeasonOptionLabel = (season) =>
       String(season?.seasonLabel ?? season?.season ?? "")
@@ -1140,11 +977,11 @@
       .join("");
 
     function renderScheduleRows(selected) {
-      const schedule = selected.fullSchedule ?? [];
+      const schedule = (selected.fullSchedule ?? []).slice().reverse();
       const visible = scheduleExpanded ? schedule : schedule.slice(0, SCHEDULE_PREVIEW_LIMIT);
 
       if (schedule.length === 0) {
-        historyScheduleBody.innerHTML = `<tr><td colspan="4" class="standings-empty">Full season schedule will be populated in the history data pass.</td></tr>`;
+        historyScheduleBody.innerHTML = `<tr><td colspan="4" class="standings-empty">No results available for this season.</td></tr>`;
         if (historyScheduleToggle) {
           historyScheduleToggle.style.display = "none";
         }
@@ -1161,7 +998,7 @@
               : valueOrDash(match.result);
             return `
               <tr>
-                <td>${valueOrDash(match.date)}</td>
+                <td>${formatCompactDate(match.date)}</td>
                 <td>${valueOrDash(match.opponent)}</td>
                 <td>${valueOrDash(match.venue)}</td>
                 <td>${resultCell}</td>
@@ -1189,10 +1026,9 @@
 
       const pulse = selected.seasonPulse ?? {};
       const roster = Array.isArray(selected.rosterStats) ? selected.rosterStats : [];
-      const topScorer = roster
-        .filter((player) => Number.isFinite(Number(player?.goals)))
-        .sort((a, b) => Number(b.goals) - Number(a.goals) || String(a.name).localeCompare(String(b.name)))[0];
-      const topScorerText = topScorer ? `${valueOrDash(topScorer.name)} (${valueOrDash(topScorer.goals)})` : "-";
+      const goals = Math.max(0, ...roster.map(player => Number(player.goals) || 0));
+      const leaders = goals ? roster.filter(player => Number(player.goals) === goals) : [];
+      const topScorerText = leaders.map(player => player.name).join(" · ") || "—";
       const attendanceValue = selected.seasonLongStats?.avgAttendance;
       const attendanceText =
         Number.isFinite(Number(attendanceValue)) && Number(attendanceValue) > 0
@@ -1202,13 +1038,13 @@
         pulse.wins == null || pulse.draws == null || pulse.losses == null ? "-" : `${pulse.wins}-${pulse.draws}-${pulse.losses}`;
 
       const pulseEntries = [
-        ["Record", recordText],
+        ["Record (W-D-L)", recordText],
         ["Points", valueOrDash(pulse.points)],
         ["Finish", valueOrDash(pulse.finish)],
         ["Playoffs", valueOrDash(pulse.playoffs)],
-        ["Top Scorer", topScorerText],
-        ["GF", valueOrDash(selected.seasonLongStats?.goalsFor)],
-        ["GA", valueOrDash(selected.seasonLongStats?.goalsAgainst)],
+        [leaders.length > 1 ? `Top scorers · ${goals} each` : `Top scorer · ${goals}`, topScorerText],
+        ["Goals for", valueOrDash(selected.seasonLongStats?.goalsFor)],
+        ["Goals against", valueOrDash(selected.seasonLongStats?.goalsAgainst)],
         ["Home", valueOrDash(selected.seasonLongStats?.homeRecord)],
         ["Away", valueOrDash(selected.seasonLongStats?.awayRecord)],
         ["Avg Attendance", attendanceText],
@@ -1226,69 +1062,23 @@
         .join("");
 
       if (historySeasonMeta) {
-        const rawNotes = String(selected.notes ?? "");
-        const cleanedNotes = rawNotes
-          .replace(/,\s*\d+\s*roster rows?.*$/i, "")
-          .replace(/\s*ATLUTD stats import.*$/i, "")
-          .replace(/\s*FBref.*$/i, "")
-          .replace(/\bfixtures?\b/gi, "matches")
-          .replace(/\bgames?\b/gi, "matches")
-          .trim();
-        historySeasonMeta.textContent = cleanedNotes
-          ? `${selected.seasonLabel ?? selected.season} • ${cleanedNotes}`
-          : `${selected.seasonLabel ?? selected.season}`;
+        historySeasonMeta.textContent = `${selected.fullSchedule?.length ?? 0} matches · Latest first`;
       }
 
       renderScheduleRows(selected);
 
-      const table = selected.tableSnapshot ?? [];
-      if (table.length === 0) {
-        historyTableBody.innerHTML = `<tr><td colspan="8" class="standings-empty">East standings for this season will be populated in the history data pass.</td></tr>`;
-      } else {
-        const sortedTable = table.slice().sort((a, b) => {
-          const pointsA = Number(a?.points);
-          const pointsB = Number(b?.points);
-          const safePointsA = Number.isFinite(pointsA) ? pointsA : Number.NEGATIVE_INFINITY;
-          const safePointsB = Number.isFinite(pointsB) ? pointsB : Number.NEGATIVE_INFINITY;
-          if (safePointsB !== safePointsA) return safePointsB - safePointsA;
-
-          const gdA = Number(a?.goalDiff);
-          const gdB = Number(b?.goalDiff);
-          const safeGdA = Number.isFinite(gdA) ? gdA : Number.NEGATIVE_INFINITY;
-          const safeGdB = Number.isFinite(gdB) ? gdB : Number.NEGATIVE_INFINITY;
-          if (safeGdB !== safeGdA) return safeGdB - safeGdA;
-
-          const winsA = Number(a?.wins);
-          const winsB = Number(b?.wins);
-          const safeWinsA = Number.isFinite(winsA) ? winsA : Number.NEGATIVE_INFINITY;
-          const safeWinsB = Number.isFinite(winsB) ? winsB : Number.NEGATIVE_INFINITY;
-          return safeWinsB - safeWinsA;
-        });
-
-        historyTableBody.innerHTML = sortedTable
-          .map(
-            (row, idx) => `
-            <tr class="${row.isAtlanta ? "atlanta-row" : ""}">
-              <td>${idx + 1}</td>
-              <td>${valueOrDash(row.team)}</td>
-              <td>${valueOrDash(row.played)}</td>
-              <td>${valueOrDash(row.wins)}</td>
-              <td>${valueOrDash(row.draws)}</td>
-              <td>${valueOrDash(row.losses)}</td>
-              <td>${valueOrDash(row.goalDiff)}</td>
-              <td>${valueOrDash(row.points)}</td>
-            </tr>
-          `,
-          )
-          .join("");
-      }
-
+      const table = (selected.tableSnapshot ?? []).slice().sort((a, b) =>
+        b.points - a.points || b.wins - a.wins || b.goalDiff - a.goalDiff);
+      historyTableBody.innerHTML = renderStandingsRows(table.map((row, i) => ({ ...row, rank: i + 1 })));
     }
 
-    historySeasonSelect.addEventListener("change", () => {
-      scheduleExpanded = false;
-      renderHistoricalSeason(historySeasonSelect.value);
-    });
+    function selectSeason(key) {
+      scheduleExpanded = rosterExpanded = false;
+      historySeasonSelect.value = historyRosterSeasonSelect.value = key;
+      renderHistoricalSeason(key);
+      renderRosterSeason(key);
+    }
+
     if (historyScheduleToggle) {
       historyScheduleToggle.addEventListener("click", () => {
         scheduleExpanded = !scheduleExpanded;
@@ -1307,7 +1097,7 @@
       if (historyRosterMeta) {
         historyRosterMeta.textContent =
           roster.length > 0
-            ? `${selected.season} roster rows: ${roster.length}`
+            ? `${selected.season} · ${roster.length} players`
             : `${selected.season} roster stats unavailable (data source may not expose season-level player stats for this year).`;
       }
 
@@ -1317,21 +1107,7 @@
       } else {
         const sorted = sortRosterRows(roster, historyRosterSort);
         const visible = rosterExpanded ? sorted : sorted.slice(0, ROSTER_PREVIEW_LIMIT);
-        historyRosterBody.innerHTML = visible
-          .map(
-            (player) => `
-              <tr>
-                <td>${valueOrDash(player.number)}</td>
-                <td>${valueOrDash(player.name)}</td>
-                <td>${valueOrDash(player.position)}</td>
-                <td>${valueOrDash(player.appearances)}</td>
-                <td>${valueOrDash(player.goals)}</td>
-                <td>${valueOrDash(player.assists)}</td>
-                <td>${valueOrDash(player.minutes)}</td>
-              </tr>
-            `,
-          )
-          .join("");
+        historyRosterBody.innerHTML = renderPlayerRows(visible);
 
         if (historyRosterToggle) {
           if (roster.length <= ROSTER_PREVIEW_LIMIT) {
@@ -1345,17 +1121,9 @@
       updateSortHeaderIndicators(historyRosterTable, historyRosterSort);
     }
 
-    if (historyRosterSeasonSelect) {
-      historyRosterSeasonSelect.innerHTML = historicalSeasons
-        .map((season) => `<option value="${historicalSeasonKey(season)}">${historicalSeasonOptionLabel(season)}</option>`)
-        .join("");
-      historyRosterSeasonSelect.addEventListener("change", () => {
-        rosterExpanded = false;
-        renderRosterSeason(historyRosterSeasonSelect.value);
-      });
-      renderRosterSeason(historicalSeasonKey(historicalSeasons[0]));
-    } else {
-      renderRosterSeason(historicalSeasonKey(historicalSeasons[0]));
+    historyRosterSeasonSelect.innerHTML = historySeasonSelect.innerHTML;
+    for (const select of [historySeasonSelect, historyRosterSeasonSelect]) {
+      select.addEventListener("change", () => selectSeason(select.value));
     }
 
     if (historyRosterToggle) {
@@ -1365,13 +1133,11 @@
       });
     }
 
-    renderHistoricalSeason(historicalSeasonKey(historicalSeasons[0]));
+    selectSeason(historicalSeasonKey(historicalSeasons[0]));
   }
 
   if (formationSelect && formationPitch) {
-    const templates = Array.isArray(data.formationTemplates) && data.formationTemplates.length > 0 ? data.formationTemplates : DEFAULT_FORMATION_TEMPLATES;
-    const notableLineups =
-      Array.isArray(data.notableLineups) && data.notableLineups.length > 0 ? data.notableLineups : DEFAULT_NOTABLE_LINEUPS;
+    const { formationTemplates: templates, notableLineups } = data;
 
     formationSelect.innerHTML = notableLineups
       .map((lineup) => `<option value="${lineup.id}">${lineup.label}</option>`)

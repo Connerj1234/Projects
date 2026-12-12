@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T05:00:09.724Z",
+  "generatedAt": "2026-12-12T05:07:20.398Z",
   "seasons": [
     {
       "season": 2027,
@@ -25,209 +25,118 @@
       "fullSchedule": [
         {
           "date": "2027-02-20",
+          "dateISO": "2027-02-21T00:00Z",
           "opponent": "Toronto FC",
+          "venue": "Home",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-02-27",
+          "dateISO": "2027-02-27T23:00Z",
+          "opponent": "Inter Miami CF",
+          "venue": "Home",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-03-07",
+          "dateISO": "2027-03-07T19:00Z",
+          "opponent": "Red Bull New York",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-03-13",
+          "dateISO": "2027-03-14T01:00Z",
+          "opponent": "Nashville SC",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-03-17",
+          "dateISO": "2027-03-17T23:00Z",
+          "opponent": "Columbus Crew",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-03-20",
+          "dateISO": "2027-03-20T23:00Z",
+          "opponent": "Charlotte FC",
+          "venue": "Home",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-03-27",
+          "dateISO": "2027-03-28T00:00Z",
+          "opponent": "Chicago Fire FC",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-03-31",
+          "dateISO": "2027-03-31T23:00Z",
+          "opponent": "New York City FC",
+          "venue": "Home",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-04-03",
+          "dateISO": "2027-04-03T19:00Z",
+          "opponent": "CF Montréal",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-04-10",
+          "dateISO": "2027-04-10T23:00Z",
+          "opponent": "Orlando City SC",
+          "venue": "Home",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-04-17",
+          "dateISO": "2027-04-17T19:00Z",
+          "opponent": "FC Cincinnati",
+          "venue": "Home",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-04-21",
+          "dateISO": "2027-04-21T23:00Z",
+          "opponent": "New England Revolution",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-05-01",
+          "dateISO": "2027-05-01T19:00Z",
+          "opponent": "D.C. United",
+          "venue": "Away",
+          "competition": "MLS",
+          "result": "-"
+        },
+        {
+          "date": "2027-05-08",
+          "dateISO": "2027-05-08T21:00Z",
+          "opponent": "Philadelphia Union",
           "venue": "Home",
           "competition": "MLS",
           "result": "-"
         }
       ],
-      "tableSnapshot": [
-        {
-          "rank": 1,
-          "teamId": "18986",
-          "team": "Nashville SC",
-          "played": 34,
-          "wins": 23,
-          "draws": 8,
-          "losses": 3,
-          "points": 77,
-          "goalDiff": 46,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "20232",
-          "team": "Inter Miami CF",
-          "played": 34,
-          "wins": 16,
-          "draws": 12,
-          "losses": 6,
-          "points": 60,
-          "goalDiff": 21,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 18,
-          "draws": 4,
-          "losses": 12,
-          "points": 58,
-          "goalDiff": 8,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 34,
-          "wins": 16,
-          "draws": 7,
-          "losses": 11,
-          "points": 55,
-          "goalDiff": 10,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "21300",
-          "team": "Charlotte FC",
-          "played": 34,
-          "wins": 15,
-          "draws": 9,
-          "losses": 10,
-          "points": 54,
-          "goalDiff": 15,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "10739",
-          "team": "Philadelphia Union",
-          "played": 34,
-          "wins": 14,
-          "draws": 8,
-          "losses": 12,
-          "points": 50,
-          "goalDiff": 14,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 34,
-          "wins": 14,
-          "draws": 5,
-          "losses": 15,
-          "points": 47,
-          "goalDiff": 7,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 8,
-          "teamId": "18267",
-          "team": "FC Cincinnati",
-          "played": 34,
-          "wins": 12,
-          "draws": 10,
-          "losses": 12,
-          "points": 46,
-          "goalDiff": -8,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 9,
-          "teamId": "12011",
-          "team": "Orlando City SC",
-          "played": 34,
-          "wins": 13,
-          "draws": 7,
-          "losses": 14,
-          "points": 46,
-          "goalDiff": -15,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
-          "played": 34,
-          "wins": 10,
-          "draws": 12,
-          "losses": 12,
-          "points": 42,
-          "goalDiff": 4,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 11,
-          "teamId": "190",
-          "team": "Red Bull New York",
-          "played": 34,
-          "wins": 12,
-          "draws": 6,
-          "losses": 16,
-          "points": 42,
-          "goalDiff": -14,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 12,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 34,
-          "wins": 9,
-          "draws": 12,
-          "losses": 13,
-          "points": 39,
-          "goalDiff": -15,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 13,
-          "teamId": "18418",
-          "team": "Atlanta United FC",
-          "played": 34,
-          "wins": 9,
-          "draws": 6,
-          "losses": 19,
-          "points": 33,
-          "goalDiff": -17,
-          "conference": "Eastern Conference",
-          "isAtlanta": true
-        },
-        {
-          "rank": 14,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 7,
-          "draws": 12,
-          "losses": 15,
-          "points": 33,
-          "goalDiff": -22,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 15,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 34,
-          "wins": 6,
-          "draws": 8,
-          "losses": 20,
-          "points": 26,
-          "goalDiff": -32,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        }
-      ],
+      "tableSnapshot": [],
       "rosterStats": [
         {
           "id": "371431",
@@ -582,7 +491,7 @@
           "minutes": 0
         }
       ],
-      "notes": "In-season sync: 1 fixtures, 15 table rows, 32 roster rows."
+      "notes": "https://www.atlutd.com/news/atlanta-united-reveals-14-match-2027-mls-sprint-season-schedule"
     },
     {
       "season": 2026,
@@ -592,18 +501,18 @@
       "seasonPulse": {
         "wins": 9,
         "draws": 6,
-        "losses": 18,
+        "losses": 19,
         "points": 33,
-        "finish": null,
-        "playoffs": null
+        "finish": "13th East",
+        "playoffs": "Did Not Qualify"
       },
       "seasonLongStats": {
         "goalsFor": 43,
-        "goalsAgainst": 57,
+        "goalsAgainst": 60,
         "homeRecord": "5-2-10",
-        "awayRecord": "4-4-8",
+        "awayRecord": "4-4-9",
         "cleanSheets": 4,
-        "avgAttendance": 22393
+        "avgAttendance": 38305
       },
       "fullSchedule": [
         {
@@ -842,7 +751,7 @@
           "opponent": "Red Bull New York",
           "venue": "Away",
           "competition": "MLS",
-          "result": "-"
+          "result": "0-3 (Loss)"
         }
       ],
       "tableSnapshot": [
@@ -939,19 +848,6 @@
         },
         {
           "rank": 8,
-          "teamId": "18267",
-          "team": "FC Cincinnati",
-          "played": 34,
-          "wins": 12,
-          "draws": 10,
-          "losses": 12,
-          "points": 46,
-          "goalDiff": -8,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 9,
           "teamId": "12011",
           "team": "Orlando City SC",
           "played": 34,
@@ -964,20 +860,20 @@
           "isAtlanta": false
         },
         {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
+          "rank": 9,
+          "teamId": "18267",
+          "team": "FC Cincinnati",
           "played": 34,
-          "wins": 10,
-          "draws": 12,
+          "wins": 12,
+          "draws": 10,
           "losses": 12,
-          "points": 42,
-          "goalDiff": 4,
+          "points": 46,
+          "goalDiff": -8,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
-          "rank": 11,
+          "rank": 10,
           "teamId": "190",
           "team": "Red Bull New York",
           "played": 34,
@@ -986,6 +882,19 @@
           "losses": 16,
           "points": 42,
           "goalDiff": -14,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "17606",
+          "team": "New York City FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 12,
+          "losses": 12,
+          "points": 42,
+          "goalDiff": 4,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -1102,7 +1011,7 @@
           "id": "mls-2026-MLS-OBJ-00023E",
           "name": "Ashton Gordon",
           "number": "27",
-          "position": "OFF",
+          "position": "F",
           "appearances": 0,
           "starts": null,
           "goals": 0,
@@ -1135,7 +1044,7 @@
           "id": "mls-2026-MLS-OBJ-0007WA",
           "name": "Cayman Togashi",
           "number": "30",
-          "position": "OFF",
+          "position": "F",
           "appearances": 7,
           "starts": 0,
           "goals": 0,
@@ -1223,7 +1132,7 @@
           "id": "mls-2026-MLS-OBJ-00009O",
           "name": "Fafà Picault",
           "number": "22",
-          "position": "OFF",
+          "position": "F",
           "appearances": 23,
           "starts": 0,
           "goals": 4,
@@ -1421,7 +1330,7 @@
           "id": "mls-2026-MLS-OBJ-000089",
           "name": "Sergio Santos",
           "number": "19",
-          "position": "OFF",
+          "position": "F",
           "appearances": 9,
           "starts": 0,
           "goals": 0,
@@ -1495,7 +1404,7 @@
           "minutes": 714
         }
       ],
-      "notes": "In-season sync: 34 fixtures, 15 table rows, 41 roster rows."
+      "notes": "Final MLS regular season. Attendance: 651,192 across 17 home matches."
     },
     {
       "season": 2025,

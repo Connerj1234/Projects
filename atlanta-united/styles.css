@@ -185,7 +185,6 @@ h3 {
 
 .card {
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
-  backdrop-filter: blur(4px);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 1rem;
@@ -352,15 +351,41 @@ h3 {
   margin-top: 0.15rem;
 }
 
-.pill {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+[hidden] {
+  display: none !important;
+}
+
+.archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  margin-top: 0.4rem;
+}
+
+.archive-links a,
+.archive-link {
   color: var(--gold);
-  background: rgba(201, 163, 79, 0.12);
-  border: 1px solid rgba(201, 163, 79, 0.35);
-  padding: 0.28rem 0.58rem;
-  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.archive-links a:hover,
+.archive-link:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+[id] {
+  scroll-margin-top: 1rem;
+}
+
+.record-copy {
+  flex: 1;
+  min-width: 0;
 }
 
 .record-wrap {
@@ -611,6 +636,23 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   padding: 0.75rem;
 }
 
+#rosterTable.preseason-roster tr > :nth-child(n+4) {
+  display: none;
+}
+
+.season-recap #lastFive {
+  color: var(--muted);
+}
+
+.quick-card.full .quick-card-body {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.quick-card.full .quick-muted {
+  display: block;
+  margin: 0.15rem 0 0;
+}
+
 .quick-card h4 {
   margin: 0 0 0.45rem;
   font-family: "Bebas Neue", sans-serif;
@@ -641,6 +683,7 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 }
 
 .standings-conference {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel-soft);
@@ -720,6 +763,10 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   font-size: 0.78rem;
 }
 
+.history-pulse-item:nth-child(5) .history-pulse-value {
+  font-size: 1rem;
+}
+
 .history-pulse-value {
   font-size: 1.15rem;
   font-weight: 700;
@@ -733,6 +780,7 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 }
 
 .history-panel {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel-soft);
@@ -811,7 +859,10 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.42rem 0.6rem;
-  min-width: 180px;
+  min-width: 0;
+  max-width: 100%;
+  color-scheme: dark;
+  font: inherit;
 }
 
 .formation-pitch {
@@ -944,6 +995,16 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   white-space: nowrap;
 }
 
+@media (min-width: 1001px) and (max-width: 1199px) {
+  .history-split-grid, .standings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1000px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -1066,37 +1127,29 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     padding: 0.42rem 0 0.72rem;
   }
 
-  .home-hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.7rem;
-    padding: 0.48rem 0.12rem 0.72rem;
+  .hero h2 {
+    font-size: 2rem;
   }
 
-  .home-hero h2 {
-    order: 1;
-    font-size: 1.85rem;
-    line-height: 1;
-    white-space: nowrap;
+  .archive-links {
+    font-size: 0.9rem;
+    gap: 0.4rem 0.75rem;
   }
 
-  .home-hero .hero-topline {
-    order: 2;
-    flex: 0 0 auto;
-    color: var(--gold);
-    border: 1px solid rgba(201, 163, 79, 0.34);
-    border-radius: 999px;
-    background: rgba(201, 163, 79, 0.1);
-    padding: 0.3rem 0.55rem;
-    font-size: 0;
-    line-height: 1;
-    white-space: nowrap;
+  .history-panel {
+    padding: 0.5rem;
   }
 
-  .home-hero .hero-topline::after {
-    content: "Current";
-    font-size: 0.66rem;
+  th, td {
+    padding: 0.55rem 0.28rem;
+    font-size: 0.88rem;
+  }
+
+  .formation-player {
+    max-width: 20vw;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .season-progress-chart {
@@ -1167,8 +1220,21 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .countdown {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .archive-link {
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+
+  #pulseHeading {
+    font-size: 1.2rem;
+  }
+
+  #rosterTable.preseason-roster {
+    min-width: 0;
+  }
+
+  .history-pulse-item:nth-child(5) {
+    order: 1;
   }
 
   .history-pulse-grid {

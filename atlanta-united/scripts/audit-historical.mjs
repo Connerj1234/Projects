@@ -4,6 +4,7 @@ const HISTORICAL_PATH = new URL("../historical-data.json", import.meta.url);
 const REPORT_PATH = new URL("../HISTORICAL_DATA_QUALITY_REPORT.md", import.meta.url);
 
 function asNumber(value) {
+  if (value == null || value === "") return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
@@ -36,6 +37,19 @@ function detectSeasonIssues(season) {
   const long = season.seasonLongStats ?? {};
 
   const configuredSeasonLength = asNumber(season?.expectedRegularSeasonMatches);
+  const completed = schedule.filter(match => /^\d+-\d+ \((Win|Draw|Loss)\)$/.test(match.result));
+  if (schedule.length && !completed.length && schedule.every(match => Date.parse(match.date) > Date.now())) {
+    return { issues, info: ["Upcoming season"] };
+  }
+  if (configuredSeasonLength && table.some(row => row.isAtlanta && row.played === configuredSeasonLength)) {
+    const scores = completed.slice(0, configuredSeasonLength);
+    if (scores.length !== configuredSeasonLength) issues.push("Missing regular-season results");
+    for (const [field, outcome] of [["wins", "Win"], ["draws", "Draw"], ["losses", "Loss"]]) {
+      if (pulse[field] !== scores.filter(match => match.result.endsWith(`(${outcome})`)).length) {
+        issues.push(`Schedule disagrees with ${field}`);
+      }
+    }
+  }
   const minimumScheduleCount = configuredSeasonLength != null ? Math.min(20, configuredSeasonLength) : 20;
   if (schedule.length < minimumScheduleCount) issues.push(`Low schedule count (${schedule.length})`);
   if (table.length < 10) issues.push(`Low table rows (${table.length})`);
@@ -94,7 +108,7 @@ function buildReport(parsed) {
     const longStatsFilled = [long.goalsFor, long.goalsAgainst, long.homeRecord, long.awayRecord].every((v) => v != null && v !== "");
     const { issues, info } = detectSeasonIssues(season);
 
-    rows.push(`| ${year} | ${scheduleCount} | ${tableCount} | ${longStatsFilled ? "Yes" : "No"} | ${issues.length === 0 ? "OK" : "Needs Review"} |`);
+    rows.push(`| ${year} | ${scheduleCount} | ${tableCount} | ${longStatsFilled ? "Yes" : "No"} | ${info.includes("Upcoming season") ? "Upcoming" : issues.length === 0 ? "OK" : "Needs Review"} |`);
 
     if (issues.length > 0) {
       detailLines.push(`- ${year}: ${issues.join("; ")}`);
@@ -126,7 +140,7 @@ function buildReport(parsed) {
     "",
     "## Notes",
     "",
-    "- Table rows from source may not be ordered by points. UI currently sorts by points/GD/wins.",
+    "- Table rows from source may not be ordered by points. UI currently sorts by points/wins/GD.",
     "- Use this report to decide which seasons need manual overrides in historical-data.json.",
   ];
 

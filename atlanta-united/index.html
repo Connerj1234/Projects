@@ -23,7 +23,7 @@
             <div class="sidebar-kicker">Atlanta United</div>
             <h1 class="sidebar-title">Fan Hub</h1>
             <nav class="side-nav" aria-label="Primary">
-              <a class="side-link active" href="index.html">Home</a>
+              <a class="side-link active" aria-current="page" href="index.html">Home</a>
               <a class="side-link" href="history.html">History</a>
             </nav>
           </div>
@@ -41,15 +41,15 @@
 
       <div class="content">
         <header class="hero home-hero">
-          <div class="hero-topline">Current Season</div>
+          <div id="seasonLabel" class="hero-topline"></div>
           <h2>Season Tracker</h2>
         </header>
 
         <main class="page-grid">
           <section class="card season-card">
             <div class="card-head">
-              <h3>Season Pulse</h3>
-              <span id="seasonLabel" class="pill" style="display: none"></span>
+              <h3 id="pulseHeading">Season Pulse</h3>
+              <a class="archive-link" href="history.html" hidden>View season →</a>
             </div>
             <div class="record-wrap">
               <div class="record-copy">
@@ -78,15 +78,15 @@
 
           <section class="card full">
             <div class="card-head">
-              <h3>Quick Fan Check</h3>
+              <h3>Match Outlook</h3>
             </div>
             <div class="quick-cards-grid">
               <article class="quick-card">
-                <h4>Form + Trend (Last 5 Matches)</h4>
+                <h4>Last 5 Matches</h4>
                 <div id="formTrendCard" class="quick-card-body"></div>
               </article>
               <article class="quick-card">
-                <h4>Next 3 Matches</h4>
+                <h4>Upcoming Matches</h4>
                 <div id="nextThreeCard" class="quick-card-body"></div>
               </article>
               <article class="quick-card">
@@ -141,7 +141,7 @@
 
           <section class="card full">
             <div class="card-head">
-              <h3>Live Standings</h3>
+              <h3>Conference Standings</h3>
             </div>
             <div class="standings-grid">
               <div class="standings-conference">
@@ -190,7 +190,7 @@
 
           <section class="card full">
             <div class="card-head">
-              <h3>Full Roster Stats</h3>
+              <h3>Player Stats</h3>
               <div class="card-head-actions">
                 <button id="rosterToggle" class="history-toggle-btn" type="button" style="display: none"></button>
               </div>
@@ -217,7 +217,7 @@
       </div>
     </div>
 
-    <script src="data.js"></script>
-    <script src="app.js"></script>
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
   </body>
 </html>
