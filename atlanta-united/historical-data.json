@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:07:20.398Z",
+  "generatedAt": "2026-12-12T05:43:24.288Z",
   "seasons": [
     {
       "season": 2027,
@@ -1427,7 +1427,7 @@
       },
       "fullSchedule": [
         {
-          "date": "2025-02-23",
+          "date": "2025-02-22",
           "opponent": "CF Montréal",
           "venue": "Home",
           "competition": "MLS",
@@ -1441,7 +1441,7 @@
           "result": "0-2 (Loss)"
         },
         {
-          "date": "2025-03-09",
+          "date": "2025-03-08",
           "opponent": "New York Red Bulls",
           "venue": "Home",
           "competition": "MLS",
@@ -1511,7 +1511,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2025-05-15",
+          "date": "2025-05-14",
           "opponent": "Austin FC",
           "venue": "Away",
           "competition": "MLS",
@@ -1602,7 +1602,7 @@
           "result": "1-1 (Draw)"
         },
         {
-          "date": "2025-08-17",
+          "date": "2025-08-16",
           "opponent": "Colorado Rapids",
           "venue": "Away",
           "competition": "MLS",
@@ -1616,7 +1616,7 @@
           "result": "0-0 (Draw)"
         },
         {
-          "date": "2025-08-31",
+          "date": "2025-08-30",
           "opponent": "Nashville SC",
           "venue": "Away",
           "competition": "MLS",
@@ -1644,7 +1644,7 @@
           "result": "0-2 (Loss)"
         },
         {
-          "date": "2025-10-06",
+          "date": "2025-10-05",
           "opponent": "LAFC",
           "venue": "Away",
           "competition": "MLS",
@@ -2312,7 +2312,7 @@
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2024-03-10",
+          "date": "2024-03-09",
           "opponent": "New England Revolution",
           "venue": "Home",
           "competition": "MLS",
@@ -2361,7 +2361,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2024-04-28",
+          "date": "2024-04-27",
           "opponent": "Chicago Fire FC",
           "venue": "Away",
           "competition": "MLS",
@@ -2431,7 +2431,7 @@
           "result": "1-0 (Win)"
         },
         {
-          "date": "2024-06-23",
+          "date": "2024-06-22",
           "opponent": "St. Louis CITY SC",
           "venue": "Away",
           "competition": "MLS",
@@ -2452,7 +2452,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2024-07-07",
+          "date": "2024-07-06",
           "opponent": "Real Salt Lake",
           "venue": "Away",
           "competition": "MLS",
@@ -2480,7 +2480,7 @@
           "result": "2-1 (Win)"
         },
         {
-          "date": "2024-08-25",
+          "date": "2024-08-24",
           "opponent": "LA Galaxy",
           "venue": "Away",
           "competition": "MLS",
@@ -2550,7 +2550,7 @@
           "result": "2-2 (Draw)"
         },
         {
-          "date": "2024-10-26",
+          "date": "2024-10-25",
           "opponent": "Inter Miami CF",
           "venue": "Away",
           "competition": "MLS",
@@ -2564,7 +2564,7 @@
           "result": "2-1 (Win)"
         },
         {
-          "date": "2024-11-10",
+          "date": "2024-11-09",
           "opponent": "Inter Miami CF",
           "venue": "Away",
           "competition": "MLS",
@@ -3152,14 +3152,14 @@
       },
       "fullSchedule": [
         {
-          "date": "2023-02-26",
+          "date": "2023-02-25",
           "opponent": "San Jose Earthquakes",
           "venue": "Home",
           "competition": "MLS",
           "result": "2-1 (Win)"
         },
         {
-          "date": "2023-03-05",
+          "date": "2023-03-04",
           "opponent": "Toronto FC",
           "venue": "Home",
           "competition": "MLS",
@@ -3243,7 +3243,7 @@
           "result": "4-0 (Win)"
         },
         {
-          "date": "2023-05-21",
+          "date": "2023-05-20",
           "opponent": "Chicago Fire FC",
           "venue": "Away",
           "competition": "MLS",
@@ -3264,7 +3264,7 @@
           "result": "3-3 (Draw)"
         },
         {
-          "date": "2023-06-08",
+          "date": "2023-06-07",
           "opponent": "LAFC",
           "venue": "Away",
           "competition": "MLS",
@@ -3320,7 +3320,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2023-08-21",
+          "date": "2023-08-20",
           "opponent": "Seattle Sounders FC",
           "venue": "Away",
           "competition": "MLS",
@@ -3341,7 +3341,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2023-09-03",
+          "date": "2023-09-02",
           "opponent": "FC Dallas",
           "venue": "Away",
           "competition": "MLS",
@@ -3397,14 +3397,14 @@
           "result": "0-2 (Loss)"
         },
         {
-          "date": "2023-11-08",
+          "date": "2023-11-07",
           "opponent": "Columbus Crew",
           "venue": "Home",
           "competition": "MLS",
           "result": "4-2 (Win)"
         },
         {
-          "date": "2023-11-13",
+          "date": "2023-11-12",
           "opponent": "Columbus Crew",
           "venue": "Away",
           "competition": "MLS",
@@ -4145,7 +4145,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2022-07-01",
+          "date": "2022-06-30",
           "opponent": "New York Red Bulls",
           "venue": "Away",
           "competition": "MLS",
@@ -4180,7 +4180,7 @@
           "result": "1-1 (Draw)"
         },
         {
-          "date": "2022-07-25",
+          "date": "2022-07-24",
           "opponent": "LA Galaxy",
           "venue": "Away",
           "competition": "MLS",
@@ -4857,7 +4857,7 @@
           "result": "0-0 (Draw)"
         },
         {
-          "date": "2021-04-25",
+          "date": "2021-04-24",
           "opponent": "Chicago Fire FC",
           "venue": "Home",
           "competition": "MLS",
@@ -4920,14 +4920,14 @@
           "result": "0-0 (Draw)"
         },
         {
-          "date": "2021-07-04",
+          "date": "2021-07-03",
           "opponent": "Chicago Fire FC",
           "venue": "Away",
           "competition": "MLS",
           "result": "0-3 (Loss)"
         },
         {
-          "date": "2021-07-09",
+          "date": "2021-07-08",
           "opponent": "Nashville SC",
           "venue": "Away",
           "competition": "MLS",
@@ -4941,7 +4941,7 @@
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2021-07-22",
+          "date": "2021-07-21",
           "opponent": "FC Cincinnati",
           "venue": "Away",
           "competition": "MLS",
@@ -4955,7 +4955,7 @@
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2021-07-31",
+          "date": "2021-07-30",
           "opponent": "Orlando City SC",
           "venue": "Away",
           "competition": "MLS",
@@ -4990,7 +4990,7 @@
           "result": "1-0 (Win)"
         },
         {
-          "date": "2021-08-22",
+          "date": "2021-08-21",
           "opponent": "D.C. United",
           "venue": "Away",
           "competition": "MLS",
@@ -5667,21 +5667,21 @@
       },
       "fullSchedule": [
         {
-          "date": "2020-03-01",
+          "date": "2020-02-29",
           "opponent": "Nashville SC",
           "venue": "Away",
           "competition": "MLS",
           "result": "2-1 (Win)"
         },
         {
-          "date": "2020-03-08",
+          "date": "2020-03-07",
           "opponent": "FC Cincinnati",
           "venue": "Home",
           "competition": "MLS",
           "result": "2-1 (Win)"
         },
         {
-          "date": "2020-07-12",
+          "date": "2020-07-11",
           "opponent": "New York Red Bulls",
           "venue": "Home",
           "competition": "MLS",
@@ -5695,7 +5695,7 @@
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2020-07-22",
+          "date": "2020-07-21",
           "opponent": "Columbus Crew",
           "venue": "Home",
           "competition": "MLS",
@@ -5723,21 +5723,21 @@
           "result": "0-0 (Draw)"
         },
         {
-          "date": "2020-09-06",
+          "date": "2020-09-05",
           "opponent": "Orlando City SC",
           "venue": "Away",
           "competition": "MLS",
           "result": "1-1 (Draw)"
         },
         {
-          "date": "2020-09-10",
+          "date": "2020-09-09",
           "opponent": "Inter Miami CF",
           "venue": "Away",
           "competition": "MLS",
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2020-09-13",
+          "date": "2020-09-12",
           "opponent": "Nashville SC",
           "venue": "Away",
           "competition": "MLS",
@@ -5786,7 +5786,7 @@
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2020-10-15",
+          "date": "2020-10-14",
           "opponent": "Inter Miami CF",
           "venue": "Away",
           "competition": "MLS",
@@ -5814,7 +5814,7 @@
           "result": "1-4 (Loss)"
         },
         {
-          "date": "2020-11-02",
+          "date": "2020-11-01",
           "opponent": "FC Cincinnati",
           "venue": "Home",
           "competition": "MLS",
@@ -6416,7 +6416,7 @@
           "result": "1-0 (Win)"
         },
         {
-          "date": "2019-05-06",
+          "date": "2019-05-05",
           "opponent": "Sporting Kansas City",
           "venue": "Away",
           "competition": "MLS",
@@ -6437,7 +6437,7 @@
           "result": "1-0 (Win)"
         },
         {
-          "date": "2019-05-16",
+          "date": "2019-05-15",
           "opponent": "Vancouver Whitecaps",
           "venue": "Away",
           "competition": "MLS",
@@ -6451,7 +6451,7 @@
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2019-05-25",
+          "date": "2019-05-24",
           "opponent": "Real Salt Lake",
           "venue": "Away",
           "competition": "MLS",
@@ -6472,7 +6472,7 @@
           "result": "2-0 (Win)"
         },
         {
-          "date": "2019-06-27",
+          "date": "2019-06-26",
           "opponent": "Toronto FC",
           "venue": "Away",
           "competition": "MLS",
@@ -6486,7 +6486,7 @@
           "result": "2-1 (Win)"
         },
         {
-          "date": "2019-07-04",
+          "date": "2019-07-03",
           "opponent": "Chicago Fire FC",
           "venue": "Away",
           "competition": "MLS",
@@ -6521,7 +6521,7 @@
           "result": "2-0 (Win)"
         },
         {
-          "date": "2019-07-27",
+          "date": "2019-07-26",
           "opponent": "LAFC",
           "venue": "Away",
           "competition": "MLS",
@@ -6542,14 +6542,14 @@
           "result": "2-1 (Win)"
         },
         {
-          "date": "2019-08-19",
+          "date": "2019-08-18",
           "opponent": "Portland Timbers",
           "venue": "Away",
           "competition": "MLS",
           "result": "2-0 (Win)"
         },
         {
-          "date": "2019-08-24",
+          "date": "2019-08-23",
           "opponent": "Orlando City SC",
           "venue": "Away",
           "competition": "MLS",
@@ -6612,14 +6612,14 @@
           "result": "1-0 (Win)"
         },
         {
-          "date": "2019-10-25",
+          "date": "2019-10-24",
           "opponent": "Philadelphia Union",
           "venue": "Home",
           "competition": "MLS",
           "result": "2-0 (Win)"
         },
         {
-          "date": "2019-10-31",
+          "date": "2019-10-30",
           "opponent": "Toronto FC",
           "venue": "Home",
           "competition": "MLS",
@@ -7138,7 +7138,7 @@
           "result": "4-1 (Win)"
         },
         {
-          "date": "2018-04-01",
+          "date": "2018-03-31",
           "opponent": "Minnesota United FC",
           "venue": "Away",
           "competition": "MLS",
@@ -7159,7 +7159,7 @@
           "result": "2-2 (Draw)"
         },
         {
-          "date": "2018-04-22",
+          "date": "2018-04-21",
           "opponent": "LA Galaxy",
           "venue": "Away",
           "competition": "MLS",
@@ -7173,7 +7173,7 @@
           "result": "4-1 (Win)"
         },
         {
-          "date": "2018-05-06",
+          "date": "2018-05-05",
           "opponent": "Chicago Fire FC",
           "venue": "Away",
           "competition": "MLS",
@@ -7243,7 +7243,7 @@
           "result": "4-0 (Win)"
         },
         {
-          "date": "2018-07-05",
+          "date": "2018-07-04",
           "opponent": "FC Dallas",
           "venue": "Away",
           "competition": "MLS",
@@ -7292,7 +7292,7 @@
           "result": "3-1 (Win)"
         },
         {
-          "date": "2018-08-25",
+          "date": "2018-08-24",
           "opponent": "Orlando City SC",
           "venue": "Away",
           "competition": "MLS",
@@ -7313,7 +7313,7 @@
           "result": "3-0 (Win)"
         },
         {
-          "date": "2018-09-20",
+          "date": "2018-09-19",
           "opponent": "San Jose Earthquakes",
           "venue": "Away",
           "competition": "MLS",
@@ -7355,7 +7355,7 @@
           "result": "1-4 (Loss)"
         },
         {
-          "date": "2018-11-05",
+          "date": "2018-11-04",
           "opponent": "New York City FC",
           "venue": "Away",
           "competition": "MLS",
@@ -7376,14 +7376,14 @@
           "result": "3-0 (Win)"
         },
         {
-          "date": "2018-11-30",
+          "date": "2018-11-29",
           "opponent": "New York Red Bulls",
           "venue": "Away",
           "competition": "MLS",
           "result": "0-1 (Loss)"
         },
         {
-          "date": "2018-12-09",
+          "date": "2018-12-08",
           "opponent": "Portland Timbers",
           "venue": "Home",
           "competition": "MLS",
@@ -7868,7 +7868,7 @@
       },
       "fullSchedule": [
         {
-          "date": "2017-03-06",
+          "date": "2017-03-05",
           "opponent": "New York Red Bulls",
           "venue": "Home",
           "competition": "MLS",
@@ -7889,7 +7889,7 @@
           "result": "4-0 (Win)"
         },
         {
-          "date": "2017-04-01",
+          "date": "2017-03-31",
           "opponent": "Seattle Sounders FC",
           "venue": "Away",
           "competition": "MLS",
@@ -7910,7 +7910,7 @@
           "result": "1-2 (Loss)"
         },
         {
-          "date": "2017-04-23",
+          "date": "2017-04-22",
           "opponent": "Real Salt Lake",
           "venue": "Away",
           "competition": "MLS",
@@ -8015,7 +8015,7 @@
           "result": "1-1 (Draw)"
         },
         {
-          "date": "2017-08-07",
+          "date": "2017-08-06",
           "opponent": "Sporting Kansas City",
           "venue": "Away",
           "competition": "MLS",

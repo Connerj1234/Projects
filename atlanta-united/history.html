@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atlanta United Fan Hub | History</title>
+    <title>Atlanta United Fan Hub | Seasons</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +24,8 @@
             <h1 class="sidebar-title">Fan Hub</h1>
             <nav class="side-nav" aria-label="Primary">
               <a class="side-link" href="index.html">Home</a>
-              <a class="side-link active" aria-current="page" href="history.html">History</a>
+              <a class="side-link active" aria-current="page" href="history.html">Seasons</a>
+              <a class="side-link" href="club.html">Club History</a>
             </nav>
           </div>
           <p class="sidebar-signoff">
@@ -42,7 +43,7 @@
       <div class="content">
         <header class="hero">
           <div class="archive-heading">
-            <h2>Club History</h2>
+            <h2>Season Archive</h2>
             <label class="season-picker">Season
               <select id="historySeasonSelect" class="formation-select"></select>
             </label>
@@ -57,7 +58,10 @@
           <section class="card archive-table" id="matches">
             <div class="card-head">
               <h3>Match Results</h3>
-              <button id="historyScheduleToggle" class="history-toggle-btn" type="button">Show all</button>
+              <div class="card-head-actions">
+                <button class="history-toggle-btn" data-open-xi type="button">Starting XIs</button>
+                <button id="historyScheduleToggle" class="history-toggle-btn" type="button">Show all</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table>
@@ -122,31 +126,12 @@
             </div>
           </section>
 
-          <section class="card full" id="lineups">
-            <div class="card-head">
-              <h3>Notable Starting XIs</h3>
-            </div>
-            <div class="formation-toolbar">
-              <label class="formation-label" for="formationSelect">Lineup</label>
-              <select id="formationSelect" class="formation-select"></select>
-            </div>
-            <div id="formationPitch" class="formation-pitch"></div>
-            <p id="formationHint" class="muted-copy">
-              Select a notable XI to view its shape and player placements.
-            </p>
-          </section>
-
-          <section class="card full">
-            <div class="card-head">
-              <h3>Club Timeline</h3>
-            </div>
-            <div id="timeline" class="timeline"></div>
-          </section>
         </main>
       </div>
     </div>
 
     <script defer src="history-data.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="lineup-viewer.js"></script>
   </body>
 </html>

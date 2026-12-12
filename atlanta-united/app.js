@@ -202,10 +202,6 @@
   const historyRosterBody = document.getElementById("historyRosterBody");
   const historyRosterTable = document.getElementById("historyRosterTable");
   const historyRosterToggle = document.getElementById("historyRosterToggle");
-  const formationSelect = document.getElementById("formationSelect");
-  const formationPitch = document.getElementById("formationPitch");
-  const formationHint = document.getElementById("formationHint");
-
   let homeRosterSort = { key: "goals", dir: "desc", type: "numeric" };
   let historyRosterSort = { key: "goals", dir: "desc", type: "numeric" };
   let homeResultsExpanded = false;
@@ -222,6 +218,12 @@
 
   const preseason = Boolean(seasonLabel && !data.results?.length);
   if (seasonLabel) seasonLabel.textContent = data.season.replace(/\s*\(Upcoming\)$/i, "");
+  if (seasonLabel) {
+    const recapButton = document.querySelector(".season-card [data-open-xi]");
+    recapButton.hidden = !preseason;
+    if (preseason) recapButton.textContent = data.lineupSeasonId === data.seasonId
+      ? "Current XIs" : "Starting XIs";
+  }
   if (preseason) {
     for (const node of [resultsBody, eastStandingsBody, formTrendCard, playoffCard]) {
       node.closest(node.matches("tbody") ? "section" : "article").hidden = true;
@@ -1127,52 +1129,5 @@
     }
 
     if (historicalSeasons.length) selectSeason(historicalSeasonKey(historicalSeasons[0]));
-  }
-
-  if (formationSelect && formationPitch) {
-    const { formationTemplates: templates, notableLineups } = data;
-    if (!templates?.length || !notableLineups?.length) {
-      formationPitch.closest("section").hidden = true;
-      return;
-    }
-
-    formationSelect.innerHTML = notableLineups
-      .map((lineup) => `<option value="${lineup.id}">${lineup.label}</option>`)
-      .join("");
-
-    function renderLineup(lineupId) {
-      const lineup = notableLineups.find((item) => item.id === lineupId) ?? notableLineups[0];
-      if (!lineup) return;
-      const template = templates.find((t) => t.id === lineup.formation) ?? templates[0];
-      if (!template) return;
-
-      formationPitch.innerHTML = `
-        <div class="pitch-half-line"></div>
-        <div class="pitch-center-circle"></div>
-        <div class="pitch-box pitch-box-top"></div>
-        <div class="pitch-box pitch-box-bottom"></div>
-        <div class="pitch-goal pitch-goal-top"></div>
-        <div class="pitch-goal pitch-goal-bottom"></div>
-        ${template.slots
-          .map(
-            (slot) => `
-          <div class="formation-slot" style="left:${slot.x}%; top:${slot.y}%;">
-            <div class="formation-dot"></div>
-            <div class="formation-role">${slot.role}</div>
-            <div class="formation-player">${lineup.players?.[slot.role] ?? "-"}</div>
-          </div>
-        `,
-          )
-          .join("")}
-      `;
-
-      if (formationHint) {
-        const dateText = lineup.date ? new Date(lineup.date).toLocaleDateString() : "";
-        formationHint.textContent = `${lineup.competition || "Notable Match"}${dateText ? ` • ${dateText}` : ""} • ${template.label}`;
-      }
-    }
-
-    formationSelect.addEventListener("change", () => renderLineup(formationSelect.value));
-    renderLineup(notableLineups[0].id);
   }
 })();

@@ -24,7 +24,8 @@
             <h1 class="sidebar-title">Fan Hub</h1>
             <nav class="side-nav" aria-label="Primary">
               <a class="side-link active" aria-current="page" href="index.html">Home</a>
-              <a class="side-link" href="history.html">History</a>
+              <a class="side-link" href="history.html">Seasons</a>
+              <a class="side-link" href="club.html">Club History</a>
             </nav>
           </div>
           <p class="sidebar-signoff">
@@ -49,7 +50,10 @@
           <section class="card season-card">
             <div class="card-head">
               <h3 id="pulseHeading">Season Pulse</h3>
-              <a class="archive-link" href="history.html" hidden>View season →</a>
+              <div class="card-head-actions">
+                <button class="history-toggle-btn" data-open-xi type="button">Starting XIs</button>
+                <a class="archive-link" href="history.html" hidden>View season →</a>
+              </div>
             </div>
             <div class="record-wrap">
               <div class="record-copy">
@@ -121,6 +125,7 @@
             <div class="card-head">
               <h3>Recent Results</h3>
               <div class="card-head-actions">
+                <button class="history-toggle-btn" data-open-xi type="button">Starting XIs</button>
                 <button id="resultsToggle" class="history-toggle-btn" type="button" style="display: none"></button>
               </div>
             </div>
@@ -219,5 +224,6 @@
 
     <script defer src="data.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="lineup-viewer.js"></script>
   </body>
 </html>

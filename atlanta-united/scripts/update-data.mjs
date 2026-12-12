@@ -1,3 +1,4 @@
+import { syncLineups, readLineups } from "./lineups.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 
 const TEAM_NAME = "Atlanta United";
@@ -10,21 +11,6 @@ const MLS_STATS_API_BASE = "https://stats-api.mlssoccer.com";
 const MLS_COMPETITION_ID = "MLS-COM-000001";
 const MLS_ATLANTA_CLUB_ID = "MLS-CLU-00000A";
 
-const STATIC_TIMELINE = [
-  { year: "2014", text: "MLS awards Atlanta an expansion franchise, setting the foundation for top-flight soccer in the city." },
-  { year: "2016", text: "Gerardo 'Tata' Martino is hired as the club's first head coach before the inaugural season." },
-  { year: "2017", text: "Inaugural MLS season: Miguel Almiron and Josef Martinez headline the launch, Atlanta reaches the playoffs, and the club establishes a major home-attendance culture." },
-  { year: "2018", text: "Major signing: Ezequiel Barco arrives as a DP. On-field peak: Atlanta wins MLS Cup in just its second season under Martino." },
-  { year: "2019", text: "Manager era shifts to Frank de Boer. Transfer cycle includes Almiron's move to Newcastle and Pity Martinez's arrival. Trophy haul: U.S. Open Cup and Campeones Cup." },
-  { year: "2020", text: "Disrupted pandemic season. De Boer departs and Stephen Glass takes over as interim head coach during a reset year." },
-  { year: "2021", text: "Gabriel Heinze is appointed, then relieved midseason. Gonzalo Pineda is hired in August and leads a late push back to the playoffs." },
-  { year: "2022", text: "Thiago Almada joins from Velez Sarsfield and quickly becomes a centerpiece, later winning MLS Newcomer of the Year." },
-  { year: "2023", text: "Key striker signing: Giorgos Giakoumakis. Almada delivers an elite attacking season and earns major league recognition." },
-  { year: "2024", text: "Coaching transition year: Pineda exits, Rob Valentino serves interim duties, and Ronny Deila is hired in December. Major transfer activity includes Almada's MLS-record outgoing move and Alexey Miranchuk's arrival." },
-  { year: "2025", text: "Big-market reset: Miguel Almiron returns and Emmanuel Latte Lath is signed. Deila is dismissed in October, then Tata Martino returns in November for a new cycle." },
-  { year: "2026", text: "Atlanta finished 13th in the East with 33 points. Miguel Almirón and Alexey Miranchuk shared the team lead with seven MLS goals each." },
-];
-
 const STATIC_SEASON_HISTORY = [
   { season: 2017, record: "15-9-10", points: 55, finish: "4th East", playoffs: "Lost Knockout Round" },
   { season: 2018, record: "21-7-6", points: 69, finish: "2nd East", playoffs: "MLS Cup Champions" },
@@ -36,191 +22,6 @@ const STATIC_SEASON_HISTORY = [
   { season: 2024, record: "10-14-10", points: 40, finish: "9th East", playoffs: "Lost Conference Semifinal" },
   { season: 2025, record: "5-16-13", points: 28, finish: "14th East", playoffs: "Did Not Qualify" },
   { season: 2026, record: "9-6-19", points: 33, finish: "13th East", playoffs: "Did Not Qualify" },
-];
-
-const FORMATION_TEMPLATES = [
-  {
-    id: "4-3-3",
-    label: "4-3-3",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LB", x: 18, y: 72 },
-      { role: "LCB", x: 38, y: 74 },
-      { role: "RCB", x: 62, y: 74 },
-      { role: "RB", x: 82, y: 72 },
-      { role: "LCM", x: 30, y: 52 },
-      { role: "CM", x: 50, y: 48 },
-      { role: "RCM", x: 70, y: 52 },
-      { role: "LW", x: 20, y: 28 },
-      { role: "ST", x: 50, y: 20 },
-      { role: "RW", x: 80, y: 28 },
-    ],
-  },
-  {
-    id: "4-2-3-1",
-    label: "4-2-3-1",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LB", x: 18, y: 72 },
-      { role: "LCB", x: 38, y: 74 },
-      { role: "RCB", x: 62, y: 74 },
-      { role: "RB", x: 82, y: 72 },
-      { role: "LDM", x: 40, y: 57 },
-      { role: "RDM", x: 60, y: 57 },
-      { role: "LAM", x: 22, y: 38 },
-      { role: "CAM", x: 50, y: 38 },
-      { role: "RAM", x: 78, y: 38 },
-      { role: "ST", x: 50, y: 20 },
-    ],
-  },
-  {
-    id: "4-4-2",
-    label: "4-4-2",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LB", x: 18, y: 72 },
-      { role: "LCB", x: 38, y: 74 },
-      { role: "RCB", x: 62, y: 74 },
-      { role: "RB", x: 82, y: 72 },
-      { role: "LM", x: 18, y: 48 },
-      { role: "LCM", x: 38, y: 48 },
-      { role: "RCM", x: 62, y: 48 },
-      { role: "RM", x: 82, y: 48 },
-      { role: "LST", x: 40, y: 27 },
-      { role: "RST", x: 60, y: 27 },
-    ],
-  },
-  {
-    id: "4-3-1-2",
-    label: "4-3-1-2",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LB", x: 18, y: 72 },
-      { role: "LCB", x: 38, y: 74 },
-      { role: "RCB", x: 62, y: 74 },
-      { role: "RB", x: 82, y: 72 },
-      { role: "LCM", x: 30, y: 55 },
-      { role: "CM", x: 50, y: 55 },
-      { role: "RCM", x: 70, y: 55 },
-      { role: "CAM", x: 50, y: 40 },
-      { role: "LST", x: 40, y: 24 },
-      { role: "RST", x: 60, y: 24 },
-    ],
-  },
-  {
-    id: "3-5-2",
-    label: "3-5-2",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LCB", x: 28, y: 74 },
-      { role: "CB", x: 50, y: 76 },
-      { role: "RCB", x: 72, y: 74 },
-      { role: "LWB", x: 15, y: 54 },
-      { role: "LCM", x: 35, y: 50 },
-      { role: "CM", x: 50, y: 52 },
-      { role: "RCM", x: 65, y: 50 },
-      { role: "RWB", x: 85, y: 54 },
-      { role: "LST", x: 40, y: 26 },
-      { role: "RST", x: 60, y: 26 },
-    ],
-  },
-  {
-    id: "3-4-2-1",
-    label: "3-4-2-1",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LCB", x: 28, y: 74 },
-      { role: "CB", x: 50, y: 76 },
-      { role: "RCB", x: 72, y: 74 },
-      { role: "LM", x: 17, y: 54 },
-      { role: "LCM", x: 43, y: 55 },
-      { role: "RCM", x: 57, y: 55 },
-      { role: "RM", x: 83, y: 54 },
-      { role: "LAM", x: 40, y: 36 },
-      { role: "RAM", x: 60, y: 36 },
-      { role: "ST", x: 50, y: 20 },
-    ],
-  },
-  {
-    id: "5-3-2",
-    label: "5-3-2",
-    slots: [
-      { role: "GK", x: 50, y: 88 },
-      { role: "LWB", x: 12, y: 68 },
-      { role: "LCB", x: 32, y: 74 },
-      { role: "CB", x: 50, y: 76 },
-      { role: "RCB", x: 68, y: 74 },
-      { role: "RWB", x: 88, y: 68 },
-      { role: "LCM", x: 35, y: 50 },
-      { role: "CM", x: 50, y: 52 },
-      { role: "RCM", x: 65, y: 50 },
-      { role: "LST", x: 40, y: 25 },
-      { role: "RST", x: 60, y: 25 },
-    ],
-  },
-];
-
-const NOTABLE_LINEUPS = [
-  {
-    id: "2018-mls-cup-final",
-    label: "2018 MLS Cup Final vs Portland",
-    date: "2018-12-08",
-    competition: "MLS Cup Final",
-    formation: "4-3-3",
-    players: {
-      GK: "Brad Guzan",
-      LB: "Greg Garza",
-      LCB: "Leandro Gonzalez Pirez",
-      RCB: "Michael Parkhurst",
-      RB: "Franco Escobar",
-      LCM: "Eric Remedi",
-      CM: "Darlington Nagbe",
-      RCM: "Jeff Larentowicz",
-      LW: "Miguel Almiron",
-      ST: "Josef Martinez",
-      RW: "Julian Gressel",
-    },
-  },
-  {
-    id: "2019-us-open-cup-final",
-    label: "2019 U.S. Open Cup Final vs Minnesota",
-    date: "2019-08-27",
-    competition: "U.S. Open Cup Final",
-    formation: "3-5-2",
-    players: {
-      GK: "Brad Guzan",
-      LCB: "Florentin Pogba",
-      CB: "Miles Robinson",
-      RCB: "Leandro Gonzalez Pirez",
-      LWB: "Justin Meram",
-      LCM: "Eric Remedi",
-      CM: "Darlington Nagbe",
-      RCM: "Ezequiel Barco",
-      RWB: "Julian Gressel",
-      LST: "Pity Martinez",
-      RST: "Josef Martinez",
-    },
-  },
-  {
-    id: "2019-campeones-cup",
-    label: "2019 Campeones Cup vs Club America",
-    date: "2019-08-14",
-    competition: "Campeones Cup",
-    formation: "4-3-3",
-    players: {
-      GK: "Alec Kann",
-      LB: "Franco Escobar",
-      LCB: "Florentin Pogba",
-      RCB: "Leandro Gonzalez Pirez",
-      RB: "Julian Gressel",
-      LCM: "Darlington Nagbe",
-      CM: "Emerson Hyndman",
-      RCM: "Jeff Larentowicz",
-      LW: "Josef Martinez",
-      ST: "Gonzalo Martinez",
-      RW: "Dion Pereira",
-    },
-  },
 ];
 
 function parseRecord(recordStr) {
@@ -664,10 +465,12 @@ function parseScore(value) {
   return Number(raw);
 }
 
+const atlantaDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
 function formatAtlantaMatchDate(dateISO) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
-  }).formatToParts(new Date(dateISO));
+  const parts = atlantaDate.formatToParts(new Date(dateISO));
   const get = (type) => parts.find((part) => part.type === type)?.value;
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
@@ -709,6 +512,7 @@ function parseFixture(event) {
   const attendance = Number.isFinite(Number(attendanceRaw)) ? Number(attendanceRaw) : null;
 
   return {
+    eventId: event.id,
     dateISO,
     date: formatAtlantaMatchDate(dateISO),
     opponent: opp?.team?.displayName || "Unknown",
@@ -1106,7 +910,7 @@ function deriveSeasonSnapshot(fixtures) {
       .reverse()
       .map((m) => m.outcome.charAt(0).toUpperCase()),
     results: completed
-      .slice(-5)
+      .slice()
       .reverse()
       .map((m) => ({
         date: m.date,
@@ -2214,6 +2018,7 @@ async function buildLiveData() {
   );
 
   return {
+    lineupFixtures: allFixtures,
     liveData: {
       season: selected.label,
       seasonArchiveYear: selected.archiveYear,
@@ -2229,12 +2034,9 @@ async function buildLiveData() {
       seasonProgress: buildSeasonProgress(regularSeasonFixtures, selected.expectedRegularSeasonMatches),
       quickSnapshot,
       playerStats: resolvedPlayerStats,
-      formationTemplates: FORMATION_TEMPLATES,
-      notableLineups: NOTABLE_LINEUPS,
       historicalSeasons: historyPageSeasons,
       standings,
       seasonHistory: STATIC_SEASON_HISTORY,
-      timeline: STATIC_TIMELINE,
     },
     historicalSync: {
       season: selected.year,
@@ -2246,8 +2048,11 @@ async function buildLiveData() {
 }
 
 async function writeDataFile(data) {
-  const { historicalSeasons, formationTemplates, notableLineups, timeline, ...home } = data;
-  const history = { historicalSeasons, formationTemplates, notableLineups, timeline };
+  const { historicalSeasons, ...home } = data;
+  const history = { historicalSeasons };
+  const activeLineups = await readLineups(home.seasonId);
+  home.lineupSeasonId = activeLineups.length || home.results.length
+    ? home.seasonId : String(historicalSeasons[0]?.seasonId ?? historicalSeasons[0]?.season ?? home.seasonId);
   // Home needs schedules for comparisons and anniversaries, plus one season for the preview mode.
   home.historicalSeasons = historicalSeasons.map((season, index) => {
     const { seasonLabel, seasonPulse, fullSchedule } = season;
@@ -2272,7 +2077,19 @@ async function main() {
       return;
     }
 
-    const { liveData, historicalSync } = await buildLiveData();
+    const year = new Date().getUTCFullYear();
+    const backfill = process.argv.includes("--backfill-lineups");
+    const years = backfill ? Array.from({ length: year - 2016 }, (_, i) => i + 2017) : [year - 1, year];
+    const updateLineups = (fixtures = []) => syncLineups({
+      years, fixtures, localDate: formatAtlantaMatchDate, seasonForDate: getSeasonDefinitionForDate, get: fetchJsonSafe,
+    });
+    if (backfill) {
+      await updateLineups();
+      return;
+    }
+
+    const { liveData, historicalSync, lineupFixtures } = await buildLiveData();
+    await updateLineups(lineupFixtures);
     if (historicalSync.changed) {
       await writeHistoricalDataFile(historicalSync.seasons);
       console.log(`Historical sync ${historicalSync.action} season ${historicalSync.season} in historical-data.json.`);

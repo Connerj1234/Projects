@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlanta United Fan Hub | Club History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left" aria-hidden="true"></div>
+    <div class="ambient ambient-right" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-stack">
+          <div>
+            <div class="sidebar-kicker">Atlanta United</div>
+            <h1 class="sidebar-title">Fan Hub</h1>
+            <nav class="side-nav" aria-label="Primary">
+              <a class="side-link" href="index.html">Home</a>
+              <a class="side-link" href="history.html">Seasons</a>
+              <a class="side-link active" aria-current="page" href="club.html">Club History</a>
+            </nav>
+          </div>
+          <p class="sidebar-signoff">
+            <span class="sidebar-signoff-main"
+              >Fan-made by Conner •
+              <a href="https://github.com/Connerj1234/Projects/tree/main/atlanta-united" target="_blank" rel="noopener noreferrer"
+                >GitHub</a
+              ></span
+            >
+            <span id="sidebarLastUpdated" class="sidebar-updated">Last updated: --</span>
+          </p>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="hero"><h2>Club History</h2></header>
+        <main class="page-grid archive">
+          <section class="card full">
+            <div class="card-head">
+              <h3>Trophy Cabinet</h3>
+              <a class="archive-link" href="https://www.atlutd.com/club/history/honors">Club honors ↗</a>
+            </div>
+            <div class="honors">
+              <button data-season="2018" data-match="528801">
+                <span>Dec 8, 2018</span><strong>MLS Cup</strong>2–0 vs Portland Timbers
+              </button>
+              <button data-season="2019" data-match="539389">
+                <span>Aug 14, 2019</span><strong>Campeones Cup</strong>3–2 vs Club América
+              </button>
+              <button data-season="2019" data-match="555915">
+                <span>Aug 27, 2019</span><strong>U.S. Open Cup</strong>2–1 vs Minnesota United
+              </button>
+            </div>
+          </section>
+
+          <section class="card full" id="lineups">
+            <div class="card-head"><h3>Notable Starting XIs</h3></div>
+            <select class="formation-select" id="notableMatch" aria-label="Notable match">
+              <option value="528801" data-season="2018">2018 · MLS Cup final vs Portland</option>
+              <option value="539389" data-season="2019">2019 · Campeones Cup vs Club América</option>
+              <option value="555915" data-season="2019">2019 · U.S. Open Cup final vs Minnesota</option>
+              <option value="470292" data-season="2017">2017 · Inaugural match vs New York</option>
+              <option value="470283" data-season="2017">2017 · First win at Minnesota</option>
+              <option value="722575" data-season="2024">2024 · Playoff upset at Miami</option>
+            </select>
+            <div id="notableSheet" aria-live="polite"></div>
+          </section>
+
+          <section class="card full">
+            <div class="card-head">
+              <h3>Club Timeline</h3>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script defer src="club-data.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="lineup-viewer.js"></script>
+  </body>
+</html>

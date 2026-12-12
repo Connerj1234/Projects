@@ -29,14 +29,15 @@ git pull --ff-only origin "${BRANCH}"
 log "Running data update..."
 npm run update-data
 
-if git diff --quiet -- data.js history-data.js historical-data.json; then
+outputs=(data.js history-data.js historical-data.json 'lineups/*.js')
+git add -- "${outputs[@]}"
+if git diff --cached --quiet -- "${outputs[@]}"; then
   log "No data changes detected; nothing to commit."
   exit 0
 fi
 
 log "Data changes detected. Committing..."
-git add data.js history-data.js historical-data.json
-git commit -m "chore(data): automated daily refresh ($(date '+%Y-%m-%d'))"
+git commit -m "chore(data): automated daily refresh ($(date '+%Y-%m-%d'))" -- "${outputs[@]}"
 
 log "Pushing ${BRANCH}..."
 git push origin "${BRANCH}"

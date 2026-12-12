@@ -878,16 +878,104 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   transform: translateY(-1px);
 }
 
-.formation-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
+.honors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.formation-label {
+.honors button {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 1rem;
+  color: var(--text);
+  background: var(--panel-soft);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.honors button:hover {
+  border-color: var(--gold);
+}
+
+.honors span, .xi-meta span, .xi-list small {
   color: var(--muted);
-  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.honors strong {
+  display: block;
+  margin: 0.3rem 0;
+  font: 1.75rem "Bebas Neue", sans-serif;
+  color: var(--gold);
+}
+
+.xi-dialog {
+  width: min(94vw, 880px);
+  max-height: 94dvh;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  background: var(--panel);
+  overscroll-behavior: contain;
+}
+
+.xi-dialog::backdrop {
+  background: rgba(0,0,0,0.76);
+}
+
+body:has(.xi-dialog[open]) {
+  overflow: hidden;
+}
+
+.xi-tools, .xi-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.xi-meta {
+  justify-content: space-between;
+  margin: 0.85rem 0;
+}
+
+#xiMatch {
+  flex: 1 1 240px;
+}
+
+.xi-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(270px, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.xi-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.xi-list:only-child {
+  grid-column: 1 / -1;
+}
+
+.xi-list li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.xi-list b {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .formation-select {
@@ -904,7 +992,11 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 
 .formation-pitch {
   position: relative;
-  min-height: 620px;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0.6rem 0;
   border: 1px solid rgba(201, 163, 79, 0.35);
   border-radius: 16px;
   overflow: hidden;
@@ -992,44 +1084,76 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   border-bottom: none;
 }
 
+.xi-line {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+}
+
 .formation-slot {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  gap: 0.28rem;
-  z-index: 1;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .formation-dot {
-  width: 18px;
-  height: 18px;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
   background: var(--red);
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 0 4px rgba(190, 22, 34, 0.2);
-}
-
-.formation-role {
-  font-family: "Bebas Neue", sans-serif;
-  letter-spacing: 0.05em;
-  font-size: 1.03rem;
-  color: #ffffff;
-  background: rgba(0, 0, 0, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 6px;
-  padding: 0.08rem 0.45rem;
-  line-height: 1.1;
+  border: 2px solid white;
+  display: grid;
+  place-content: center;
+  font-size: 0.9rem;
 }
 
 .formation-player {
-  font-size: 0.76rem;
-  color: #f4f5f8;
-  background: rgba(0, 0, 0, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
-  padding: 0.1rem 0.34rem;
-  white-space: nowrap;
+  font-size: 0.8rem;
+  background: rgba(0,0,0,0.78);
+  border-radius: 5px;
+  padding: 0.12rem 0.3rem;
+  max-width: 98%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .xi-body, .honors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xi-dialog {
+    padding: 0.85rem;
+  }
+
+  .xi-tools .formation-select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .xi-tools button {
+    flex: 1;
+  }
+
+  .honors button {
+    padding: 0.75rem;
+  }
+
+  .honors strong {
+    font-size: 1.4rem;
+  }
+
+  .formation-pitch {
+    min-height: 395px;
+  }
+
+  .formation-player {
+    font-size: 0.69rem;
+    padding-inline: 0.08rem;
+  }
 }
 
 @media (min-width: 1001px) and (max-width: 1199px) {
@@ -1060,7 +1184,7 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   }
 
   .side-nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
 
@@ -1156,8 +1280,8 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   }
 
   .side-link {
-    min-width: 68px;
-    padding: 0.42rem 0.62rem;
+    min-width: 0;
+    padding: 0.45rem 0.4rem;
     border-radius: 9px;
     text-align: center;
     font-size: 0.88rem;
@@ -1225,11 +1349,16 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     font-size: 0.88rem;
   }
 
-  .formation-player {
-    max-width: 20vw;
-    text-align: center;
-    white-space: normal;
-    overflow-wrap: anywhere;
+  #lineups {
+    scroll-margin-top: 6rem;
+  }
+
+  #matches .card-head, .season-card .card-head {
+    flex-wrap: wrap;
+  }
+
+  .side-link {
+    white-space: nowrap;
   }
 
   .season-progress-chart {
@@ -1313,15 +1442,33 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     min-width: 0;
   }
 
-  .formation-pitch {
-    min-height: 500px;
-  }
 
   .pitch-center-circle {
     width: 128px;
   }
 
-  .formation-role {
-    font-size: 0.9rem;
+}
+
+@media (max-width: 400px) {
+  .sidebar-stack > div {
+    display: block;
+  }
+
+  .sidebar-kicker, .sidebar-title {
+    display: inline;
+    vertical-align: middle;
+  }
+
+  .sidebar-title {
+    margin-left: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .side-nav {
+    margin-top: 0.4rem;
+  }
+
+  .side-link {
+    flex: 1;
   }
 }
