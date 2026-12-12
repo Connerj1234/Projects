@@ -60,7 +60,7 @@ function buildHistoricalSeasons(seasonRows, fixturesBySeason, standingsBySeason,
           : record;
       const pulsePoints = completedCount > 0 ? snapshot.stats.points : row.points;
       const standings = standingsBySeason.get(season) ?? { east: [], west: [], atlanta: null };
-      const tableSnapshot = standings.east;
+      const tableSnapshot = [...standings.east, ...standings.west];
       const rosterStats = (rosterBySeason?.get(season) ?? []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)));
 
       return {
@@ -175,6 +175,7 @@ function normalizeHistoricalSeasonForDiff(season) {
         .map((row) => ({
           id: row?.id ?? "",
           name: row?.name ?? "",
+          espnId: row?.espnId,
           number: row?.number ?? "",
           position: row?.position ?? "",
           appearances: row?.appearances ?? null,
@@ -234,7 +235,8 @@ function buildInSeasonHistoricalEntry({ definition, fixtures, regularSeasonFixtu
   const snapshot = deriveSeasonSnapshot(regularFixtures);
   const completedCount = regularFixtures.filter((m) => m.completed && m.outcome).length;
   const seasonDefaults = mergeSeasonHistoryRow(year, existingSeason);
-  const tableSnapshot = standings?.east?.length ? standings.east : existingSeason?.tableSnapshot ?? [];
+  const tableSnapshot = standings?.east?.length && standings?.west?.length
+    ? [...standings.east, ...standings.west] : existingSeason?.tableSnapshot ?? [];
   const incomingRoster = dedupeRosterStats(rosterStats ?? []);
   const existingRoster = dedupeRosterStats(existingSeason?.rosterStats ?? []);
   const sortedRoster =
@@ -942,7 +944,7 @@ function parseStandingsRows(rows, conferenceName) {
     const goalDiff = findStat("pointDifferential", "GD", "DIFF");
 
     return {
-      rank: null,
+      rank: findStat("rank"),
       teamId: String(team?.id ?? ""),
       team: team?.displayName || team?.shortDisplayName || "Unknown",
       played: gamesPlayed,
@@ -956,6 +958,9 @@ function parseStandingsRows(rows, conferenceName) {
     };
   });
 
+  // Preserve league tiebreaks and seasons ranked by points per game.
+  if (parsed.every(r => Number.isInteger(r.rank) && r.rank > 0 && r.rank <= parsed.length) &&
+      new Set(parsed.map(r => r.rank)).size === parsed.length) return parsed.sort((a,b) => a.rank - b.rank);
   return sortConferenceRows(parsed);
 }
 
@@ -1002,6 +1007,7 @@ function flattenStandingsGroups(standingsPayload) {
 async function loadStandingsSnapshot(primarySeasonYear, fallbackSeasonYear, record, previous) {
   const seasonYears = [...new Set([primarySeasonYear, fallbackSeasonYear].map(Number).filter(Number.isFinite))];
   const urls = [
+    ...seasonYears.map(year => `https://site.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/standings?season=${year}`),
     `${ESPN_API_BASE}/standings`,
     `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/standings`,
     ...seasonYears.flatMap((seasonYear) => [
@@ -1040,6 +1046,7 @@ async function loadStandingsSnapshot(primarySeasonYear, fallbackSeasonYear, reco
 
 async function loadStandingsSnapshotForSeason(seasonYear) {
   const urls = [
+    `https://site.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/standings?season=${seasonYear}`,
     `${ESPN_API_BASE}/standings?season=${seasonYear}`,
     `${ESPN_API_BASE}/standings?season=${seasonYear}&seasontype=2`,
     `https://site.web.api.espn.com/apis/v2/sports/soccer/${LEAGUE}/standings?season=${seasonYear}`,
@@ -1055,7 +1062,7 @@ async function loadStandingsSnapshotForSeason(seasonYear) {
     const west = conferences.find((c) => /west/i.test(c.conference));
     const atlantaRow = [...(east?.rows ?? []), ...(west?.rows ?? [])].find((r) => r.isAtlanta) ?? null;
 
-    if ((east?.rows?.length ?? 0) > 0 || (west?.rows?.length ?? 0) > 0) {
+    if (east?.rows?.length && west?.rows?.length && atlantaRow) {
       return {
         east: east?.rows ?? [],
         west: west?.rows ?? [],
@@ -1700,6 +1707,7 @@ async function loadPlayerStatsSnapshot(year, games, saved) {
     const matches = candidate => normalizeNameKey(candidate.name) === normalizeNameKey(player.name);
     const old = saved.find(matches);
     const espn = rows.find(matches);
+    player.espnId = espn?.id ?? old?.espnId ?? (/^\d+$/.test(old?.id) ? old.id : undefined);
     if (!player.number) player.number = espn?.number || old?.number || "";
     if (!player.position || player.position === "-") player.position = espn?.position || old?.position || "-";
     player.starts ??= espn?.starts ?? old?.starts ?? null;
@@ -1920,7 +1928,9 @@ async function buildLiveData() {
   snapshot.stats.avgAttendance ??= existingActiveSeason?.seasonLongStats?.avgAttendance ?? null;
   const previous = prior.seasonId === selected.id && prior.standings?.east?.length
     ? prior.standings : existingActiveSeason?.tableSnapshot?.length ? {
-      east: existingActiveSeason.tableSnapshot, west: [], generatedAt: null,
+      east: existingActiveSeason.tableSnapshot.filter(row => /east/i.test(row.conference)),
+      west: existingActiveSeason.tableSnapshot.filter(row => /west/i.test(row.conference)),
+      generatedAt: null,
       atlanta: existingActiveSeason.tableSnapshot.find(row => row.isAtlanta), source: existingActiveSeason.tableSource,
     } : null;
   const savedRoster = dedupeRosterStats(existingActiveSeason?.rosterStats ?? []);
@@ -1997,22 +2007,66 @@ async function buildLiveData() {
   };
 }
 
+const clubAliases = {
+  "New York Red Bulls": "Red Bull New York",
+  "Portland Timbers FC": "Portland Timbers",
+  "Los Angeles FC": "LAFC",
+  "Vancouver Whitecaps FC": "Vancouver Whitecaps",
+  "St. Louis City SC": "St. Louis CITY SC",
+};
+
 async function writeDataFile(data) {
   const { historicalSeasons, ...home } = data;
-  for (const season of historicalSeasons) {
-    const games = await readLineups(season.seasonId ?? season.season);
-    const ids = new Map(games.filter(g => g.league === "usa.1").map(g => [matchKey(g), g.id]));
-    for (const match of season.fullSchedule) match.eventId ??= ids.get(matchKey(match));
-  }
-  const history = { historicalSeasons };
   const activeLineups = await readLineups(home.seasonId);
-  for (const match of home.results) {
-    match.eventId ??= activeLineups.find(g => g.league === "usa.1" && matchKey(match) === matchKey(g))?.id;
+  const clubs = new Map();
+  const players = new Map();
+  function rememberPlayer(name, id) {
+    if (!name || !/^\d+$/.test(id)) return;
+    const key = normalizeNameKey(name);
+    // Ambiguous names stay unlinked when the feed has no player ID.
+    players.set(key, players.has(key) && players.get(key) !== id ? undefined : id);
   }
+  function addMatchIds(schedule, games) {
+    const ids = new Map(games.filter(g => g.league === "usa.1").map(g => [matchKey(g), g.id]));
+    for (const match of schedule) match.eventId ??= ids.get(matchKey(match));
+    for (const game of games) {
+      for (const player of game.players ?? []) rememberPlayer(player.name, player.id);
+    }
+  }
+  addMatchIds(home.results, activeLineups);
+  for (const season of historicalSeasons) {
+    addMatchIds(season.fullSchedule, await readLineups(season.seasonId ?? season.season));
+    for (const p of season.rosterStats ?? []) rememberPlayer(p.name, p.espnId ?? p.id);
+    for (const row of season.tableSnapshot ?? []) {
+      if (/^\d+$/.test(row.teamId)) clubs.set(row.team, row.teamId);
+    }
+  }
+  function linkProfiles(roster, table) {
+    for (const p of roster) {
+      if (!/^\d+$/.test(p.id)) p.espnId ??= players.get(normalizeNameKey(p.name));
+    }
+    for (const row of table) {
+      if (row.teamId?.startsWith("asa-")) row.espnId = clubs.get(clubAliases[row.team] ?? row.team);
+    }
+  }
+  linkProfiles(home.playerStats, [...home.standings.east, ...home.standings.west]);
+  // Keep provider metadata and unused statistics in the source archive only.
+  const history = { historicalSeasons: historicalSeasons.map(season => {
+    const { notes, rosterStats = [], fullSchedule, tableSnapshot = [], ...summary } = season;
+    linkProfiles(rosterStats, tableSnapshot);
+    return {
+      ...summary,
+      fullSchedule: fullSchedule.map(({date, opponent, venue, result, eventId, source}) =>
+        ({date, opponent, venue, result, eventId, source})),
+      tableSnapshot,
+      rosterStats: rosterStats.map(({id, espnId, name, number, position, appearances, goals, assists, minutes}) =>
+        ({espnId: espnId ?? (/^\d+$/.test(id) ? id : undefined), name, number, position, appearances, goals, assists, minutes})),
+    };
+  }) };
   home.lineupSeasonId = activeLineups.length || home.results.length
     ? home.seasonId : String(historicalSeasons[0]?.seasonId ?? historicalSeasons[0]?.season ?? home.seasonId);
   // Home needs schedules for comparisons and anniversaries, plus one season for the preview mode.
-  home.historicalSeasons = historicalSeasons.map((season, index) => {
+  home.historicalSeasons = history.historicalSeasons.map((season, index) => {
     const { seasonLabel, seasonPulse, fullSchedule } = season;
     return index === 0 ? season : { season: season.season, seasonLabel, seasonPulse, fullSchedule };
   });
@@ -2045,8 +2099,13 @@ async function main() {
             (saved && ["fullSchedule", "tableSnapshot", "rosterStats"].some(k => season[k].length < saved[k].length))) {
           throw new Error("Incomplete historical backfill for " + season.season);
         }
-        if (saved) archive[index] = season;
-        else archive.push(season);
+        if (saved) {
+          for (const player of season.rosterStats) {
+            const old = saved.rosterStats.find(p => normalizeNameKey(p.name) === normalizeNameKey(player.name));
+            if (!/^\d+$/.test(player.id)) player.espnId ??= old?.espnId;
+          }
+          archive[index] = season;
+        } else archive.push(season);
       }
       const historicalSeasons = archive.sort((a,b) => b.season - a.season);
       await writeHistoricalDataFile(historicalSeasons);

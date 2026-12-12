@@ -11,11 +11,12 @@
         const script = document.createElement("script");
         script.src = `lineups/${key}.js`;
         script.onload = () => {
+          script.remove();
           const rows = window.ATL_LINEUPS[key];
           if (rows?.length) resolve(rows);
           else reject(new Error("No games"));
         };
-        script.onerror = reject;
+        script.onerror = error => { script.remove(); reject(error); };
         document.head.append(script);
       }).catch(error => {
         sheets.delete(key);
@@ -59,14 +60,18 @@
     const lines = ("G/" + shapes[formation]).split("/").map(line => line.split(" ").map(role => roles.get(role)));
     if (lines.flat().some(p => !p)) return null;
     const pitch = element("div", "formation-pitch");
-    pitch.setAttribute("aria-hidden", "true");
+    pitch.setAttribute("role", "group");
+    pitch.setAttribute("aria-label", "Formation");
     pitch.innerHTML = `<div class="pitch-half-line"></div><div class="pitch-center-circle"></div>
       <div class="pitch-box pitch-box-top"></div><div class="pitch-box pitch-box-bottom"></div>
       <div class="pitch-goal pitch-goal-top"></div><div class="pitch-goal pitch-goal-bottom"></div>`;
     for (const line of lines.reverse()) {
       const row = element("div", "xi-line");
       for (const player of line) {
-        const slot = element("div", "formation-slot");
+        const slot = window.ATLPlayerLink(player);
+        slot.classList.add("formation-slot");
+        slot.tabIndex = -1;
+        slot.replaceChildren();
         slot.append(element("b", "formation-dot", player.number || player.position),
           element("span", "formation-player", player.name.split(" ").at(-1)));
         row.append(slot);
@@ -77,6 +82,7 @@
   }
 
   function render(container, match, caption = `${dateLabel(match)} · ${opponent(match)}`) {
+    container.removeAttribute("aria-busy");
     container.replaceChildren();
     const meta = element("div", "xi-meta");
     meta.append(element("strong", "", caption),
@@ -89,7 +95,7 @@
       const list = element("ul", "xi-list");
       for (const player of match.players) {
         const item = element("li", "");
-        item.append(element("b", "", player.number), element("span", "", player.name),
+        item.append(element("b", "", player.number), window.ATLPlayerLink(player),
           element("small", "", player.position === "G" ? "GK" : player.position));
         list.append(item);
       }
@@ -108,23 +114,29 @@
   const notable = document.getElementById("notableMatch");
   if (notable) {
     const panel = document.getElementById("notableSheet");
+    const trophies = document.querySelectorAll(".honors button");
     async function showNotable() {
       const id = notable.value;
-      panel.textContent = "Loading starters…";
+      for (const button of trophies) button.setAttribute("aria-pressed", String(button.dataset.match === id));
+      panel.setAttribute("aria-busy", "true");
+      if (!panel.childElementCount) panel.textContent = "Loading starters…";
       try {
         const matches = await loadSeason(notable.selectedOptions[0].dataset.season);
         if (notable.value === id) render(panel, matches.find(match => match.id === id));
       } catch {
-        if (notable.value === id) panel.textContent = "This lineup could not load. Select another match or refresh.";
+        if (notable.value !== id) return;
+        panel.removeAttribute("aria-busy");
+        const retry = element("button", "history-toggle-btn", "Retry");
+        retry.addEventListener("click", showNotable);
+        panel.replaceChildren("Lineup unavailable. ", retry);
       }
     }
     notable.addEventListener("change", showNotable);
-    document.querySelectorAll(".honors button").forEach(button => {
+    trophies.forEach(button => {
       button.addEventListener("click", () => {
+        if (notable.value === button.dataset.match) return;
         notable.value = button.dataset.match;
         showNotable();
-        notable.focus({ preventScroll: true });
-        document.getElementById("lineups").scrollIntoView({ block: "start" });
       });
     });
     showNotable();
@@ -163,6 +175,7 @@
     if (!key) return;
     document.getElementById("xiTitle").textContent = `${key.replace("-sprint", " Sprint")} Starting XIs`;
     tools.hidden = competition.hidden = true;
+    panel.setAttribute("aria-busy", "true");
     panel.textContent = "Loading starters…";
     try {
       const rows = await loadSeason(key);
@@ -174,6 +187,7 @@
       filter();
     } catch {
       if (current !== request) return;
+      panel.removeAttribute("aria-busy");
       const retry = element("button", "history-toggle-btn", "Retry");
       retry.addEventListener("click", showSeason);
       panel.replaceChildren("Lineups unavailable for this season. ", retry);

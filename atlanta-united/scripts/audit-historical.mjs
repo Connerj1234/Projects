@@ -70,24 +70,10 @@ function detectSeasonIssues(season) {
     issues.push(`Points mismatch (pulse ${pulsePoints} vs record ${expectedPoints})`);
   }
 
-  if (table.length > 0) {
-    const topByPoints = table
-      .slice()
-      .sort((a, b) => {
-        const pA = asNumber(a?.points) ?? Number.NEGATIVE_INFINITY;
-        const pB = asNumber(b?.points) ?? Number.NEGATIVE_INFINITY;
-        if (pB !== pA) return pB - pA;
-        const gdA = asNumber(a?.goalDiff) ?? Number.NEGATIVE_INFINITY;
-        const gdB = asNumber(b?.goalDiff) ?? Number.NEGATIVE_INFINITY;
-        return gdB - gdA;
-      })[0];
-
-    const rankOne = table.find((r) => asNumber(r?.rank) === 1);
-    const topPoints = asNumber(topByPoints?.points);
-    const rankOnePoints = asNumber(rankOne?.points);
-    if (topPoints != null && rankOnePoints != null && topPoints > rankOnePoints) {
-      info.push("Source rank order inconsistent with points (UI sorts by points)");
-    }
+  for (const side of ["East", "West"]) {
+    const rows = table.filter(row => row.conference?.startsWith(side));
+    if (!rows.length) issues.push("Missing " + side + " standings");
+    else if (rows.some((row, i) => row.rank !== i + 1)) issues.push("Invalid " + side + " rankings");
   }
 
   return { issues, info };
@@ -140,7 +126,7 @@ function buildReport(parsed) {
     "",
     "## Notes",
     "",
-    "- Table rows from source may not be ordered by points. UI currently sorts by points/wins/GD.",
+    "- Rankings are checked separately for each conference.",
     "- Use this report to decide which seasons need manual overrides in historical-data.json.",
   ];
 

@@ -7,12 +7,8 @@
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -65,15 +61,17 @@
           </section>
 
           <section class="card full" id="lineups">
-            <div class="card-head"><h3>Notable Starting XIs</h3></div>
-            <select class="formation-select" id="notableMatch" aria-label="Notable match">
-              <option value="528801" data-season="2018">2018 · MLS Cup final vs Portland</option>
-              <option value="539389" data-season="2019">2019 · Campeones Cup vs Club América</option>
-              <option value="555915" data-season="2019">2019 · U.S. Open Cup final vs Minnesota</option>
-              <option value="470292" data-season="2017">2017 · Inaugural match vs New York</option>
-              <option value="470283" data-season="2017">2017 · First win at Minnesota</option>
-              <option value="722575" data-season="2024">2024 · Playoff upset at Miami</option>
-            </select>
+            <div class="card-head">
+              <h3>Notable Starting XIs</h3>
+              <select class="formation-select" id="notableMatch" aria-label="Notable match">
+                <option value="528801" data-season="2018">2018 · MLS Cup final vs Portland</option>
+                <option value="539389" data-season="2019">2019 · Campeones Cup vs Club América</option>
+                <option value="555915" data-season="2019">2019 · U.S. Open Cup final vs Minnesota</option>
+                <option value="470292" data-season="2017">2017 · Inaugural match vs New York</option>
+                <option value="470283" data-season="2017">2017 · First win at Minnesota</option>
+                <option value="722575" data-season="2024">2024 · Playoff upset at Miami</option>
+              </select>
+            </div>
             <div id="notableSheet" aria-live="polite"></div>
           </section>
 

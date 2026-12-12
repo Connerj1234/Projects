@@ -61,3 +61,21 @@ test("published match links use ESPN MLS event IDs for the right opponent, date 
   }
   assert.equal(count,347);
 });
+
+test("2017–26 season pages preserve both conference rankings and ESPN profiles", async () => {
+  const raw = await readFile(new URL("../history-data.js", import.meta.url), "utf8");
+  const { historicalSeasons } = JSON.parse(raw.split(" = ")[1].trim().slice(0,-1));
+  const counts = [[11,11], [11,12], [12,12], [14,12], [14,13], [14,14], [15,14], [15,14], [15,15], [15,15]];
+  for (const [index, sizes] of counts.entries()) {
+    const season = historicalSeasons.find(s => s.season === 2017 + index);
+    const rows = season.tableSnapshot;
+    for (const [i, side] of ["Eastern", "Western"].entries()) {
+      const conference = rows.filter(r => r.conference.startsWith(side));
+      assert.equal(conference.length, sizes[i]);
+      assert.ok(conference.every((r, n) => r.rank === n + 1 && /^\d+$/.test(r.teamId)));
+    }
+    assert.equal(new Set(rows.map(r => r.teamId)).size, rows.length);
+    assert.equal(rows.find(r => r.isAtlanta).rank, parseInt(season.seasonPulse.finish, 10));
+    assert.ok(season.rosterStats.length && season.rosterStats.every(p => /^\d+$/.test(p.espnId)));
+  }
+});

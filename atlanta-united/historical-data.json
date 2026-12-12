@@ -949,6 +949,201 @@
           "goalDiff": -32,
           "conference": "Eastern Conference",
           "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 19,
+          "draws": 7,
+          "losses": 8,
+          "points": 64,
+          "goalDiff": 40,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 16,
+          "draws": 10,
+          "losses": 8,
+          "points": 58,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "21812",
+          "team": "St. Louis CITY SC",
+          "played": 34,
+          "wins": 15,
+          "draws": 9,
+          "losses": 10,
+          "points": 54,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 14,
+          "draws": 10,
+          "losses": 10,
+          "points": 52,
+          "goalDiff": 6,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 9,
+          "losses": 11,
+          "points": 51,
+          "goalDiff": 0,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 34,
+          "wins": 12,
+          "draws": 11,
+          "losses": 11,
+          "points": 47,
+          "goalDiff": 12,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 13,
+          "draws": 7,
+          "losses": 14,
+          "points": 46,
+          "goalDiff": 1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 12,
+          "draws": 10,
+          "losses": 12,
+          "points": 46,
+          "goalDiff": -2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 13,
+          "draws": 6,
+          "losses": 15,
+          "points": 45,
+          "goalDiff": 1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 11,
+          "draws": 11,
+          "losses": 12,
+          "points": 44,
+          "goalDiff": -2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 11,
+          "draws": 11,
+          "losses": 12,
+          "points": 44,
+          "goalDiff": -7,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 12,
+          "draws": 7,
+          "losses": 15,
+          "points": 43,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "22529",
+          "team": "San Diego FC",
+          "played": 34,
+          "wins": 9,
+          "draws": 11,
+          "losses": 14,
+          "points": 38,
+          "goalDiff": -6,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
+          "teamId": "20906",
+          "team": "Austin FC",
+          "played": 34,
+          "wins": 8,
+          "draws": 10,
+          "losses": 16,
+          "points": 34,
+          "goalDiff": -23,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 15,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 7,
+          "draws": 5,
+          "losses": 22,
+          "points": 26,
+          "goalDiff": -41,
+          "conference": "Western Conference",
+          "isAtlanta": false
         }
       ],
       "rosterStats": [
@@ -961,7 +1156,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 361
+          "minutes": 361,
+          "espnId": "371431"
         },
         {
           "id": "mls-2026-MLS-OBJ-0002JP",
@@ -972,7 +1168,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "380821"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007SK",
@@ -983,7 +1180,8 @@
           "starts": 0,
           "goals": 7,
           "assists": 7,
-          "minutes": 2601
+          "minutes": 2601,
+          "espnId": "185897"
         },
         {
           "id": "mls-2026-MLS-OBJ-000CX8",
@@ -994,7 +1192,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "3135787"
         },
         {
           "id": "mls-2026-MLS-OBJ-00083J",
@@ -1005,7 +1204,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 6
+          "minutes": 6,
+          "espnId": "3106014"
         },
         {
           "id": "mls-2026-MLS-OBJ-00023E",
@@ -1016,7 +1216,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "293136"
         },
         {
           "id": "mls-2026-MLS-OBJ-000ELX",
@@ -1027,7 +1228,8 @@
           "starts": 0,
           "goals": 4,
           "assists": 1,
-          "minutes": 1038
+          "minutes": 1038,
+          "espnId": "202099"
         },
         {
           "id": "mls-2026-MLS-OBJ-0000BY",
@@ -1038,7 +1240,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 4
+          "minutes": 4,
+          "espnId": "291252"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007WA",
@@ -1049,7 +1252,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 101
+          "minutes": 101,
+          "espnId": "235093"
         },
         {
           "id": "mls-2026-MLS-OBJ-00023H",
@@ -1060,7 +1264,8 @@
           "starts": 0,
           "goals": 1,
           "assists": 1,
-          "minutes": 1886
+          "minutes": 1886,
+          "espnId": "402315"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007SM",
@@ -1071,7 +1276,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 34
+          "minutes": 34,
+          "espnId": "360086"
         },
         {
           "id": "400742",
@@ -1082,7 +1288,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "400742"
         },
         {
           "id": "mls-2026-MLS-OBJ-000CRG",
@@ -1093,7 +1300,8 @@
           "starts": 0,
           "goals": 1,
           "assists": 5,
-          "minutes": 2638
+          "minutes": 2638,
+          "espnId": "361498"
         },
         {
           "id": "mls-2026-MLS-OBJ-00081B",
@@ -1104,7 +1312,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 907
+          "minutes": 907,
+          "espnId": "242439"
         },
         {
           "id": "mls-2026-MLS-OBJ-000BVP",
@@ -1115,7 +1324,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 1574
+          "minutes": 1574,
+          "espnId": "243195"
         },
         {
           "id": "mls-2026-MLS-OBJ-000CUY",
@@ -1126,7 +1336,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 20
+          "minutes": 20,
+          "espnId": "372649"
         },
         {
           "id": "mls-2026-MLS-OBJ-00009O",
@@ -1137,7 +1348,8 @@
           "starts": 0,
           "goals": 4,
           "assists": 1,
-          "minutes": 805
+          "minutes": 805,
+          "espnId": "211678"
         },
         {
           "id": "mls-2026-MLS-OBJ-000B6B",
@@ -1148,7 +1360,8 @@
           "starts": 0,
           "goals": 2,
           "assists": 0,
-          "minutes": 736
+          "minutes": 736,
+          "espnId": "270889"
         },
         {
           "id": "mls-2026-MLS-OBJ-000BN6",
@@ -1159,7 +1372,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 1
+          "minutes": 1,
+          "espnId": "3102525"
         },
         {
           "id": "mls-2026-MLS-OBJ-00000M",
@@ -1170,7 +1384,8 @@
           "starts": 0,
           "goals": 3,
           "assists": 0,
-          "minutes": 806
+          "minutes": 806,
+          "espnId": "304153"
         },
         {
           "id": "mls-2026-MLS-OBJ-0005GF",
@@ -1181,7 +1396,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 90
+          "minutes": 90,
+          "espnId": "385044"
         },
         {
           "id": "mls-2026-MLS-OBJ-000BY5",
@@ -1192,7 +1408,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 732
+          "minutes": 732,
+          "espnId": "262061"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007BV",
@@ -1203,7 +1420,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 1586
+          "minutes": 1586,
+          "espnId": "181657"
         },
         {
           "id": "mls-2026-MLS-OBJ-000575",
@@ -1214,7 +1432,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 2970
+          "minutes": 2970,
+          "espnId": "109193"
         },
         {
           "id": "mls-2026-MLS-OBJ-000239",
@@ -1225,7 +1444,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 497
+          "minutes": 497,
+          "espnId": "308892"
         },
         {
           "id": "mls-2026-MLS-OBJ-000CDH",
@@ -1236,7 +1456,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 666
+          "minutes": 666,
+          "espnId": "297328"
         },
         {
           "id": "mls-2026-MLS-OBJ-0005HF",
@@ -1247,7 +1468,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 1,
-          "minutes": 1036
+          "minutes": 1036,
+          "espnId": "138636"
         },
         {
           "id": "mls-2026-MLS-OBJ-000FCT",
@@ -1258,7 +1480,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 964
+          "minutes": 964,
+          "espnId": "359927"
         },
         {
           "id": "mls-2026-MLS-OBJ-0003T9",
@@ -1269,7 +1492,8 @@
           "starts": 0,
           "goals": 7,
           "assists": 8,
-          "minutes": 2282
+          "minutes": 2282,
+          "espnId": "48128"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007A4",
@@ -1280,7 +1504,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 949
+          "minutes": 949,
+          "espnId": "184465"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007KA",
@@ -1291,7 +1516,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 238
+          "minutes": 238,
+          "espnId": "303125"
         },
         {
           "id": "mls-2026-MLS-OBJ-0001IV",
@@ -1302,7 +1528,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 238
+          "minutes": 238,
+          "espnId": "240783"
         },
         {
           "id": "mls-2026-MLS-OBJ-0003E7",
@@ -1313,7 +1540,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 633
+          "minutes": 633,
+          "espnId": "221128"
         },
         {
           "id": "416552",
@@ -1324,7 +1552,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "416552"
         },
         {
           "id": "mls-2026-MLS-OBJ-000089",
@@ -1335,7 +1564,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 95
+          "minutes": 95,
+          "espnId": "214446"
         },
         {
           "id": "mls-2026-MLS-OBJ-000C5U",
@@ -1346,7 +1576,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 564
+          "minutes": 564,
+          "espnId": "243384"
         },
         {
           "id": "mls-2026-MLS-OBJ-00053D",
@@ -1357,7 +1588,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 945
+          "minutes": 945,
+          "espnId": "188454"
         },
         {
           "id": "mls-2026-MLS-OBJ-00057R",
@@ -1368,7 +1600,8 @@
           "starts": 0,
           "goals": 4,
           "assists": 2,
-          "minutes": 2534
+          "minutes": 2534,
+          "espnId": "330082"
         },
         {
           "id": "mls-2026-MLS-OBJ-00083K",
@@ -1379,7 +1612,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "419246"
         },
         {
           "id": "mls-2026-MLS-OBJ-000391",
@@ -1390,7 +1624,8 @@
           "starts": 0,
           "goals": 4,
           "assists": 1,
-          "minutes": 2345
+          "minutes": 2345,
+          "espnId": "255802"
         },
         {
           "id": "mls-2026-MLS-OBJ-0007WB",
@@ -1401,7 +1636,8 @@
           "starts": 0,
           "goals": 0,
           "assists": 0,
-          "minutes": 714
+          "minutes": 714,
+          "espnId": "290024"
         }
       ],
       "notes": "Final MLS regular season. Attendance: 651,192 across 17 home matches."
@@ -1668,19 +1904,84 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
+          "teamId": "10739",
+          "team": "Philadelphia Union",
           "played": 34,
-          "wins": 15,
-          "draws": 8,
-          "losses": 11,
-          "points": 53,
-          "goalDiff": 8,
+          "wins": 20,
+          "draws": 6,
+          "losses": 8,
+          "points": 66,
+          "goalDiff": 22,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 2,
+          "teamId": "18267",
+          "team": "FC Cincinnati",
+          "played": 34,
+          "wins": 20,
+          "draws": 5,
+          "losses": 9,
+          "points": 65,
+          "goalDiff": 12,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "20232",
+          "team": "Inter Miami CF",
+          "played": 34,
+          "wins": 19,
+          "draws": 8,
+          "losses": 7,
+          "points": 65,
+          "goalDiff": 26,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "21300",
+          "team": "Charlotte FC",
+          "played": 34,
+          "wins": 19,
+          "draws": 2,
+          "losses": 13,
+          "points": 59,
+          "goalDiff": 9,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "17606",
+          "team": "New York City FC",
+          "played": 34,
+          "wins": 17,
+          "draws": 5,
+          "losses": 12,
+          "points": 56,
+          "goalDiff": 6,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "18986",
+          "team": "Nashville SC",
+          "played": 34,
+          "wins": 16,
+          "draws": 6,
+          "losses": 12,
+          "points": 54,
+          "goalDiff": 13,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
           "teamId": "183",
           "team": "Columbus Crew",
           "played": 34,
@@ -1693,80 +1994,15 @@
           "isAtlanta": false
         },
         {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 9,
-          "draws": 9,
-          "losses": 16,
-          "points": 36,
-          "goalDiff": -7,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 34,
-          "wins": 12,
-          "draws": 7,
-          "losses": 15,
-          "points": 43,
-          "goalDiff": 1,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 5,
-          "draws": 11,
-          "losses": 18,
-          "points": 26,
-          "goalDiff": -36,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 34,
-          "wins": 6,
-          "draws": 14,
-          "losses": 14,
-          "points": 32,
-          "goalDiff": -7,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 34,
-          "wins": 6,
-          "draws": 10,
-          "losses": 18,
-          "points": 28,
-          "goalDiff": -26,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
           "rank": 8,
-          "teamId": "10739",
-          "team": "Philadelphia Union",
+          "teamId": "182",
+          "team": "Chicago Fire FC",
           "played": 34,
-          "wins": 20,
-          "draws": 6,
-          "losses": 8,
-          "points": 66,
-          "goalDiff": 22,
+          "wins": 15,
+          "draws": 8,
+          "losses": 11,
+          "points": 53,
+          "goalDiff": 8,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -1785,32 +2021,58 @@
         },
         {
           "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
+          "teamId": "190",
+          "team": "Red Bull New York",
           "played": 34,
-          "wins": 17,
-          "draws": 5,
-          "losses": 12,
-          "points": 56,
-          "goalDiff": 6,
+          "wins": 12,
+          "draws": 7,
+          "losses": 15,
+          "points": 43,
+          "goalDiff": 1,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 11,
-          "teamId": "18267",
-          "team": "FC Cincinnati",
+          "teamId": "189",
+          "team": "New England Revolution",
           "played": 34,
-          "wins": 20,
-          "draws": 5,
-          "losses": 9,
-          "points": 65,
-          "goalDiff": 12,
+          "wins": 9,
+          "draws": 9,
+          "losses": 16,
+          "points": 36,
+          "goalDiff": -7,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 12,
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 34,
+          "wins": 6,
+          "draws": 14,
+          "losses": 14,
+          "points": 32,
+          "goalDiff": -7,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "9720",
+          "team": "CF Montréal",
+          "played": 34,
+          "wins": 6,
+          "draws": 10,
+          "losses": 18,
+          "points": 28,
+          "goalDiff": -26,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
           "teamId": "18418",
           "team": "Atlanta United FC",
           "played": 34,
@@ -1823,42 +2085,211 @@
           "isAtlanta": true
         },
         {
-          "rank": 13,
-          "teamId": "18986",
-          "team": "Nashville SC",
+          "rank": 15,
+          "teamId": "193",
+          "team": "D.C. United",
+          "played": 34,
+          "wins": 5,
+          "draws": 11,
+          "losses": 18,
+          "points": 26,
+          "goalDiff": -36,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "22529",
+          "team": "San Diego FC",
+          "played": 34,
+          "wins": 19,
+          "draws": 6,
+          "losses": 9,
+          "points": 63,
+          "goalDiff": 23,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 18,
+          "draws": 9,
+          "losses": 7,
+          "points": 63,
+          "goalDiff": 28,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 34,
+          "wins": 17,
+          "draws": 9,
+          "losses": 8,
+          "points": 60,
+          "goalDiff": 25,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
           "played": 34,
           "wins": 16,
-          "draws": 6,
+          "draws": 10,
+          "losses": 8,
+          "points": 58,
+          "goalDiff": 17,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 15,
+          "draws": 10,
+          "losses": 9,
+          "points": 55,
+          "goalDiff": 10,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "20906",
+          "team": "Austin FC",
+          "played": 34,
+          "wins": 13,
+          "draws": 8,
+          "losses": 13,
+          "points": 47,
+          "goalDiff": -8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 11,
+          "draws": 11,
           "losses": 12,
-          "points": 54,
-          "goalDiff": 13,
-          "conference": "Eastern Conference",
+          "points": 44,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 11,
+          "draws": 11,
+          "losses": 12,
+          "points": 44,
+          "goalDiff": -7,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 12,
+          "draws": 5,
+          "losses": 17,
+          "points": 41,
+          "goalDiff": -11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 11,
+          "draws": 8,
+          "losses": 15,
+          "points": 41,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 11,
+          "draws": 8,
+          "losses": 15,
+          "points": 41,
+          "goalDiff": -12,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 9,
+          "draws": 10,
+          "losses": 15,
+          "points": 37,
+          "goalDiff": -13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "21812",
+          "team": "St. Louis CITY SC",
+          "played": 34,
+          "wins": 8,
+          "draws": 8,
+          "losses": 18,
+          "points": 32,
+          "goalDiff": -14,
+          "conference": "Western Conference",
           "isAtlanta": false
         },
         {
           "rank": 14,
-          "teamId": "20232",
-          "team": "Inter Miami CF",
+          "teamId": "187",
+          "team": "LA Galaxy",
           "played": 34,
-          "wins": 19,
-          "draws": 8,
-          "losses": 7,
-          "points": 65,
-          "goalDiff": 26,
-          "conference": "Eastern Conference",
+          "wins": 7,
+          "draws": 9,
+          "losses": 18,
+          "points": 30,
+          "goalDiff": -20,
+          "conference": "Western Conference",
           "isAtlanta": false
         },
         {
           "rank": 15,
-          "teamId": "21300",
-          "team": "Charlotte FC",
+          "teamId": "186",
+          "team": "Sporting Kansas City",
           "played": 34,
-          "wins": 19,
-          "draws": 2,
-          "losses": 13,
-          "points": 59,
-          "goalDiff": 9,
-          "conference": "Eastern Conference",
+          "wins": 7,
+          "draws": 7,
+          "losses": 20,
+          "points": 28,
+          "goalDiff": -24,
+          "conference": "Western Conference",
           "isAtlanta": false
         }
       ],
@@ -1872,7 +2303,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "380821"
         },
         {
           "id": "atlutd-2025-1-alexey-miranchuk",
@@ -1883,7 +2315,8 @@
           "starts": null,
           "goals": 6,
           "assists": 3,
-          "minutes": 2752
+          "minutes": 2752,
+          "espnId": "185897"
         },
         {
           "id": "atlutd-2025-24-ashton-gordon",
@@ -1894,7 +2327,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "293136"
         },
         {
           "id": "atlutd-2025-4-bartosz-slisz",
@@ -1905,7 +2339,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 2293
+          "minutes": 2293,
+          "espnId": "288479"
         },
         {
           "id": "atlutd-2025-18-brad-guzan",
@@ -1916,7 +2351,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2340
+          "minutes": 2340,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2025-12-brooks-lennon",
@@ -1927,7 +2363,8 @@
           "starts": null,
           "goals": 1,
           "assists": 3,
-          "minutes": 1557
+          "minutes": 1557,
+          "espnId": "252778"
         },
         {
           "id": "atlutd-2025-30-cayman-togashi",
@@ -1938,7 +2375,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 94
+          "minutes": 94,
+          "espnId": "235093"
         },
         {
           "id": "atlutd-2025-37-cooper-sanchez",
@@ -1949,7 +2387,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 101
+          "minutes": 101,
+          "espnId": "402315"
         },
         {
           "id": "atlutd-2025-10-derrick-williams",
@@ -1960,7 +2399,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 1321
+          "minutes": 1321,
+          "espnId": "169515"
         },
         {
           "id": "atlutd-2025-27-dominik-chong-qui",
@@ -1971,7 +2411,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 150
+          "minutes": 150,
+          "espnId": "400742"
         },
         {
           "id": "atlutd-2025-7-edwin-mosquera",
@@ -1982,7 +2423,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 147
+          "minutes": 147,
+          "espnId": "285358"
         },
         {
           "id": "atlutd-2025-29-efra-n-morales",
@@ -1993,7 +2435,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 405
+          "minutes": 405,
+          "espnId": "304154"
         },
         {
           "id": "atlutd-2025-0-emmanuel-latte-lath",
@@ -2004,7 +2447,8 @@
           "starts": null,
           "goals": 7,
           "assists": 1,
-          "minutes": 2198
+          "minutes": 2198,
+          "espnId": "242439"
         },
         {
           "id": "atlutd-2025-31-enea-mihaj",
@@ -2015,7 +2459,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 631
+          "minutes": 631,
+          "espnId": "243195"
         },
         {
           "id": "atlutd-2025-3-jamal-thiar-",
@@ -2026,7 +2471,8 @@
           "starts": null,
           "goals": 5,
           "assists": 0,
-          "minutes": 998
+          "minutes": 998,
+          "espnId": "197351"
         },
         {
           "id": "atlutd-2025-11-jay-fortune",
@@ -2037,7 +2483,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 780
+          "minutes": 780,
+          "espnId": "304153"
         },
         {
           "id": "atlutd-2025-25-jayden-hibbert",
@@ -2048,7 +2495,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 720
+          "minutes": 720,
+          "espnId": "385044"
         },
         {
           "id": "atlutd-2025-28-josh-cohen",
@@ -2059,7 +2507,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "254291"
         },
         {
           "id": "atlutd-2025-32-juan-berrocal",
@@ -2070,7 +2519,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 573
+          "minutes": 573,
+          "espnId": "262061"
         },
         {
           "id": "atlutd-2025-20-leo-afonso",
@@ -2081,7 +2531,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 77
+          "minutes": 77,
+          "espnId": "311088"
         },
         {
           "id": "atlutd-2025-33-luis-abram",
@@ -2092,7 +2543,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1491
+          "minutes": 1491,
+          "espnId": "215441"
         },
         {
           "id": "atlutd-2025-34-luke-brennan",
@@ -2103,7 +2555,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 527
+          "minutes": 527,
+          "espnId": "308892"
         },
         {
           "id": "atlutd-2025-14-mateusz-klich",
@@ -2114,7 +2567,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 797
+          "minutes": 797,
+          "espnId": "158331"
         },
         {
           "id": "atlutd-2025-23-matthew-edwards",
@@ -2125,7 +2579,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1209
+          "minutes": 1209,
+          "espnId": "138636"
         },
         {
           "id": "atlutd-2025-2-miguel-almir-n",
@@ -2136,7 +2591,8 @@
           "starts": null,
           "goals": 6,
           "assists": 4,
-          "minutes": 2713
+          "minutes": 2713,
+          "espnId": "48128"
         },
         {
           "id": "atlutd-2025-16-noah-cobb",
@@ -2147,7 +2603,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 429
+          "minutes": 429,
+          "espnId": "319441"
         },
         {
           "id": "atlutd-2025-36-nykolas-sessock",
@@ -2158,7 +2615,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 3
+          "minutes": 3,
+          "espnId": "259654"
         },
         {
           "id": "atlutd-2025-13-patrick-weah",
@@ -2169,7 +2627,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 5
+          "minutes": 5,
+          "espnId": "315922"
         },
         {
           "id": "atlutd-2025-5-pedro-amador",
@@ -2180,7 +2639,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 2084
+          "minutes": 2084,
+          "espnId": "303125"
         },
         {
           "id": "atlutd-2025-22-rodrigo-neri",
@@ -2191,7 +2651,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "402316"
         },
         {
           "id": "atlutd-2025-8-ronald-hern-ndez",
@@ -2202,7 +2663,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1322
+          "minutes": 1322,
+          "espnId": "240783"
         },
         {
           "id": "atlutd-2025-17-saba-lobjanidze",
@@ -2213,7 +2675,8 @@
           "starts": null,
           "goals": 0,
           "assists": 5,
-          "minutes": 1937
+          "minutes": 1937,
+          "espnId": "221128"
         },
         {
           "id": "atlutd-2025-35-salvatore-mazzaferro",
@@ -2224,7 +2687,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 73
+          "minutes": 73,
+          "espnId": "381176"
         },
         {
           "id": "atlutd-2025-15-steven-alzate",
@@ -2235,7 +2699,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 648
+          "minutes": 648,
+          "espnId": "243384"
         },
         {
           "id": "atlutd-2025-26-stian-gregersen",
@@ -2246,7 +2711,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1372
+          "minutes": 1372,
+          "espnId": "188454"
         },
         {
           "id": "atlutd-2025-9-tristan-muyumba",
@@ -2257,7 +2723,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 1192
+          "minutes": 1192,
+          "espnId": "255802"
         },
         {
           "id": "atlutd-2025-6-will-reilly",
@@ -2268,7 +2735,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 497
+          "minutes": 497,
+          "espnId": "290024"
         },
         {
           "id": "atlutd-2025-19-xande-silva",
@@ -2279,7 +2747,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 224
+          "minutes": 224,
+          "espnId": "219188"
         }
       ],
       "notes": "Loaded 34 fixtures, 15 table rows. ATLUTD stats import (38 players). ATLUTD stats import (38 players). ATLUTD stats import (38 players). ATLUTD stats import (38 players)."
@@ -2581,14 +3050,14 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
+          "teamId": "20232",
+          "team": "Inter Miami CF",
           "played": 34,
-          "wins": 7,
-          "draws": 9,
-          "losses": 18,
-          "points": 30,
-          "goalDiff": -22,
+          "wins": 22,
+          "draws": 8,
+          "losses": 4,
+          "points": 74,
+          "goalDiff": 30,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -2607,110 +3076,6 @@
         },
         {
           "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 9,
-          "draws": 4,
-          "losses": 21,
-          "points": 31,
-          "goalDiff": -37,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 34,
-          "wins": 11,
-          "draws": 14,
-          "losses": 9,
-          "points": 47,
-          "goalDiff": 5,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 10,
-          "draws": 10,
-          "losses": 14,
-          "points": 40,
-          "goalDiff": -18,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 34,
-          "wins": 11,
-          "draws": 4,
-          "losses": 19,
-          "points": 37,
-          "goalDiff": -21,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 34,
-          "wins": 11,
-          "draws": 10,
-          "losses": 13,
-          "points": 43,
-          "goalDiff": -16,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 8,
-          "teamId": "10739",
-          "team": "Philadelphia Union",
-          "played": 34,
-          "wins": 9,
-          "draws": 10,
-          "losses": 15,
-          "points": 37,
-          "goalDiff": 7,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 9,
-          "teamId": "12011",
-          "team": "Orlando City SC",
-          "played": 34,
-          "wins": 15,
-          "draws": 7,
-          "losses": 12,
-          "points": 52,
-          "goalDiff": 9,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
-          "played": 34,
-          "wins": 14,
-          "draws": 8,
-          "losses": 12,
-          "points": 50,
-          "goalDiff": 5,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 11,
           "teamId": "18267",
           "team": "FC Cincinnati",
           "played": 34,
@@ -2723,7 +3088,72 @@
           "isAtlanta": false
         },
         {
-          "rank": 12,
+          "rank": 4,
+          "teamId": "12011",
+          "team": "Orlando City SC",
+          "played": 34,
+          "wins": 15,
+          "draws": 7,
+          "losses": 12,
+          "points": 52,
+          "goalDiff": 9,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "21300",
+          "team": "Charlotte FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 9,
+          "losses": 11,
+          "points": 51,
+          "goalDiff": 9,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "17606",
+          "team": "New York City FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 8,
+          "losses": 12,
+          "points": 50,
+          "goalDiff": 5,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "190",
+          "team": "Red Bull New York",
+          "played": 34,
+          "wins": 11,
+          "draws": 14,
+          "losses": 9,
+          "points": 47,
+          "goalDiff": 5,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "9720",
+          "team": "CF Montréal",
+          "played": 34,
+          "wins": 11,
+          "draws": 10,
+          "losses": 13,
+          "points": 43,
+          "goalDiff": -16,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
           "teamId": "18418",
           "team": "Atlanta United FC",
           "played": 34,
@@ -2734,6 +3164,45 @@
           "goalDiff": -3,
           "conference": "Eastern Conference",
           "isAtlanta": true
+        },
+        {
+          "rank": 10,
+          "teamId": "193",
+          "team": "D.C. United",
+          "played": 34,
+          "wins": 10,
+          "draws": 10,
+          "losses": 14,
+          "points": 40,
+          "goalDiff": -18,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 34,
+          "wins": 11,
+          "draws": 4,
+          "losses": 19,
+          "points": 37,
+          "goalDiff": -21,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "10739",
+          "team": "Philadelphia Union",
+          "played": 34,
+          "wins": 9,
+          "draws": 10,
+          "losses": 15,
+          "points": 37,
+          "goalDiff": 7,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
         },
         {
           "rank": 13,
@@ -2750,28 +3219,210 @@
         },
         {
           "rank": 14,
-          "teamId": "20232",
-          "team": "Inter Miami CF",
+          "teamId": "189",
+          "team": "New England Revolution",
           "played": 34,
-          "wins": 22,
-          "draws": 8,
-          "losses": 4,
-          "points": 74,
-          "goalDiff": 30,
+          "wins": 9,
+          "draws": 4,
+          "losses": 21,
+          "points": 31,
+          "goalDiff": -37,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 15,
-          "teamId": "21300",
-          "team": "Charlotte FC",
+          "teamId": "182",
+          "team": "Chicago Fire FC",
           "played": 34,
-          "wins": 14,
+          "wins": 7,
           "draws": 9,
-          "losses": 11,
-          "points": 51,
-          "goalDiff": 9,
+          "losses": 18,
+          "points": 30,
+          "goalDiff": -22,
           "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 34,
+          "wins": 19,
+          "draws": 7,
+          "losses": 8,
+          "points": 64,
+          "goalDiff": 20,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 19,
+          "draws": 7,
+          "losses": 8,
+          "points": 64,
+          "goalDiff": 19,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 16,
+          "draws": 11,
+          "losses": 7,
+          "points": 59,
+          "goalDiff": 17,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 16,
+          "draws": 9,
+          "losses": 9,
+          "points": 57,
+          "goalDiff": 16,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 15,
+          "draws": 9,
+          "losses": 10,
+          "points": 54,
+          "goalDiff": 8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 15,
+          "draws": 7,
+          "losses": 12,
+          "points": 52,
+          "goalDiff": 9,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 15,
+          "draws": 5,
+          "losses": 14,
+          "points": 50,
+          "goalDiff": 1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 13,
+          "draws": 8,
+          "losses": 13,
+          "points": 47,
+          "goalDiff": 3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 12,
+          "draws": 11,
+          "losses": 11,
+          "points": 47,
+          "goalDiff": 9,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "20906",
+          "team": "Austin FC",
+          "played": 34,
+          "wins": 11,
+          "draws": 9,
+          "losses": 14,
+          "points": 42,
+          "goalDiff": -9,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 11,
+          "draws": 8,
+          "losses": 15,
+          "points": 41,
+          "goalDiff": -2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "21812",
+          "team": "St. Louis CITY SC",
+          "played": 34,
+          "wins": 8,
+          "draws": 13,
+          "losses": 13,
+          "points": 37,
+          "goalDiff": -13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 8,
+          "draws": 7,
+          "losses": 19,
+          "points": 31,
+          "goalDiff": -15,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 6,
+          "draws": 3,
+          "losses": 25,
+          "points": 21,
+          "goalDiff": -37,
+          "conference": "Western Conference",
           "isAtlanta": false
         }
       ],
@@ -2785,7 +3436,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "267206"
         },
         {
           "id": "atlutd-2024-12-ajani-fortune",
@@ -2796,7 +3448,8 @@
           "starts": null,
           "goals": 1,
           "assists": 2,
-          "minutes": 1298
+          "minutes": 1298,
+          "espnId": "304153"
         },
         {
           "id": "atlutd-2024-5-alexey-miranchuk",
@@ -2807,7 +3460,8 @@
           "starts": null,
           "goals": 3,
           "assists": 1,
-          "minutes": 747
+          "minutes": 747,
+          "espnId": "185897"
         },
         {
           "id": "atlutd-2024-10-bartosz-slisz",
@@ -2818,7 +3472,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 2403
+          "minutes": 2403,
+          "espnId": "288479"
         },
         {
           "id": "atlutd-2024-15-brad-guzan",
@@ -2829,7 +3484,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2850
+          "minutes": 2850,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2024-13-brooks-lennon",
@@ -2840,7 +3496,8 @@
           "starts": null,
           "goals": 0,
           "assists": 7,
-          "minutes": 2957
+          "minutes": 2957,
+          "espnId": "252778"
         },
         {
           "id": "atlutd-2024-9-caleb-wiley",
@@ -2851,7 +3508,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1885
+          "minutes": 1885,
+          "espnId": "304152"
         },
         {
           "id": "atlutd-2024-16-daniel-rios",
@@ -2862,7 +3520,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 41
+          "minutes": 41,
+          "espnId": "351302"
         },
         {
           "id": "atlutd-2024-1-daniel-r-os",
@@ -2873,7 +3532,8 @@
           "starts": null,
           "goals": 7,
           "assists": 2,
-          "minutes": 1321
+          "minutes": 1321,
+          "espnId": "351302"
         },
         {
           "id": "atlutd-2024-28-dax-mccarty",
@@ -2884,7 +3544,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 911
+          "minutes": 911,
+          "espnId": "75577"
         },
         {
           "id": "atlutd-2024-19-derrick-etienne-jr-",
@@ -2895,7 +3556,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 25
+          "minutes": 25,
+          "espnId": "231098"
         },
         {
           "id": "atlutd-2024-22-derrick-williams",
@@ -2906,7 +3568,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2265
+          "minutes": 2265,
+          "espnId": "169515"
         },
         {
           "id": "atlutd-2024-11-edwin-mosquera",
@@ -2917,7 +3580,8 @@
           "starts": null,
           "goals": 1,
           "assists": 2,
-          "minutes": 614
+          "minutes": 614,
+          "espnId": "285358"
         },
         {
           "id": "atlutd-2024-30-efrain-morales",
@@ -2928,7 +3592,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 243
+          "minutes": 243,
+          "espnId": "304154"
         },
         {
           "id": "atlutd-2024-4-giorgos-giakoumakis",
@@ -2939,7 +3604,8 @@
           "starts": null,
           "goals": 5,
           "assists": 1,
-          "minutes": 723
+          "minutes": 723,
+          "espnId": "239525"
         },
         {
           "id": "atlutd-2024-3-jamal-thiar-",
@@ -2950,7 +3616,8 @@
           "starts": null,
           "goals": 6,
           "assists": 0,
-          "minutes": 1144
+          "minutes": 1144,
+          "espnId": "197351"
         },
         {
           "id": "atlutd-2024-25-josh-cohen",
@@ -2961,7 +3628,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 208
+          "minutes": 208,
+          "espnId": "254291"
         },
         {
           "id": "atlutd-2024-17-luis-abram",
@@ -2972,7 +3640,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1095
+          "minutes": 1095,
+          "espnId": "215441"
         },
         {
           "id": "atlutd-2024-24-luke-brennan",
@@ -2983,7 +3652,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 147
+          "minutes": 147,
+          "espnId": "308892"
         },
         {
           "id": "atlutd-2024-18-matias-gallardo",
@@ -2994,7 +3664,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "361003"
         },
         {
           "id": "atlutd-2024-20-matthew-edwards",
@@ -3005,7 +3676,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1
+          "minutes": 1,
+          "espnId": "138636"
         },
         {
           "id": "atlutd-2024-21-nick-firmino",
@@ -3016,7 +3688,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 162
+          "minutes": 162,
+          "espnId": "284636"
         },
         {
           "id": "atlutd-2024-27-noah-cobb",
@@ -3027,7 +3700,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1353
+          "minutes": 1353,
+          "espnId": "319441"
         },
         {
           "id": "atlutd-2024-29-pedro-amador",
@@ -3038,7 +3712,8 @@
           "starts": null,
           "goals": 0,
           "assists": 4,
-          "minutes": 809
+          "minutes": 809,
+          "espnId": "303125"
         },
         {
           "id": "atlutd-2024-14-quentin-westberg",
@@ -3049,7 +3724,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "85074"
         },
         {
           "id": "atlutd-2024-31-ronald-hern-ndez",
@@ -3060,7 +3736,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 708
+          "minutes": 708,
+          "espnId": "240783"
         },
         {
           "id": "atlutd-2024-0-saba-lobjanidze",
@@ -3071,7 +3748,8 @@
           "starts": null,
           "goals": 9,
           "assists": 4,
-          "minutes": 2467
+          "minutes": 2467,
+          "espnId": "221128"
         },
         {
           "id": "atlutd-2024-6-stian-gregersen",
@@ -3082,7 +3760,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 1765
+          "minutes": 1765,
+          "espnId": "188454"
         },
         {
           "id": "atlutd-2024-2-thiago-almada",
@@ -3093,7 +3772,8 @@
           "starts": null,
           "goals": 6,
           "assists": 1,
-          "minutes": 1393
+          "minutes": 1393,
+          "espnId": "277208"
         },
         {
           "id": "atlutd-2024-23-tristan-muyumba",
@@ -3104,7 +3784,8 @@
           "starts": null,
           "goals": 0,
           "assists": 2,
-          "minutes": 2124
+          "minutes": 2124,
+          "espnId": "255802"
         },
         {
           "id": "atlutd-2024-8-tyler-wolff",
@@ -3115,7 +3796,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 477
+          "minutes": 477,
+          "espnId": "303508"
         },
         {
           "id": "atlutd-2024-7-xande-silva",
@@ -3126,7 +3808,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 1459
+          "minutes": 1459,
+          "espnId": "219188"
         }
       ],
       "notes": "Loaded 39 fixtures, 15 table rows. ATLUTD stats import (32 players). ATLUTD stats import (32 players)."
@@ -3414,136 +4097,6 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 34,
-          "wins": 10,
-          "draws": 10,
-          "losses": 14,
-          "points": 40,
-          "goalDiff": -12,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 34,
-          "wins": 16,
-          "draws": 9,
-          "losses": 9,
-          "points": 57,
-          "goalDiff": 21,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 15,
-          "draws": 10,
-          "losses": 9,
-          "points": 55,
-          "goalDiff": 12,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 34,
-          "wins": 11,
-          "draws": 10,
-          "losses": 13,
-          "points": 43,
-          "goalDiff": -3,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 10,
-          "draws": 10,
-          "losses": 14,
-          "points": 40,
-          "goalDiff": -4,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 34,
-          "wins": 4,
-          "draws": 10,
-          "losses": 20,
-          "points": 22,
-          "goalDiff": -33,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 34,
-          "wins": 12,
-          "draws": 5,
-          "losses": 17,
-          "points": 41,
-          "goalDiff": -16,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 8,
-          "teamId": "10739",
-          "team": "Philadelphia Union",
-          "played": 34,
-          "wins": 15,
-          "draws": 10,
-          "losses": 9,
-          "points": 55,
-          "goalDiff": 16,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 9,
-          "teamId": "12011",
-          "team": "Orlando City SC",
-          "played": 34,
-          "wins": 18,
-          "draws": 9,
-          "losses": 7,
-          "points": 63,
-          "goalDiff": 16,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
-          "played": 34,
-          "wins": 9,
-          "draws": 14,
-          "losses": 11,
-          "points": 41,
-          "goalDiff": -4,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 11,
           "teamId": "18267",
           "team": "FC Cincinnati",
           "played": 34,
@@ -3556,7 +4109,59 @@
           "isAtlanta": false
         },
         {
-          "rank": 12,
+          "rank": 2,
+          "teamId": "12011",
+          "team": "Orlando City SC",
+          "played": 34,
+          "wins": 18,
+          "draws": 9,
+          "losses": 7,
+          "points": 63,
+          "goalDiff": 16,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "183",
+          "team": "Columbus Crew",
+          "played": 34,
+          "wins": 16,
+          "draws": 9,
+          "losses": 9,
+          "points": 57,
+          "goalDiff": 21,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "10739",
+          "team": "Philadelphia Union",
+          "played": 34,
+          "wins": 15,
+          "draws": 10,
+          "losses": 9,
+          "points": 55,
+          "goalDiff": 16,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "189",
+          "team": "New England Revolution",
+          "played": 34,
+          "wins": 15,
+          "draws": 10,
+          "losses": 9,
+          "points": 55,
+          "goalDiff": 12,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
           "teamId": "18418",
           "team": "Atlanta United FC",
           "played": 34,
@@ -3569,7 +4174,7 @@
           "isAtlanta": true
         },
         {
-          "rank": 13,
+          "rank": 7,
           "teamId": "18986",
           "team": "Nashville SC",
           "played": 34,
@@ -3578,6 +4183,84 @@
           "losses": 11,
           "points": 49,
           "goalDiff": 7,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "190",
+          "team": "Red Bull New York",
+          "played": 34,
+          "wins": 11,
+          "draws": 10,
+          "losses": 13,
+          "points": 43,
+          "goalDiff": -3,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "21300",
+          "team": "Charlotte FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 13,
+          "losses": 11,
+          "points": 43,
+          "goalDiff": -7,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "9720",
+          "team": "CF Montréal",
+          "played": 34,
+          "wins": 12,
+          "draws": 5,
+          "losses": 17,
+          "points": 41,
+          "goalDiff": -16,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "17606",
+          "team": "New York City FC",
+          "played": 34,
+          "wins": 9,
+          "draws": 14,
+          "losses": 11,
+          "points": 41,
+          "goalDiff": -4,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "193",
+          "team": "D.C. United",
+          "played": 34,
+          "wins": 10,
+          "draws": 10,
+          "losses": 14,
+          "points": 40,
+          "goalDiff": -4,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 10,
+          "losses": 14,
+          "points": 40,
+          "goalDiff": -12,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -3596,15 +4279,197 @@
         },
         {
           "rank": 15,
-          "teamId": "21300",
-          "team": "Charlotte FC",
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 34,
+          "wins": 4,
+          "draws": 10,
+          "losses": 20,
+          "points": 22,
+          "goalDiff": -33,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "21812",
+          "team": "St. Louis CITY SC",
+          "played": 34,
+          "wins": 17,
+          "draws": 5,
+          "losses": 12,
+          "points": 56,
+          "goalDiff": 17,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 11,
+          "losses": 9,
+          "points": 53,
+          "goalDiff": 9,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 34,
+          "wins": 14,
+          "draws": 10,
+          "losses": 10,
+          "points": 52,
+          "goalDiff": 15,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 9,
+          "losses": 11,
+          "points": 51,
+          "goalDiff": 13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 14,
+          "draws": 8,
+          "losses": 12,
+          "points": 50,
+          "goalDiff": -2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 12,
+          "draws": 12,
+          "losses": 10,
+          "points": 48,
+          "goalDiff": 7,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 11,
+          "draws": 13,
+          "losses": 10,
+          "points": 46,
+          "goalDiff": 4,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 12,
+          "draws": 8,
+          "losses": 14,
+          "points": 44,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
           "played": 34,
           "wins": 10,
-          "draws": 13,
-          "losses": 11,
+          "draws": 14,
+          "losses": 10,
+          "points": 44,
+          "goalDiff": -4,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 11,
+          "draws": 10,
+          "losses": 13,
           "points": 43,
-          "goalDiff": -7,
-          "conference": "Eastern Conference",
+          "goalDiff": -12,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 11,
+          "losses": 13,
+          "points": 41,
+          "goalDiff": -5,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "20906",
+          "team": "Austin FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 9,
+          "losses": 15,
+          "points": 39,
+          "goalDiff": -6,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 8,
+          "draws": 12,
+          "losses": 14,
+          "points": 36,
+          "goalDiff": -16,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 5,
+          "draws": 12,
+          "losses": 17,
+          "points": 27,
+          "goalDiff": -28,
+          "conference": "Western Conference",
           "isAtlanta": false
         }
       ],
@@ -3618,7 +4483,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "267206"
         },
         {
           "id": "atlutd-2023-24-ajani-fortune",
@@ -3629,7 +4495,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 367
+          "minutes": 367,
+          "espnId": "304153"
         },
         {
           "id": "atlutd-2023-23-alan-carleton",
@@ -3640,7 +4507,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "338832"
         },
         {
           "id": "atlutd-2023-29-amar-sejdic",
@@ -3651,7 +4519,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1068
+          "minutes": 1068,
+          "espnId": "231052"
         },
         {
           "id": "atlutd-2023-5-andrew-gutman",
@@ -3662,7 +4531,8 @@
           "starts": null,
           "goals": 3,
           "assists": 2,
-          "minutes": 1384
+          "minutes": 1384,
+          "espnId": "245068"
         },
         {
           "id": "atlutd-2023-25-brad-guzan",
@@ -3673,7 +4543,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2430
+          "minutes": 2430,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2023-3-brooks-lennon",
@@ -3684,7 +4555,8 @@
           "starts": null,
           "goals": 4,
           "assists": 8,
-          "minutes": 2881
+          "minutes": 2881,
+          "espnId": "252778"
         },
         {
           "id": "atlutd-2023-4-caleb-wiley",
@@ -3695,7 +4567,8 @@
           "starts": null,
           "goals": 4,
           "assists": 3,
-          "minutes": 2337
+          "minutes": 2337,
+          "espnId": "304152"
         },
         {
           "id": "atlutd-2023-28-cl-ment-diop",
@@ -3706,7 +4579,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 135
+          "minutes": 135,
+          "espnId": "164106"
         },
         {
           "id": "atlutd-2023-26-derrick-etienne-jr-",
@@ -3717,7 +4591,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1045
+          "minutes": 1045,
+          "espnId": "231098"
         },
         {
           "id": "atlutd-2023-8-edwin-mosquera",
@@ -3728,7 +4603,8 @@
           "starts": null,
           "goals": 3,
           "assists": 0,
-          "minutes": 436
+          "minutes": 436,
+          "espnId": "285358"
         },
         {
           "id": "atlutd-2023-36-efrain-morales",
@@ -3739,7 +4615,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "304154"
         },
         {
           "id": "atlutd-2023-22-erik-lopez",
@@ -3750,7 +4627,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 25
+          "minutes": 25,
+          "espnId": "285240"
         },
         {
           "id": "atlutd-2023-34-franco-ibarra",
@@ -3761,7 +4639,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1281
+          "minutes": 1281,
+          "espnId": "300115"
         },
         {
           "id": "atlutd-2023-0-giorgos-giakoumakis",
@@ -3772,7 +4651,8 @@
           "starts": null,
           "goals": 17,
           "assists": 0,
-          "minutes": 1792
+          "minutes": 1792,
+          "espnId": "239525"
         },
         {
           "id": "atlutd-2023-32-jackson-conway",
@@ -3783,7 +4663,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 56
+          "minutes": 56,
+          "espnId": "272741"
         },
         {
           "id": "atlutd-2023-31-jamal-thiar-",
@@ -3794,7 +4675,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 45
+          "minutes": 45,
+          "espnId": "197351"
         },
         {
           "id": "atlutd-2023-13-juan-jose-purata",
@@ -3805,7 +4687,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 2133
+          "minutes": 2133,
+          "espnId": "263224"
         },
         {
           "id": "atlutd-2023-17-luis-abram",
@@ -3816,7 +4699,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1452
+          "minutes": 1452,
+          "espnId": "215441"
         },
         {
           "id": "atlutd-2023-6-luiz-ara-jo",
@@ -3827,7 +4711,8 @@
           "starts": null,
           "goals": 3,
           "assists": 1,
-          "minutes": 1274
+          "minutes": 1274,
+          "espnId": "234765"
         },
         {
           "id": "atlutd-2023-33-luke-brennan",
@@ -3838,7 +4723,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 3
+          "minutes": 3,
+          "espnId": "308892"
         },
         {
           "id": "atlutd-2023-11-machop-chol",
@@ -3849,7 +4735,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 461
+          "minutes": 461,
+          "espnId": "293696"
         },
         {
           "id": "atlutd-2023-16-matheus-rossetto",
@@ -3860,7 +4747,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1833
+          "minutes": 1833,
+          "espnId": "233217"
         },
         {
           "id": "atlutd-2023-12-miguel-berry",
@@ -3871,7 +4759,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 1028
+          "minutes": 1028,
+          "espnId": "246766"
         },
         {
           "id": "atlutd-2023-9-miles-robinson",
@@ -3882,7 +4771,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 2367
+          "minutes": 2367,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2023-15-nick-firmino",
@@ -3893,7 +4783,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 3
+          "minutes": 3,
+          "espnId": "284636"
         },
         {
           "id": "atlutd-2023-18-noah-cobb",
@@ -3904,7 +4795,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 195
+          "minutes": 195,
+          "espnId": "319441"
         },
         {
           "id": "atlutd-2023-20-osvaldo-alonso",
@@ -3915,7 +4807,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 91
+          "minutes": 91,
+          "espnId": "100802"
         },
         {
           "id": "atlutd-2023-21-quentin-westberg",
@@ -3926,7 +4819,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 495
+          "minutes": 495,
+          "espnId": "85074"
         },
         {
           "id": "atlutd-2023-35-ronald-hern-ndez",
@@ -3937,7 +4831,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 700
+          "minutes": 700,
+          "espnId": "240783"
         },
         {
           "id": "atlutd-2023-7-saba-lobjanidze",
@@ -3948,7 +4843,8 @@
           "starts": null,
           "goals": 3,
           "assists": 4,
-          "minutes": 467
+          "minutes": 467,
+          "espnId": "221128"
         },
         {
           "id": "atlutd-2023-27-santiago-sosa",
@@ -3959,7 +4855,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 918
+          "minutes": 918,
+          "espnId": "271473"
         },
         {
           "id": "atlutd-2023-1-thiago-almada",
@@ -3970,7 +4867,8 @@
           "starts": null,
           "goals": 11,
           "assists": 16,
-          "minutes": 2730
+          "minutes": 2730,
+          "espnId": "277208"
         },
         {
           "id": "atlutd-2023-14-tristan-muyumba",
@@ -3981,7 +4879,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 819
+          "minutes": 819,
+          "espnId": "255802"
         },
         {
           "id": "atlutd-2023-2-tyler-wolff",
@@ -3992,7 +4891,8 @@
           "starts": null,
           "goals": 5,
           "assists": 1,
-          "minutes": 642
+          "minutes": 642,
+          "espnId": "303508"
         },
         {
           "id": "atlutd-2023-30-vicente-reyes",
@@ -4003,7 +4903,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "297139"
         },
         {
           "id": "atlutd-2023-10-xande-silva",
@@ -4014,7 +4915,8 @@
           "starts": null,
           "goals": 2,
           "assists": 2,
-          "minutes": 642
+          "minutes": 642,
+          "espnId": "219188"
         }
       ],
       "notes": "Loaded 37 fixtures, 15 table rows. ATLUTD stats import (37 players). ATLUTD stats import (37 players)."
@@ -4281,97 +5183,6 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 34,
-          "wins": 10,
-          "draws": 9,
-          "losses": 15,
-          "points": 39,
-          "goalDiff": -9,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 34,
-          "wins": 10,
-          "draws": 16,
-          "losses": 8,
-          "points": 46,
-          "goalDiff": 5,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 10,
-          "draws": 12,
-          "losses": 12,
-          "points": 42,
-          "goalDiff": -3,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 34,
-          "wins": 15,
-          "draws": 8,
-          "losses": 11,
-          "points": 53,
-          "goalDiff": 9,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 7,
-          "draws": 6,
-          "losses": 21,
-          "points": 27,
-          "goalDiff": -35,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 34,
-          "wins": 9,
-          "draws": 7,
-          "losses": 18,
-          "points": 34,
-          "goalDiff": -17,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 34,
-          "wins": 20,
-          "draws": 5,
-          "losses": 9,
-          "points": 65,
-          "goalDiff": 13,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 8,
           "teamId": "10739",
           "team": "Philadelphia Union",
           "played": 34,
@@ -4384,20 +5195,20 @@
           "isAtlanta": false
         },
         {
-          "rank": 9,
-          "teamId": "12011",
-          "team": "Orlando City SC",
+          "rank": 2,
+          "teamId": "9720",
+          "team": "CF Montréal",
           "played": 34,
-          "wins": 14,
-          "draws": 6,
-          "losses": 14,
-          "points": 48,
-          "goalDiff": -9,
+          "wins": 20,
+          "draws": 5,
+          "losses": 9,
+          "points": 65,
+          "goalDiff": 13,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
-          "rank": 10,
+          "rank": 3,
           "teamId": "17606",
           "team": "New York City FC",
           "played": 34,
@@ -4410,7 +5221,20 @@
           "isAtlanta": false
         },
         {
-          "rank": 11,
+          "rank": 4,
+          "teamId": "190",
+          "team": "Red Bull New York",
+          "played": 34,
+          "wins": 15,
+          "draws": 8,
+          "losses": 11,
+          "points": 53,
+          "goalDiff": 9,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
           "teamId": "18267",
           "team": "FC Cincinnati",
           "played": 34,
@@ -4423,20 +5247,7 @@
           "isAtlanta": false
         },
         {
-          "rank": 12,
-          "teamId": "18418",
-          "team": "Atlanta United FC",
-          "played": 34,
-          "wins": 10,
-          "draws": 10,
-          "losses": 14,
-          "points": 40,
-          "goalDiff": -6,
-          "conference": "Eastern Conference",
-          "isAtlanta": true
-        },
-        {
-          "rank": 13,
+          "rank": 6,
           "teamId": "20232",
           "team": "Inter Miami CF",
           "played": 34,
@@ -4449,7 +5260,33 @@
           "isAtlanta": false
         },
         {
-          "rank": 14,
+          "rank": 7,
+          "teamId": "12011",
+          "team": "Orlando City SC",
+          "played": 34,
+          "wins": 14,
+          "draws": 6,
+          "losses": 14,
+          "points": 48,
+          "goalDiff": -9,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "183",
+          "team": "Columbus Crew",
+          "played": 34,
+          "wins": 10,
+          "draws": 16,
+          "losses": 8,
+          "points": 46,
+          "goalDiff": 5,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
           "teamId": "21300",
           "team": "Charlotte FC",
           "played": 34,
@@ -4459,6 +5296,253 @@
           "points": 42,
           "goalDiff": -8,
           "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "189",
+          "team": "New England Revolution",
+          "played": 34,
+          "wins": 10,
+          "draws": 12,
+          "losses": 12,
+          "points": 42,
+          "goalDiff": -3,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "18418",
+          "team": "Atlanta United FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 10,
+          "losses": 14,
+          "points": 40,
+          "goalDiff": -6,
+          "conference": "Eastern Conference",
+          "isAtlanta": true
+        },
+        {
+          "rank": 12,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 9,
+          "losses": 15,
+          "points": 39,
+          "goalDiff": -9,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 34,
+          "wins": 9,
+          "draws": 7,
+          "losses": 18,
+          "points": 34,
+          "goalDiff": -17,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
+          "teamId": "193",
+          "team": "D.C. United",
+          "played": 34,
+          "wins": 7,
+          "draws": 6,
+          "losses": 21,
+          "points": 27,
+          "goalDiff": -35,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 34,
+          "wins": 21,
+          "draws": 4,
+          "losses": 9,
+          "points": 67,
+          "goalDiff": 28,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "20906",
+          "team": "Austin FC",
+          "played": 34,
+          "wins": 16,
+          "draws": 8,
+          "losses": 10,
+          "points": 56,
+          "goalDiff": 16,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 14,
+          "draws": 11,
+          "losses": 9,
+          "points": 53,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 14,
+          "draws": 8,
+          "losses": 12,
+          "points": 50,
+          "goalDiff": 7,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "18986",
+          "team": "Nashville SC",
+          "played": 34,
+          "wins": 13,
+          "draws": 11,
+          "losses": 10,
+          "points": 50,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 6,
+          "losses": 14,
+          "points": 48,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 12,
+          "draws": 11,
+          "losses": 11,
+          "points": 47,
+          "goalDiff": -2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 11,
+          "draws": 13,
+          "losses": 10,
+          "points": 46,
+          "goalDiff": 0,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 12,
+          "draws": 7,
+          "losses": 15,
+          "points": 43,
+          "goalDiff": -17,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 11,
+          "draws": 10,
+          "losses": 13,
+          "points": 43,
+          "goalDiff": -11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 12,
+          "draws": 5,
+          "losses": 17,
+          "points": 41,
+          "goalDiff": 1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 11,
+          "draws": 7,
+          "losses": 16,
+          "points": 40,
+          "goalDiff": -12,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 6,
+          "losses": 18,
+          "points": 36,
+          "goalDiff": -13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 8,
+          "draws": 11,
+          "losses": 15,
+          "points": 35,
+          "goalDiff": -17,
+          "conference": "Western Conference",
           "isAtlanta": false
         }
       ],
@@ -4472,7 +5556,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 643
+          "minutes": 643,
+          "espnId": "267206"
         },
         {
           "id": "atlutd-2022-11-alan-franco",
@@ -4483,7 +5568,8 @@
           "starts": null,
           "goals": 1,
           "assists": 2,
-          "minutes": 2715
+          "minutes": 2715,
+          "espnId": "228493"
         },
         {
           "id": "atlutd-2022-29-alex-de-john",
@@ -4494,7 +5580,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 416
+          "minutes": 416,
+          "espnId": "183795"
         },
         {
           "id": "atlutd-2022-28-amar-sejdic",
@@ -4505,7 +5592,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1320
+          "minutes": 1320,
+          "espnId": "231052"
         },
         {
           "id": "atlutd-2022-5-andrew-gutman",
@@ -4516,7 +5604,8 @@
           "starts": null,
           "goals": 4,
           "assists": 1,
-          "minutes": 1963
+          "minutes": 1963,
+          "espnId": "245068"
         },
         {
           "id": "atlutd-2022-25-bobby-shuttleworth",
@@ -4527,7 +5616,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 557
+          "minutes": 557,
+          "espnId": "136529"
         },
         {
           "id": "atlutd-2022-21-brad-guzan",
@@ -4538,7 +5628,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 613
+          "minutes": 613,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2022-8-brooks-lennon",
@@ -4549,7 +5640,8 @@
           "starts": null,
           "goals": 2,
           "assists": 6,
-          "minutes": 2033
+          "minutes": 2033,
+          "espnId": "252778"
         },
         {
           "id": "atlutd-2022-12-caleb-wiley",
@@ -4560,7 +5652,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1503
+          "minutes": 1503,
+          "espnId": "304152"
         },
         {
           "id": "atlutd-2022-6-dom-dwyer",
@@ -4571,7 +5664,8 @@
           "starts": null,
           "goals": 4,
           "assists": 0,
-          "minutes": 605
+          "minutes": 605,
+          "espnId": "171809"
         },
         {
           "id": "atlutd-2022-14-edwin-mosquera",
@@ -4582,7 +5676,8 @@
           "starts": null,
           "goals": 0,
           "assists": 2,
-          "minutes": 302
+          "minutes": 302,
+          "espnId": "285358"
         },
         {
           "id": "atlutd-2022-16-emerson-hyndman",
@@ -4593,7 +5688,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 282
+          "minutes": 282,
+          "espnId": "207349"
         },
         {
           "id": "atlutd-2022-30-franco-ibarra",
@@ -4604,7 +5700,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 978
+          "minutes": 978,
+          "espnId": "300115"
         },
         {
           "id": "atlutd-2022-13-george-campbell",
@@ -4615,7 +5712,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1476
+          "minutes": 1476,
+          "espnId": "231066"
         },
         {
           "id": "atlutd-2022-26-jackson-conway",
@@ -4626,7 +5724,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 34
+          "minutes": 34,
+          "espnId": "272741"
         },
         {
           "id": "atlutd-2022-10-jake-mulraney",
@@ -4637,7 +5736,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 181
+          "minutes": 181,
+          "espnId": "228005"
         },
         {
           "id": "atlutd-2022-0-josef-mart-nez",
@@ -4648,7 +5748,8 @@
           "starts": null,
           "goals": 9,
           "assists": 4,
-          "minutes": 1456
+          "minutes": 1456,
+          "espnId": "172688"
         },
         {
           "id": "atlutd-2022-3-juan-jose-purata",
@@ -4659,7 +5760,8 @@
           "starts": null,
           "goals": 6,
           "assists": 0,
-          "minutes": 1452
+          "minutes": 1452,
+          "espnId": "263224"
         },
         {
           "id": "atlutd-2022-22-justin-garces",
@@ -4670,7 +5772,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "266028"
         },
         {
           "id": "atlutd-2022-4-luiz-ara-jo",
@@ -4681,7 +5784,8 @@
           "starts": null,
           "goals": 4,
           "assists": 5,
-          "minutes": 2199
+          "minutes": 2199,
+          "espnId": "234765"
         },
         {
           "id": "atlutd-2022-18-machop-chol",
@@ -4692,7 +5796,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 73
+          "minutes": 73,
+          "espnId": "293696"
         },
         {
           "id": "atlutd-2022-7-marcelino-moreno",
@@ -4703,7 +5808,8 @@
           "starts": null,
           "goals": 2,
           "assists": 5,
-          "minutes": 1762
+          "minutes": 1762,
+          "espnId": "199651"
         },
         {
           "id": "atlutd-2022-23-matheus-rossetto",
@@ -4714,7 +5820,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1603
+          "minutes": 1603,
+          "espnId": "233217"
         },
         {
           "id": "atlutd-2022-17-michael-ambrose",
@@ -4725,7 +5832,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 44
+          "minutes": 44,
+          "espnId": "220497"
         },
         {
           "id": "atlutd-2022-24-miles-robinson",
@@ -4736,7 +5844,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 660
+          "minutes": 660,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2022-27-osvaldo-alonso",
@@ -4747,7 +5856,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 332
+          "minutes": 332,
+          "espnId": "100802"
         },
         {
           "id": "atlutd-2022-15-ra-l-gudi-o",
@@ -4758,7 +5868,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 495
+          "minutes": 495,
+          "espnId": "195301"
         },
         {
           "id": "atlutd-2022-31-rocco-r-os-ex-novo",
@@ -4769,7 +5880,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1395
+          "minutes": 1395,
+          "espnId": "297047"
         },
         {
           "id": "atlutd-2022-20-ronald-hern-ndez",
@@ -4780,7 +5892,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 766
+          "minutes": 766,
+          "espnId": "240783"
         },
         {
           "id": "atlutd-2022-1-ronaldo-cisneros",
@@ -4791,7 +5904,8 @@
           "starts": null,
           "goals": 7,
           "assists": 1,
-          "minutes": 1737
+          "minutes": 1737,
+          "espnId": "208436"
         },
         {
           "id": "atlutd-2022-9-santiago-sosa",
@@ -4802,7 +5916,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 1409
+          "minutes": 1409,
+          "espnId": "271473"
         },
         {
           "id": "atlutd-2022-2-thiago-almada",
@@ -4813,7 +5928,8 @@
           "starts": null,
           "goals": 6,
           "assists": 7,
-          "minutes": 2373
+          "minutes": 2373,
+          "espnId": "277208"
         },
         {
           "id": "atlutd-2022-32-tyler-wolff",
@@ -4824,7 +5940,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 255
+          "minutes": 255,
+          "espnId": "303508"
         }
       ],
       "notes": "Loaded 34 fixtures, 14 table rows. ATLUTD stats import (33 players). ATLUTD stats import (33 players)."
@@ -5098,32 +6215,6 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 34,
-          "wins": 9,
-          "draws": 7,
-          "losses": 18,
-          "points": 34,
-          "goalDiff": -18,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 34,
-          "wins": 13,
-          "draws": 8,
-          "losses": 13,
-          "points": 47,
-          "goalDiff": 1,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
           "teamId": "189",
           "team": "New England Revolution",
           "played": 34,
@@ -5136,59 +6227,7 @@
           "isAtlanta": false
         },
         {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 34,
-          "wins": 13,
-          "draws": 9,
-          "losses": 12,
-          "points": 48,
-          "goalDiff": 6,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 14,
-          "draws": 5,
-          "losses": 15,
-          "points": 47,
-          "goalDiff": 2,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 34,
-          "wins": 6,
-          "draws": 10,
-          "losses": 18,
-          "points": 28,
-          "goalDiff": -27,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 34,
-          "wins": 12,
-          "draws": 10,
-          "losses": 12,
-          "points": 46,
-          "goalDiff": 2,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 8,
+          "rank": 2,
           "teamId": "10739",
           "team": "Philadelphia Union",
           "played": 34,
@@ -5201,59 +6240,7 @@
           "isAtlanta": false
         },
         {
-          "rank": 9,
-          "teamId": "12011",
-          "team": "Orlando City SC",
-          "played": 34,
-          "wins": 13,
-          "draws": 12,
-          "losses": 9,
-          "points": 51,
-          "goalDiff": 2,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
-          "played": 34,
-          "wins": 14,
-          "draws": 9,
-          "losses": 11,
-          "points": 51,
-          "goalDiff": 20,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 11,
-          "teamId": "18267",
-          "team": "FC Cincinnati",
-          "played": 34,
-          "wins": 4,
-          "draws": 8,
-          "losses": 22,
-          "points": 20,
-          "goalDiff": -37,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 12,
-          "teamId": "18418",
-          "team": "Atlanta United FC",
-          "played": 34,
-          "wins": 13,
-          "draws": 12,
-          "losses": 9,
-          "points": 51,
-          "goalDiff": 8,
-          "conference": "Eastern Conference",
-          "isAtlanta": true
-        },
-        {
-          "rank": 13,
+          "rank": 3,
           "teamId": "18986",
           "team": "Nashville SC",
           "played": 34,
@@ -5266,7 +6253,98 @@
           "isAtlanta": false
         },
         {
-          "rank": 14,
+          "rank": 4,
+          "teamId": "17606",
+          "team": "New York City FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 9,
+          "losses": 11,
+          "points": 51,
+          "goalDiff": 20,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "18418",
+          "team": "Atlanta United FC",
+          "played": 34,
+          "wins": 13,
+          "draws": 12,
+          "losses": 9,
+          "points": 51,
+          "goalDiff": 8,
+          "conference": "Eastern Conference",
+          "isAtlanta": true
+        },
+        {
+          "rank": 6,
+          "teamId": "12011",
+          "team": "Orlando City SC",
+          "played": 34,
+          "wins": 13,
+          "draws": 12,
+          "losses": 9,
+          "points": 51,
+          "goalDiff": 2,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "190",
+          "team": "Red Bull New York",
+          "played": 34,
+          "wins": 13,
+          "draws": 9,
+          "losses": 12,
+          "points": 48,
+          "goalDiff": 6,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "193",
+          "team": "D.C. United",
+          "played": 34,
+          "wins": 14,
+          "draws": 5,
+          "losses": 15,
+          "points": 47,
+          "goalDiff": 2,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "183",
+          "team": "Columbus Crew",
+          "played": 34,
+          "wins": 13,
+          "draws": 8,
+          "losses": 13,
+          "points": 47,
+          "goalDiff": 1,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "9720",
+          "team": "CF Montréal",
+          "played": 34,
+          "wins": 12,
+          "draws": 10,
+          "losses": 12,
+          "points": 46,
+          "goalDiff": 2,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
           "teamId": "20232",
           "team": "Inter Miami CF",
           "played": 34,
@@ -5276,6 +6354,214 @@
           "points": 41,
           "goalDiff": -17,
           "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "wins": 9,
+          "draws": 7,
+          "losses": 18,
+          "points": 34,
+          "goalDiff": -18,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 34,
+          "wins": 6,
+          "draws": 10,
+          "losses": 18,
+          "points": 28,
+          "goalDiff": -27,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 14,
+          "teamId": "18267",
+          "team": "FC Cincinnati",
+          "played": 34,
+          "wins": 4,
+          "draws": 8,
+          "losses": 22,
+          "points": 20,
+          "goalDiff": -37,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 17,
+          "draws": 10,
+          "losses": 7,
+          "points": 61,
+          "goalDiff": 16,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 17,
+          "draws": 9,
+          "losses": 8,
+          "points": 60,
+          "goalDiff": 20,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 17,
+          "draws": 7,
+          "losses": 10,
+          "points": 58,
+          "goalDiff": 18,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 17,
+          "draws": 4,
+          "losses": 13,
+          "points": 55,
+          "goalDiff": 4,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 13,
+          "draws": 10,
+          "losses": 11,
+          "points": 49,
+          "goalDiff": -2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 12,
+          "draws": 13,
+          "losses": 9,
+          "points": 49,
+          "goalDiff": 0,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 14,
+          "draws": 6,
+          "losses": 14,
+          "points": 48,
+          "goalDiff": 1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 13,
+          "draws": 9,
+          "losses": 12,
+          "points": 48,
+          "goalDiff": -4,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 34,
+          "wins": 12,
+          "draws": 9,
+          "losses": 13,
+          "points": 45,
+          "goalDiff": 2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 10,
+          "draws": 11,
+          "losses": 13,
+          "points": 41,
+          "goalDiff": -8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 7,
+          "draws": 12,
+          "losses": 15,
+          "points": 33,
+          "goalDiff": -9,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "20906",
+          "team": "Austin FC",
+          "played": 34,
+          "wins": 9,
+          "draws": 4,
+          "losses": 21,
+          "points": 31,
+          "goalDiff": -21,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 13,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 6,
+          "draws": 12,
+          "losses": 16,
+          "points": 30,
+          "goalDiff": -18,
+          "conference": "Western Conference",
           "isAtlanta": false
         }
       ],
@@ -5289,7 +6575,8 @@
           "starts": null,
           "goals": 0,
           "assists": 3,
-          "minutes": 2013
+          "minutes": 2013,
+          "espnId": "228493"
         },
         {
           "id": "atlutd-2021-15-alec-kann",
@@ -5300,7 +6587,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 450
+          "minutes": 450,
+          "espnId": "184960"
         },
         {
           "id": "atlutd-2021-30-alex-de-john",
@@ -5311,7 +6599,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 122
+          "minutes": 122,
+          "espnId": "183795"
         },
         {
           "id": "atlutd-2021-23-amar-sejdic",
@@ -5322,7 +6611,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 427
+          "minutes": 427,
+          "espnId": "231052"
         },
         {
           "id": "atlutd-2021-4-anton-walkes",
@@ -5333,7 +6623,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 2776
+          "minutes": 2776,
+          "espnId": "240101"
         },
         {
           "id": "atlutd-2021-32-ben-lundgaard",
@@ -5344,7 +6635,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "249426"
         },
         {
           "id": "atlutd-2021-14-brad-guzan",
@@ -5355,7 +6647,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2610
+          "minutes": 2610,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2021-27-brooks-lennon",
@@ -5366,7 +6659,8 @@
           "starts": null,
           "goals": 0,
           "assists": 4,
-          "minutes": 2649
+          "minutes": 2649,
+          "espnId": "252778"
         },
         {
           "id": "atlutd-2021-8-emerson-hyndman",
@@ -5377,7 +6671,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 621
+          "minutes": 621,
+          "espnId": "207349"
         },
         {
           "id": "atlutd-2021-13-erick-torres",
@@ -5388,7 +6683,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 621
+          "minutes": 621,
+          "espnId": "153727"
         },
         {
           "id": "atlutd-2021-7-erik-lopez",
@@ -5399,7 +6695,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 867
+          "minutes": 867,
+          "espnId": "285240"
         },
         {
           "id": "atlutd-2021-2-esequiel-barco",
@@ -5410,7 +6707,8 @@
           "starts": null,
           "goals": 7,
           "assists": 6,
-          "minutes": 2138
+          "minutes": 2138,
+          "espnId": "241173"
         },
         {
           "id": "atlutd-2021-16-franco-ibarra",
@@ -5421,7 +6719,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 778
+          "minutes": 778,
+          "espnId": "300115"
         },
         {
           "id": "atlutd-2021-12-george-bello",
@@ -5432,7 +6731,8 @@
           "starts": null,
           "goals": 1,
           "assists": 3,
-          "minutes": 2433
+          "minutes": 2433,
+          "espnId": "269948"
         },
         {
           "id": "atlutd-2021-6-george-campbell",
@@ -5443,7 +6743,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 629
+          "minutes": 629,
+          "espnId": "231066"
         },
         {
           "id": "atlutd-2021-18-jack-gurr",
@@ -5454,7 +6755,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 45
+          "minutes": 45,
+          "espnId": "202672"
         },
         {
           "id": "atlutd-2021-9-jackson-conway",
@@ -5465,7 +6767,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 236
+          "minutes": 236,
+          "espnId": "272741"
         },
         {
           "id": "atlutd-2021-5-jake-mulraney",
@@ -5476,7 +6779,8 @@
           "starts": null,
           "goals": 1,
           "assists": 2,
-          "minutes": 1136
+          "minutes": 1136,
+          "espnId": "228005"
         },
         {
           "id": "atlutd-2021-0-josef-mart-nez",
@@ -5487,7 +6791,8 @@
           "starts": null,
           "goals": 12,
           "assists": 0,
-          "minutes": 1641
+          "minutes": 1641,
+          "espnId": "172688"
         },
         {
           "id": "atlutd-2021-24-josh-bauer",
@@ -5498,7 +6803,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "266454"
         },
         {
           "id": "atlutd-2021-26-j-rgen-damm",
@@ -5509,7 +6815,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 155
+          "minutes": 155,
+          "espnId": "212484"
         },
         {
           "id": "atlutd-2021-19-lisandro-l-pez",
@@ -5520,7 +6827,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 142
+          "minutes": 142,
+          "espnId": "69197"
         },
         {
           "id": "atlutd-2021-3-luiz-ara-jo",
@@ -5531,7 +6839,8 @@
           "starts": null,
           "goals": 4,
           "assists": 3,
-          "minutes": 1156
+          "minutes": 1156,
+          "espnId": "234765"
         },
         {
           "id": "atlutd-2021-29-machop-chol",
@@ -5542,7 +6851,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 426
+          "minutes": 426,
+          "espnId": "293696"
         },
         {
           "id": "atlutd-2021-1-marcelino-moreno",
@@ -5553,7 +6863,8 @@
           "starts": null,
           "goals": 9,
           "assists": 4,
-          "minutes": 2594
+          "minutes": 2594,
+          "espnId": "199651"
         },
         {
           "id": "atlutd-2021-21-matheus-rossetto",
@@ -5564,7 +6875,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1405
+          "minutes": 1405,
+          "espnId": "233217"
         },
         {
           "id": "atlutd-2021-20-michael-ambrose",
@@ -5575,7 +6887,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 63
+          "minutes": 63,
+          "espnId": "220497"
         },
         {
           "id": "atlutd-2021-11-miles-robinson",
@@ -5586,7 +6899,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 2295
+          "minutes": 2295,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2021-25-mo-adams",
@@ -5597,7 +6911,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 146
+          "minutes": 146,
+          "espnId": "256153"
         },
         {
           "id": "atlutd-2021-22-rocco-r-os-ex-novo",
@@ -5608,7 +6923,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "297047"
         },
         {
           "id": "atlutd-2021-10-ronald-hern-ndez",
@@ -5619,7 +6935,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 634
+          "minutes": 634,
+          "espnId": "240783"
         },
         {
           "id": "atlutd-2021-17-santiago-sosa",
@@ -5630,7 +6947,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2198
+          "minutes": 2198,
+          "espnId": "271473"
         },
         {
           "id": "atlutd-2021-31-tyler-wolff",
@@ -5641,7 +6959,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 224
+          "minutes": 224,
+          "espnId": "303508"
         }
       ],
       "notes": "Loaded 35 fixtures, 14 table rows. ATLUTD stats import (33 players). ATLUTD stats import (33 players)."
@@ -5831,97 +7150,6 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 23,
-          "wins": 5,
-          "draws": 8,
-          "losses": 10,
-          "points": 23,
-          "goalDiff": -6,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 23,
-          "wins": 12,
-          "draws": 5,
-          "losses": 6,
-          "points": 41,
-          "goalDiff": 15,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 23,
-          "wins": 8,
-          "draws": 8,
-          "losses": 7,
-          "points": 32,
-          "goalDiff": 1,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 23,
-          "wins": 9,
-          "draws": 5,
-          "losses": 9,
-          "points": 32,
-          "goalDiff": -2,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 23,
-          "wins": 5,
-          "draws": 6,
-          "losses": 12,
-          "points": 21,
-          "goalDiff": -16,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
-          "played": 23,
-          "wins": 13,
-          "draws": 5,
-          "losses": 5,
-          "points": 44,
-          "goalDiff": 7,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
-          "played": 23,
-          "wins": 8,
-          "draws": 2,
-          "losses": 13,
-          "points": 26,
-          "goalDiff": -10,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 8,
           "teamId": "10739",
           "team": "Philadelphia Union",
           "played": 23,
@@ -5934,7 +7162,33 @@
           "isAtlanta": false
         },
         {
-          "rank": 9,
+          "rank": 2,
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 23,
+          "wins": 13,
+          "draws": 5,
+          "losses": 5,
+          "points": 44,
+          "goalDiff": 7,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "183",
+          "team": "Columbus Crew",
+          "played": 23,
+          "wins": 12,
+          "draws": 5,
+          "losses": 6,
+          "points": 41,
+          "goalDiff": 15,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
           "teamId": "12011",
           "team": "Orlando City SC",
           "played": 23,
@@ -5947,7 +7201,7 @@
           "isAtlanta": false
         },
         {
-          "rank": 10,
+          "rank": 5,
           "teamId": "17606",
           "team": "New York City FC",
           "played": 23,
@@ -5960,15 +7214,80 @@
           "isAtlanta": false
         },
         {
-          "rank": 11,
-          "teamId": "18267",
-          "team": "FC Cincinnati",
+          "rank": 6,
+          "teamId": "190",
+          "team": "Red Bull New York",
           "played": 23,
-          "wins": 4,
-          "draws": 4,
-          "losses": 15,
-          "points": 16,
-          "goalDiff": -24,
+          "wins": 9,
+          "draws": 5,
+          "losses": 9,
+          "points": 32,
+          "goalDiff": -2,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "18986",
+          "team": "Nashville SC",
+          "played": 23,
+          "wins": 8,
+          "draws": 8,
+          "losses": 7,
+          "points": 32,
+          "goalDiff": 2,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "189",
+          "team": "New England Revolution",
+          "played": 23,
+          "wins": 8,
+          "draws": 8,
+          "losses": 7,
+          "points": 32,
+          "goalDiff": 1,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "9720",
+          "team": "CF Montréal",
+          "played": 23,
+          "wins": 8,
+          "draws": 2,
+          "losses": 13,
+          "points": 26,
+          "goalDiff": -10,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "20232",
+          "team": "Inter Miami CF",
+          "played": 23,
+          "wins": 7,
+          "draws": 3,
+          "losses": 13,
+          "points": 24,
+          "goalDiff": -10,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 23,
+          "wins": 5,
+          "draws": 8,
+          "losses": 10,
+          "points": 23,
+          "goalDiff": -6,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -5987,28 +7306,184 @@
         },
         {
           "rank": 13,
-          "teamId": "18986",
-          "team": "Nashville SC",
+          "teamId": "193",
+          "team": "D.C. United",
           "played": 23,
-          "wins": 8,
-          "draws": 8,
-          "losses": 7,
-          "points": 32,
-          "goalDiff": 2,
+          "wins": 5,
+          "draws": 6,
+          "losses": 12,
+          "points": 21,
+          "goalDiff": -16,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 14,
-          "teamId": "20232",
-          "team": "Inter Miami CF",
+          "teamId": "18267",
+          "team": "FC Cincinnati",
           "played": 23,
-          "wins": 7,
-          "draws": 3,
-          "losses": 13,
-          "points": 24,
-          "goalDiff": -10,
+          "wins": 4,
+          "draws": 4,
+          "losses": 15,
+          "points": 16,
+          "goalDiff": -24,
           "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 1,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 20,
+          "wins": 11,
+          "draws": 3,
+          "losses": 6,
+          "points": 36,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 22,
+          "wins": 11,
+          "draws": 5,
+          "losses": 6,
+          "points": 38,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 21,
+          "wins": 10,
+          "draws": 6,
+          "losses": 5,
+          "points": 36,
+          "goalDiff": 18,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 21,
+          "wins": 9,
+          "draws": 7,
+          "losses": 5,
+          "points": 34,
+          "goalDiff": 7,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 20,
+          "wins": 8,
+          "draws": 7,
+          "losses": 5,
+          "points": 31,
+          "goalDiff": 7,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "18966",
+          "team": "LAFC",
+          "played": 21,
+          "wins": 9,
+          "draws": 4,
+          "losses": 8,
+          "points": 31,
+          "goalDiff": 8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 17,
+          "wins": 7,
+          "draws": 4,
+          "losses": 6,
+          "points": 25,
+          "goalDiff": 3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 22,
+          "wins": 8,
+          "draws": 6,
+          "losses": 8,
+          "points": 30,
+          "goalDiff": -13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 22,
+          "wins": 8,
+          "draws": 0,
+          "losses": 14,
+          "points": 24,
+          "goalDiff": -20,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 21,
+          "wins": 6,
+          "draws": 4,
+          "losses": 11,
+          "points": 22,
+          "goalDiff": -16,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 21,
+          "wins": 5,
+          "draws": 7,
+          "losses": 9,
+          "points": 22,
+          "goalDiff": -8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 22,
+          "wins": 4,
+          "draws": 9,
+          "losses": 9,
+          "points": 21,
+          "goalDiff": -9,
+          "conference": "Western Conference",
           "isAtlanta": false
         }
       ],
@@ -6022,7 +7497,8 @@
           "starts": null,
           "goals": 3,
           "assists": 1,
-          "minutes": 1072
+          "minutes": 1072,
+          "espnId": "183771"
         },
         {
           "id": "atlutd-2020-20-alec-kann",
@@ -6033,7 +7509,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "184960"
         },
         {
           "id": "atlutd-2020-28-anton-walkes",
@@ -6044,7 +7521,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1335
+          "minutes": 1335,
+          "espnId": "240101"
         },
         {
           "id": "atlutd-2020-17-brad-guzan",
@@ -6055,7 +7533,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2070
+          "minutes": 2070,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2020-12-brendan-moore",
@@ -6066,7 +7545,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "217203"
         },
         {
           "id": "atlutd-2020-7-brooks-lennon",
@@ -6077,7 +7557,8 @@
           "starts": null,
           "goals": 2,
           "assists": 3,
-          "minutes": 1751
+          "minutes": 1751,
+          "espnId": "252778"
         },
         {
           "id": "atlutd-2020-22-edgar-castillo",
@@ -6088,7 +7569,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 145
+          "minutes": 145,
+          "espnId": "77649"
         },
         {
           "id": "atlutd-2020-5-emerson-hyndman",
@@ -6099,7 +7581,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 1383
+          "minutes": 1383,
+          "espnId": "207349"
         },
         {
           "id": "atlutd-2020-8-eric-remedi",
@@ -6110,7 +7593,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1161
+          "minutes": 1161,
+          "espnId": "207238"
         },
         {
           "id": "atlutd-2020-11-erick-torres",
@@ -6121,7 +7605,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 492
+          "minutes": 492,
+          "espnId": "153727"
         },
         {
           "id": "atlutd-2020-3-esequiel-barco",
@@ -6132,7 +7617,8 @@
           "starts": null,
           "goals": 2,
           "assists": 2,
-          "minutes": 1034
+          "minutes": 1034,
+          "espnId": "241173"
         },
         {
           "id": "atlutd-2020-21-fernando-meza",
@@ -6143,7 +7629,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1073
+          "minutes": 1073,
+          "espnId": "106148"
         },
         {
           "id": "atlutd-2020-29-franco-escobar",
@@ -6154,7 +7641,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1376
+          "minutes": 1376,
+          "espnId": "199690"
         },
         {
           "id": "atlutd-2020-9-george-bello",
@@ -6165,7 +7653,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1648
+          "minutes": 1648,
+          "espnId": "269948"
         },
         {
           "id": "atlutd-2020-15-george-campbell",
@@ -6176,7 +7665,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 46
+          "minutes": 46,
+          "espnId": "231066"
         },
         {
           "id": "atlutd-2020-4-gonzalo-mart-nez",
@@ -6187,7 +7677,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 591
+          "minutes": 591,
+          "espnId": "146941"
         },
         {
           "id": "atlutd-2020-10-jake-mulraney",
@@ -6198,7 +7689,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 707
+          "minutes": 707,
+          "espnId": "228005"
         },
         {
           "id": "atlutd-2020-2-jeff-larentowicz",
@@ -6209,7 +7701,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 1111
+          "minutes": 1111,
+          "espnId": "56947"
         },
         {
           "id": "atlutd-2020-26-jj-williams",
@@ -6220,7 +7713,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 6
+          "minutes": 6,
+          "espnId": "256238"
         },
         {
           "id": "atlutd-2020-0-jon-gallagher",
@@ -6231,7 +7725,8 @@
           "starts": null,
           "goals": 4,
           "assists": 0,
-          "minutes": 982
+          "minutes": 982,
+          "espnId": "231047"
         },
         {
           "id": "atlutd-2020-13-josef-mart-nez",
@@ -6242,7 +7737,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 69
+          "minutes": 69,
+          "espnId": "172688"
         },
         {
           "id": "atlutd-2020-23-j-rgen-damm",
@@ -6253,7 +7749,8 @@
           "starts": null,
           "goals": 0,
           "assists": 3,
-          "minutes": 635
+          "minutes": 635,
+          "espnId": "212484"
         },
         {
           "id": "atlutd-2020-25-laurence-wyke",
@@ -6264,7 +7761,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 226
+          "minutes": 226,
+          "espnId": "283264"
         },
         {
           "id": "atlutd-2020-19-luiz-fernando-nascimento",
@@ -6275,7 +7773,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "236634"
         },
         {
           "id": "atlutd-2020-14-manuel-castro",
@@ -6286,7 +7785,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 257
+          "minutes": 257,
+          "espnId": "200529"
         },
         {
           "id": "atlutd-2020-6-marcelino-moreno",
@@ -6297,7 +7797,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 465
+          "minutes": 465,
+          "espnId": "199651"
         },
         {
           "id": "atlutd-2020-27-matheus-rossetto",
@@ -6308,7 +7809,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 780
+          "minutes": 780,
+          "espnId": "233217"
         },
         {
           "id": "atlutd-2020-18-miles-robinson",
@@ -6319,7 +7821,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1393
+          "minutes": 1393,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2020-16-mohammed-adams",
@@ -6330,7 +7833,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 778
+          "minutes": 778,
+          "espnId": "256153"
         },
         {
           "id": "atlutd-2020-24-tyler-wolff",
@@ -6341,7 +7845,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 118
+          "minutes": 118,
+          "espnId": "303508"
         }
       ],
       "notes": "Loaded 23 fixtures, 14 table rows. ATLUTD stats import (30 players). ATLUTD stats import (30 players)."
@@ -6629,53 +8134,53 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
+          "teamId": "17606",
+          "team": "New York City FC",
           "played": 34,
-          "wins": 10,
-          "draws": 12,
-          "losses": 12,
-          "points": 42,
-          "goalDiff": 8,
+          "wins": 18,
+          "draws": 10,
+          "losses": 6,
+          "points": 64,
+          "goalDiff": 21,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
+          "teamId": "18418",
+          "team": "Atlanta United FC",
           "played": 34,
-          "wins": 10,
-          "draws": 8,
-          "losses": 16,
-          "points": 38,
-          "goalDiff": -8,
+          "wins": 18,
+          "draws": 4,
+          "losses": 12,
+          "points": 58,
+          "goalDiff": 15,
           "conference": "Eastern Conference",
-          "isAtlanta": false
+          "isAtlanta": true
         },
         {
           "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
+          "teamId": "10739",
+          "team": "Philadelphia Union",
           "played": 34,
-          "wins": 11,
-          "draws": 12,
+          "wins": 16,
+          "draws": 7,
           "losses": 11,
-          "points": 45,
-          "goalDiff": -7,
+          "points": 55,
+          "goalDiff": 8,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
+          "teamId": "7318",
+          "team": "Toronto FC",
           "played": 34,
-          "wins": 14,
-          "draws": 6,
-          "losses": 14,
-          "points": 48,
-          "goalDiff": 2,
+          "wins": 13,
+          "draws": 11,
+          "losses": 10,
+          "points": 50,
+          "goalDiff": 5,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -6694,19 +8199,45 @@
         },
         {
           "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
+          "teamId": "190",
+          "team": "Red Bull New York",
           "played": 34,
-          "wins": 13,
-          "draws": 11,
-          "losses": 10,
-          "points": 50,
-          "goalDiff": 5,
+          "wins": 14,
+          "draws": 6,
+          "losses": 14,
+          "points": 48,
+          "goalDiff": 2,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 7,
+          "teamId": "189",
+          "team": "New England Revolution",
+          "played": 34,
+          "wins": 11,
+          "draws": 12,
+          "losses": 11,
+          "points": 45,
+          "goalDiff": -7,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 12,
+          "losses": 12,
+          "points": 42,
+          "goalDiff": 8,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
           "teamId": "9720",
           "team": "CF Montréal",
           "played": 34,
@@ -6719,20 +8250,20 @@
           "isAtlanta": false
         },
         {
-          "rank": 8,
-          "teamId": "10739",
-          "team": "Philadelphia Union",
+          "rank": 10,
+          "teamId": "183",
+          "team": "Columbus Crew",
           "played": 34,
-          "wins": 16,
-          "draws": 7,
-          "losses": 11,
-          "points": 55,
-          "goalDiff": 8,
+          "wins": 10,
+          "draws": 8,
+          "losses": 16,
+          "points": 38,
+          "goalDiff": -8,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
-          "rank": 9,
+          "rank": 11,
           "teamId": "12011",
           "team": "Orlando City SC",
           "played": 34,
@@ -6745,20 +8276,7 @@
           "isAtlanta": false
         },
         {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
-          "played": 34,
-          "wins": 18,
-          "draws": 10,
-          "losses": 6,
-          "points": 64,
-          "goalDiff": 21,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 11,
+          "rank": 12,
           "teamId": "18267",
           "team": "FC Cincinnati",
           "played": 34,
@@ -6771,17 +8289,160 @@
           "isAtlanta": false
         },
         {
-          "rank": 12,
-          "teamId": "18418",
-          "team": "Atlanta United FC",
+          "rank": 1,
+          "teamId": "18966",
+          "team": "LAFC",
           "played": 34,
-          "wins": 18,
-          "draws": 4,
+          "wins": 21,
+          "draws": 9,
+          "losses": 4,
+          "points": 72,
+          "goalDiff": 48,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 16,
+          "draws": 8,
+          "losses": 10,
+          "points": 56,
+          "goalDiff": 3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 16,
+          "draws": 5,
+          "losses": 13,
+          "points": 53,
+          "goalDiff": 5,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 15,
+          "draws": 8,
+          "losses": 11,
+          "points": 53,
+          "goalDiff": 9,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 16,
+          "draws": 3,
+          "losses": 15,
+          "points": 51,
+          "goalDiff": -1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 14,
+          "draws": 7,
+          "losses": 13,
+          "points": 49,
+          "goalDiff": 3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 13,
+          "draws": 9,
           "losses": 12,
-          "points": 58,
-          "goalDiff": 15,
-          "conference": "Eastern Conference",
-          "isAtlanta": true
+          "points": 48,
+          "goalDiff": 8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 13,
+          "draws": 5,
+          "losses": 16,
+          "points": 44,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 12,
+          "draws": 6,
+          "losses": 16,
+          "points": 42,
+          "goalDiff": -5,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 12,
+          "draws": 4,
+          "losses": 18,
+          "points": 40,
+          "goalDiff": -10,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 10,
+          "draws": 8,
+          "losses": 16,
+          "points": 38,
+          "goalDiff": -18,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 8,
+          "draws": 10,
+          "losses": 16,
+          "points": 34,
+          "goalDiff": -22,
+          "conference": "Western Conference",
+          "isAtlanta": false
         }
       ],
       "rosterStats": [
@@ -6794,7 +8455,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "184960"
         },
         {
           "id": "atlutd-2019-19-andrew-carleton",
@@ -6805,7 +8467,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 64
+          "minutes": 64,
+          "espnId": "251467"
         },
         {
           "id": "atlutd-2019-18-brad-guzan",
@@ -6816,7 +8479,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 3060
+          "minutes": 3060,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2019-5-brandon-v-zquez",
@@ -6827,7 +8491,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 637
+          "minutes": 637,
+          "espnId": "228620"
         },
         {
           "id": "atlutd-2019-20-brek-shea",
@@ -6838,7 +8503,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 907
+          "minutes": 907,
+          "espnId": "117724"
         },
         {
           "id": "atlutd-2019-12-brendan-moore",
@@ -6849,7 +8515,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "217203"
         },
         {
           "id": "atlutd-2019-6-darlington-nagbe",
@@ -6860,7 +8527,8 @@
           "starts": null,
           "goals": 2,
           "assists": 4,
-          "minutes": 2825
+          "minutes": 2825,
+          "espnId": "156157"
         },
         {
           "id": "atlutd-2019-27-dion-pereira",
@@ -6871,7 +8539,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 658
+          "minutes": 658,
+          "espnId": "255628"
         },
         {
           "id": "atlutd-2019-8-emerson-hyndman",
@@ -6882,7 +8551,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 983
+          "minutes": 983,
+          "espnId": "207349"
         },
         {
           "id": "atlutd-2019-13-eric-remedi",
@@ -6893,7 +8563,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 2055
+          "minutes": 2055,
+          "espnId": "207238"
         },
         {
           "id": "atlutd-2019-4-esequiel-barco",
@@ -6904,7 +8575,8 @@
           "starts": null,
           "goals": 4,
           "assists": 2,
-          "minutes": 980
+          "minutes": 980,
+          "espnId": "241173"
         },
         {
           "id": "atlutd-2019-17-florentin-pogba",
@@ -6915,7 +8587,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 780
+          "minutes": 780,
+          "espnId": "142354"
         },
         {
           "id": "atlutd-2019-7-franco-escobar",
@@ -6926,7 +8599,8 @@
           "starts": null,
           "goals": 1,
           "assists": 2,
-          "minutes": 2012
+          "minutes": 2012,
+          "espnId": "199690"
         },
         {
           "id": "atlutd-2019-2-gonzalo-mart-nez",
@@ -6937,7 +8611,8 @@
           "starts": null,
           "goals": 5,
           "assists": 7,
-          "minutes": 2151
+          "minutes": 2151,
+          "espnId": "146941"
         },
         {
           "id": "atlutd-2019-15-gordon-wild",
@@ -6948,7 +8623,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "245594"
         },
         {
           "id": "atlutd-2019-10-h-ctor-villalba",
@@ -6959,7 +8635,8 @@
           "starts": null,
           "goals": 1,
           "assists": 3,
-          "minutes": 938
+          "minutes": 938,
+          "espnId": "176855"
         },
         {
           "id": "atlutd-2019-16-jeff-larentowicz",
@@ -6970,7 +8647,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1465
+          "minutes": 1465,
+          "espnId": "56947"
         },
         {
           "id": "atlutd-2019-21-jon-gallagher",
@@ -6981,7 +8659,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "231047"
         },
         {
           "id": "atlutd-2019-0-josef-mart-nez",
@@ -6992,7 +8671,8 @@
           "starts": null,
           "goals": 27,
           "assists": 3,
-          "minutes": 2581
+          "minutes": 2581,
+          "espnId": "172688"
         },
         {
           "id": "atlutd-2019-1-julian-gressel",
@@ -7003,7 +8683,8 @@
           "starts": null,
           "goals": 6,
           "assists": 11,
-          "minutes": 2693
+          "minutes": 2693,
+          "espnId": "251800"
         },
         {
           "id": "atlutd-2019-3-justin-meram",
@@ -7014,7 +8695,8 @@
           "starts": null,
           "goals": 4,
           "assists": 0,
-          "minutes": 1270
+          "minutes": 1270,
+          "espnId": "156215"
         },
         {
           "id": "atlutd-2019-14-kevin-kratz",
@@ -7025,7 +8707,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1
+          "minutes": 1,
+          "espnId": "111227"
         },
         {
           "id": "atlutd-2019-9-leandro-gonz-lez-p-rez",
@@ -7036,7 +8719,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 2701
+          "minutes": 2701,
+          "espnId": "154748"
         },
         {
           "id": "atlutd-2019-26-michael-ambrose",
@@ -7047,7 +8731,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 266
+          "minutes": 266,
+          "espnId": "220497"
         },
         {
           "id": "atlutd-2019-25-michael-parkhurst",
@@ -7058,7 +8743,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1443
+          "minutes": 1443,
+          "espnId": "178482"
         },
         {
           "id": "atlutd-2019-24-miles-robinson",
@@ -7069,7 +8755,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2978
+          "minutes": 2978,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2019-11-mohammed-adams",
@@ -7080,7 +8767,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 90
+          "minutes": 90,
+          "espnId": "256153"
         },
         {
           "id": "atlutd-2019-23-romario-williams",
@@ -7091,7 +8779,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 37
+          "minutes": 37,
+          "espnId": "159298"
         }
       ],
       "notes": "Loaded 37 fixtures, 12 table rows. ATLUTD stats import (28 players). ATLUTD stats import (28 players)."
@@ -7393,47 +9082,8 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 34,
-          "wins": 8,
-          "draws": 8,
-          "losses": 18,
-          "points": 32,
-          "goalDiff": -13,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 34,
-          "wins": 14,
-          "draws": 9,
-          "losses": 11,
-          "points": 51,
-          "goalDiff": -2,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 10,
-          "draws": 11,
-          "losses": 13,
-          "points": 41,
-          "goalDiff": -6,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
           "teamId": "190",
-          "team": "New York Red Bulls",
+          "team": "Red Bull New York",
           "played": 34,
           "wins": 22,
           "draws": 5,
@@ -7444,7 +9094,33 @@
           "isAtlanta": false
         },
         {
-          "rank": 5,
+          "rank": 2,
+          "teamId": "18418",
+          "team": "Atlanta United FC",
+          "played": 34,
+          "wins": 21,
+          "draws": 6,
+          "losses": 7,
+          "points": 69,
+          "goalDiff": 26,
+          "conference": "Eastern Conference",
+          "isAtlanta": true
+        },
+        {
+          "rank": 3,
+          "teamId": "17606",
+          "team": "New York City FC",
+          "played": 34,
+          "wins": 16,
+          "draws": 8,
+          "losses": 10,
+          "points": 56,
+          "goalDiff": 14,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
           "teamId": "193",
           "team": "D.C. United",
           "played": 34,
@@ -7457,15 +9133,28 @@
           "isAtlanta": false
         },
         {
-          "rank": 6,
-          "teamId": "7318",
-          "team": "Toronto FC",
+          "rank": 5,
+          "teamId": "183",
+          "team": "Columbus Crew",
           "played": 34,
-          "wins": 10,
-          "draws": 6,
-          "losses": 18,
-          "points": 36,
-          "goalDiff": -5,
+          "wins": 14,
+          "draws": 9,
+          "losses": 11,
+          "points": 51,
+          "goalDiff": -2,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "10739",
+          "team": "Philadelphia Union",
+          "played": 34,
+          "wins": 15,
+          "draws": 5,
+          "losses": 14,
+          "points": 50,
+          "goalDiff": -1,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -7484,19 +9173,45 @@
         },
         {
           "rank": 8,
-          "teamId": "10739",
-          "team": "Philadelphia Union",
+          "teamId": "189",
+          "team": "New England Revolution",
           "played": 34,
-          "wins": 15,
-          "draws": 5,
-          "losses": 14,
-          "points": 50,
-          "goalDiff": -1,
+          "wins": 10,
+          "draws": 11,
+          "losses": 13,
+          "points": 41,
+          "goalDiff": -6,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
           "rank": 9,
+          "teamId": "7318",
+          "team": "Toronto FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 6,
+          "losses": 18,
+          "points": 36,
+          "goalDiff": -5,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "wins": 8,
+          "draws": 8,
+          "losses": 18,
+          "points": 32,
+          "goalDiff": -13,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
           "teamId": "12011",
           "team": "Orlando City SC",
           "played": 34,
@@ -7509,30 +9224,160 @@
           "isAtlanta": false
         },
         {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
+          "rank": 1,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 18,
+          "draws": 8,
+          "losses": 8,
+          "points": 62,
+          "goalDiff": 25,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 18,
+          "draws": 5,
+          "losses": 11,
+          "points": 59,
+          "goalDiff": 15,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "18966",
+          "team": "LAFC",
           "played": 34,
           "wins": 16,
-          "draws": 8,
+          "draws": 9,
+          "losses": 9,
+          "points": 57,
+          "goalDiff": 16,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 16,
+          "draws": 9,
+          "losses": 9,
+          "points": 57,
+          "goalDiff": 8,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "9723",
+          "team": "Portland Timbers",
+          "played": 34,
+          "wins": 15,
+          "draws": 9,
           "losses": 10,
-          "points": 56,
-          "goalDiff": 14,
-          "conference": "Eastern Conference",
+          "points": 54,
+          "goalDiff": 6,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 14,
+          "draws": 7,
+          "losses": 13,
+          "points": 49,
+          "goalDiff": -3,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 13,
+          "draws": 9,
+          "losses": 12,
+          "points": 48,
+          "goalDiff": 2,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 13,
+          "draws": 8,
+          "losses": 13,
+          "points": 47,
+          "goalDiff": -13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 8,
+          "losses": 16,
+          "points": 38,
+          "goalDiff": 0,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 11,
+          "draws": 3,
+          "losses": 20,
+          "points": 36,
+          "goalDiff": -22,
+          "conference": "Western Conference",
           "isAtlanta": false
         },
         {
           "rank": 11,
-          "teamId": "18418",
-          "team": "Atlanta United FC",
+          "teamId": "184",
+          "team": "Colorado Rapids",
           "played": 34,
-          "wins": 21,
-          "draws": 6,
-          "losses": 7,
-          "points": 69,
-          "goalDiff": 26,
-          "conference": "Eastern Conference",
-          "isAtlanta": true
+          "wins": 8,
+          "draws": 7,
+          "losses": 19,
+          "points": 31,
+          "goalDiff": -27,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 12,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 4,
+          "draws": 9,
+          "losses": 21,
+          "points": 21,
+          "goalDiff": -22,
+          "conference": "Western Conference",
+          "isAtlanta": false
         }
       ],
       "rosterStats": [
@@ -7545,7 +9390,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 90
+          "minutes": 90,
+          "espnId": "184960"
         },
         {
           "id": "atlutd-2018-13-andrew-carleton",
@@ -7556,7 +9402,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 161
+          "minutes": 161,
+          "espnId": "251467"
         },
         {
           "id": "atlutd-2018-22-andrew-wheeler-omiunu",
@@ -7567,7 +9414,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 16
+          "minutes": 16,
+          "espnId": "252943"
         },
         {
           "id": "atlutd-2018-14-brad-guzan",
@@ -7578,7 +9426,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2914
+          "minutes": 2914,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2018-15-brandon-v-zquez",
@@ -7589,7 +9438,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 86
+          "minutes": 86,
+          "espnId": "228620"
         },
         {
           "id": "atlutd-2018-10-chris-mccann",
@@ -7600,7 +9450,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 1800
+          "minutes": 1800,
+          "espnId": "67425"
         },
         {
           "id": "atlutd-2018-27-darlington-nagbe",
@@ -7611,7 +9462,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1970
+          "minutes": 1970,
+          "espnId": "156157"
         },
         {
           "id": "atlutd-2018-21-eric-remedi",
@@ -7622,7 +9474,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1093
+          "minutes": 1093,
+          "espnId": "207238"
         },
         {
           "id": "atlutd-2018-3-esequiel-barco",
@@ -7633,7 +9486,8 @@
           "starts": null,
           "goals": 4,
           "assists": 2,
-          "minutes": 1730
+          "minutes": 1730,
+          "espnId": "241173"
         },
         {
           "id": "atlutd-2018-6-franco-escobar",
@@ -7644,7 +9498,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 1788
+          "minutes": 1788,
+          "espnId": "199690"
         },
         {
           "id": "atlutd-2018-7-george-bello",
@@ -7655,7 +9510,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 177
+          "minutes": 177,
+          "espnId": "269948"
         },
         {
           "id": "atlutd-2018-9-greg-garza",
@@ -7666,7 +9522,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 927
+          "minutes": 927,
+          "espnId": "174770"
         },
         {
           "id": "atlutd-2018-2-h-ctor-villalba",
@@ -7677,7 +9534,8 @@
           "starts": null,
           "goals": 7,
           "assists": 6,
-          "minutes": 1787
+          "minutes": 1787,
+          "espnId": "176855"
         },
         {
           "id": "atlutd-2018-11-jeff-larentowicz",
@@ -7688,7 +9546,8 @@
           "starts": null,
           "goals": 1,
           "assists": 2,
-          "minutes": 2771
+          "minutes": 2771,
+          "espnId": "56947"
         },
         {
           "id": "atlutd-2018-17-jos-hern-ndez",
@@ -7699,7 +9558,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 17
+          "minutes": 17,
+          "espnId": "103992"
         },
         {
           "id": "atlutd-2018-0-josef-mart-nez",
@@ -7710,7 +9570,8 @@
           "starts": null,
           "goals": 31,
           "assists": 5,
-          "minutes": 2898
+          "minutes": 2898,
+          "espnId": "172688"
         },
         {
           "id": "atlutd-2018-4-julian-gressel",
@@ -7721,7 +9582,8 @@
           "starts": null,
           "goals": 4,
           "assists": 12,
-          "minutes": 2945
+          "minutes": 2945,
+          "espnId": "251800"
         },
         {
           "id": "atlutd-2018-5-kevin-kratz",
@@ -7732,7 +9594,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 500
+          "minutes": 500,
+          "espnId": "111227"
         },
         {
           "id": "atlutd-2018-18-lagos-kunga",
@@ -7743,7 +9606,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "256615"
         },
         {
           "id": "atlutd-2018-8-leandro-gonz-lez-p-rez",
@@ -7754,7 +9618,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 2775
+          "minutes": 2775,
+          "espnId": "154748"
         },
         {
           "id": "atlutd-2018-23-michael-ambrose",
@@ -7765,7 +9630,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 731
+          "minutes": 731,
+          "espnId": "220497"
         },
         {
           "id": "atlutd-2018-26-michael-parkhurst",
@@ -7776,7 +9642,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2903
+          "minutes": 2903,
+          "espnId": "178482"
         },
         {
           "id": "atlutd-2018-1-miguel-almir-n",
@@ -7787,7 +9654,8 @@
           "starts": null,
           "goals": 12,
           "assists": 11,
-          "minutes": 2760
+          "minutes": 2760,
+          "espnId": "48128"
         },
         {
           "id": "atlutd-2018-16-miles-robinson",
@@ -7798,7 +9666,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 272
+          "minutes": 272,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2018-19-mitch-hildebrandt",
@@ -7809,7 +9678,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "235060"
         },
         {
           "id": "atlutd-2018-20-paul-christensen",
@@ -7820,7 +9690,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 53
+          "minutes": 53,
+          "espnId": "271512"
         },
         {
           "id": "atlutd-2018-12-romario-williams",
@@ -7831,7 +9702,8 @@
           "starts": null,
           "goals": 1,
           "assists": 0,
-          "minutes": 211
+          "minutes": 211,
+          "espnId": "159298"
         },
         {
           "id": "atlutd-2018-24-sal-zizzo",
@@ -7842,7 +9714,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 157
+          "minutes": 157,
+          "espnId": "102110"
         }
       ],
       "notes": "Loaded 39 fixtures, 11 table rows. ATLUTD stats import (28 players). ATLUTD stats import (28 players)."
@@ -8116,71 +9989,6 @@
       "tableSnapshot": [
         {
           "rank": 1,
-          "teamId": "182",
-          "team": "Chicago Fire FC",
-          "played": 34,
-          "wins": 16,
-          "draws": 7,
-          "losses": 11,
-          "points": 55,
-          "goalDiff": 14,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 2,
-          "teamId": "183",
-          "team": "Columbus Crew",
-          "played": 34,
-          "wins": 16,
-          "draws": 6,
-          "losses": 12,
-          "points": 54,
-          "goalDiff": 4,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 3,
-          "teamId": "189",
-          "team": "New England Revolution",
-          "played": 34,
-          "wins": 13,
-          "draws": 6,
-          "losses": 15,
-          "points": 45,
-          "goalDiff": -8,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 4,
-          "teamId": "190",
-          "team": "New York Red Bulls",
-          "played": 34,
-          "wins": 14,
-          "draws": 8,
-          "losses": 12,
-          "points": 50,
-          "goalDiff": 6,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 5,
-          "teamId": "193",
-          "team": "D.C. United",
-          "played": 34,
-          "wins": 9,
-          "draws": 5,
-          "losses": 20,
-          "points": 32,
-          "goalDiff": -29,
-          "conference": "Eastern Conference",
-          "isAtlanta": false
-        },
-        {
-          "rank": 6,
           "teamId": "7318",
           "team": "Toronto FC",
           "played": 34,
@@ -8193,15 +10001,80 @@
           "isAtlanta": false
         },
         {
-          "rank": 7,
-          "teamId": "9720",
-          "team": "CF Montréal",
+          "rank": 2,
+          "teamId": "17606",
+          "team": "New York City FC",
           "played": 34,
-          "wins": 11,
+          "wins": 16,
+          "draws": 9,
+          "losses": 9,
+          "points": 57,
+          "goalDiff": 13,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "182",
+          "team": "Chicago Fire FC",
+          "played": 34,
+          "wins": 16,
+          "draws": 7,
+          "losses": 11,
+          "points": 55,
+          "goalDiff": 14,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "18418",
+          "team": "Atlanta United FC",
+          "played": 34,
+          "wins": 15,
+          "draws": 10,
+          "losses": 9,
+          "points": 55,
+          "goalDiff": 30,
+          "conference": "Eastern Conference",
+          "isAtlanta": true
+        },
+        {
+          "rank": 5,
+          "teamId": "183",
+          "team": "Columbus Crew",
+          "played": 34,
+          "wins": 16,
           "draws": 6,
-          "losses": 17,
-          "points": 39,
-          "goalDiff": -6,
+          "losses": 12,
+          "points": 54,
+          "goalDiff": 4,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "190",
+          "team": "Red Bull New York",
+          "played": 34,
+          "wins": 14,
+          "draws": 8,
+          "losses": 12,
+          "points": 50,
+          "goalDiff": 6,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "189",
+          "team": "New England Revolution",
+          "played": 34,
+          "wins": 13,
+          "draws": 6,
+          "losses": 15,
+          "points": 45,
+          "goalDiff": -8,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
@@ -8220,6 +10093,19 @@
         },
         {
           "rank": 9,
+          "teamId": "9720",
+          "team": "CF Montréal",
+          "played": 34,
+          "wins": 11,
+          "draws": 6,
+          "losses": 17,
+          "points": 39,
+          "goalDiff": -6,
+          "conference": "Eastern Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
           "teamId": "12011",
           "team": "Orlando City SC",
           "played": 34,
@@ -8232,30 +10118,160 @@
           "isAtlanta": false
         },
         {
-          "rank": 10,
-          "teamId": "17606",
-          "team": "New York City FC",
+          "rank": 11,
+          "teamId": "193",
+          "team": "D.C. United",
           "played": 34,
-          "wins": 16,
-          "draws": 9,
-          "losses": 9,
-          "points": 57,
-          "goalDiff": 13,
+          "wins": 9,
+          "draws": 5,
+          "losses": 20,
+          "points": 32,
+          "goalDiff": -29,
           "conference": "Eastern Conference",
           "isAtlanta": false
         },
         {
-          "rank": 11,
-          "teamId": "18418",
-          "team": "Atlanta United FC",
+          "rank": 1,
+          "teamId": "9723",
+          "team": "Portland Timbers",
           "played": 34,
           "wins": 15,
-          "draws": 10,
+          "draws": 8,
+          "losses": 11,
+          "points": 53,
+          "goalDiff": 10,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 2,
+          "teamId": "9726",
+          "team": "Seattle Sounders FC",
+          "played": 34,
+          "wins": 14,
+          "draws": 11,
           "losses": 9,
-          "points": 55,
-          "goalDiff": 30,
-          "conference": "Eastern Conference",
-          "isAtlanta": true
+          "points": 53,
+          "goalDiff": 13,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 3,
+          "teamId": "9727",
+          "team": "Vancouver Whitecaps",
+          "played": 34,
+          "wins": 15,
+          "draws": 7,
+          "losses": 12,
+          "points": 52,
+          "goalDiff": 1,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 4,
+          "teamId": "6077",
+          "team": "Houston Dynamo FC",
+          "played": 34,
+          "wins": 13,
+          "draws": 11,
+          "losses": 10,
+          "points": 50,
+          "goalDiff": 12,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 5,
+          "teamId": "186",
+          "team": "Sporting Kansas City",
+          "played": 34,
+          "wins": 12,
+          "draws": 13,
+          "losses": 9,
+          "points": 49,
+          "goalDiff": 11,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 6,
+          "teamId": "191",
+          "team": "San Jose Earthquakes",
+          "played": 34,
+          "wins": 13,
+          "draws": 7,
+          "losses": 14,
+          "points": 46,
+          "goalDiff": -21,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 7,
+          "teamId": "185",
+          "team": "FC Dallas",
+          "played": 34,
+          "wins": 11,
+          "draws": 13,
+          "losses": 10,
+          "points": 46,
+          "goalDiff": 0,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 8,
+          "teamId": "4771",
+          "team": "Real Salt Lake",
+          "played": 34,
+          "wins": 13,
+          "draws": 6,
+          "losses": 15,
+          "points": 45,
+          "goalDiff": -6,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 9,
+          "teamId": "17362",
+          "team": "Minnesota United FC",
+          "played": 34,
+          "wins": 10,
+          "draws": 6,
+          "losses": 18,
+          "points": 36,
+          "goalDiff": -23,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 10,
+          "teamId": "184",
+          "team": "Colorado Rapids",
+          "played": 34,
+          "wins": 9,
+          "draws": 6,
+          "losses": 19,
+          "points": 33,
+          "goalDiff": -20,
+          "conference": "Western Conference",
+          "isAtlanta": false
+        },
+        {
+          "rank": 11,
+          "teamId": "187",
+          "team": "LA Galaxy",
+          "played": 34,
+          "wins": 8,
+          "draws": 8,
+          "losses": 18,
+          "points": 32,
+          "goalDiff": -22,
+          "conference": "Western Conference",
+          "isAtlanta": false
         }
       ],
       "rosterStats": [
@@ -8268,7 +10284,8 @@
           "starts": null,
           "goals": 0,
           "assists": 1,
-          "minutes": 1620
+          "minutes": 1620,
+          "espnId": "184960"
         },
         {
           "id": "atlutd-2017-22-alexandros-tambakis",
@@ -8279,7 +10296,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 28
+          "minutes": 28,
+          "espnId": "170639"
         },
         {
           "id": "atlutd-2017-19-andrew-carleton",
@@ -8290,7 +10308,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 4
+          "minutes": 4,
+          "espnId": "251467"
         },
         {
           "id": "atlutd-2017-17-andrew-wheeler-omiunu",
@@ -8301,7 +10320,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "252943"
         },
         {
           "id": "atlutd-2017-6-anton-walkes",
@@ -8312,7 +10332,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 1528
+          "minutes": 1528,
+          "espnId": "240101"
         },
         {
           "id": "atlutd-2017-24-bobby-boswell",
@@ -8323,7 +10344,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 7
+          "minutes": 7,
+          "espnId": "127139"
         },
         {
           "id": "atlutd-2017-23-brad-guzan",
@@ -8334,7 +10356,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1260
+          "minutes": 1260,
+          "espnId": "56935"
         },
         {
           "id": "atlutd-2017-10-brandon-v-zquez",
@@ -8345,7 +10368,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 178
+          "minutes": 178,
+          "espnId": "228620"
         },
         {
           "id": "atlutd-2017-9-carlos-carmona",
@@ -8356,7 +10380,8 @@
           "starts": null,
           "goals": 2,
           "assists": 1,
-          "minutes": 2684
+          "minutes": 2684,
+          "espnId": "121401"
         },
         {
           "id": "atlutd-2017-21-chris-mccann",
@@ -8367,7 +10392,8 @@
           "starts": null,
           "goals": 0,
           "assists": 2,
-          "minutes": 958
+          "minutes": 958,
+          "espnId": "67425"
         },
         {
           "id": "atlutd-2017-7-greg-garza",
@@ -8378,7 +10404,8 @@
           "starts": null,
           "goals": 2,
           "assists": 4,
-          "minutes": 2150
+          "minutes": 2150,
+          "espnId": "174770"
         },
         {
           "id": "atlutd-2017-18-harrison-heath",
@@ -8389,7 +10416,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 1
+          "minutes": 1,
+          "espnId": "215544"
         },
         {
           "id": "atlutd-2017-1-h-ctor-villalba",
@@ -8400,7 +10428,8 @@
           "starts": null,
           "goals": 13,
           "assists": 9,
-          "minutes": 2762
+          "minutes": 2762,
+          "espnId": "176855"
         },
         {
           "id": "atlutd-2017-5-jacob-peterson",
@@ -8411,7 +10440,8 @@
           "starts": null,
           "goals": 3,
           "assists": 0,
-          "minutes": 165
+          "minutes": 165,
+          "espnId": "75572"
         },
         {
           "id": "atlutd-2017-11-jeff-larentowicz",
@@ -8422,7 +10452,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 2602
+          "minutes": 2602,
+          "espnId": "56947"
         },
         {
           "id": "atlutd-2017-0-josef-mart-nez",
@@ -8433,7 +10464,8 @@
           "starts": null,
           "goals": 19,
           "assists": 1,
-          "minutes": 1528
+          "minutes": 1528,
+          "espnId": "172688"
         },
         {
           "id": "atlutd-2017-4-julian-gressel",
@@ -8444,7 +10476,8 @@
           "starts": null,
           "goals": 5,
           "assists": 9,
-          "minutes": 2048
+          "minutes": 2048,
+          "espnId": "251800"
         },
         {
           "id": "atlutd-2017-8-kenwyne-jones",
@@ -8455,7 +10488,8 @@
           "starts": null,
           "goals": 2,
           "assists": 0,
-          "minutes": 499
+          "minutes": 499,
+          "espnId": "42600"
         },
         {
           "id": "atlutd-2017-13-kevin-kratz",
@@ -8466,7 +10500,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 590
+          "minutes": 590,
+          "espnId": "111227"
         },
         {
           "id": "atlutd-2017-25-kyle-reynish",
@@ -8477,7 +10512,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 150
+          "minutes": 150,
+          "espnId": "98119"
         },
         {
           "id": "atlutd-2017-14-leandro-gonz-lez-p-rez",
@@ -8488,7 +10524,8 @@
           "starts": null,
           "goals": 1,
           "assists": 3,
-          "minutes": 2812
+          "minutes": 2812,
+          "espnId": "154748"
         },
         {
           "id": "atlutd-2017-15-mark-bloom",
@@ -8499,7 +10536,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 163
+          "minutes": 163,
+          "espnId": "133270"
         },
         {
           "id": "atlutd-2017-20-michael-ambrose",
@@ -8510,7 +10548,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 260
+          "minutes": 260,
+          "espnId": "220497"
         },
         {
           "id": "atlutd-2017-16-michael-parkhurst",
@@ -8521,7 +10560,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 2906
+          "minutes": 2906,
+          "espnId": "178482"
         },
         {
           "id": "atlutd-2017-2-miguel-almir-n",
@@ -8532,7 +10572,8 @@
           "starts": null,
           "goals": 9,
           "assists": 8,
-          "minutes": 2394
+          "minutes": 2394,
+          "espnId": "48128"
         },
         {
           "id": "atlutd-2017-26-miles-robinson",
@@ -8543,7 +10584,8 @@
           "starts": null,
           "goals": 0,
           "assists": 0,
-          "minutes": 0
+          "minutes": 0,
+          "espnId": "249768"
         },
         {
           "id": "atlutd-2017-12-tyrone-mears",
@@ -8554,7 +10596,8 @@
           "starts": null,
           "goals": 1,
           "assists": 1,
-          "minutes": 1498
+          "minutes": 1498,
+          "espnId": "5027"
         },
         {
           "id": "atlutd-2017-3-yamil-asad",
@@ -8565,7 +10608,8 @@
           "starts": null,
           "goals": 7,
           "assists": 11,
-          "minutes": 2765
+          "minutes": 2765,
+          "espnId": "185800"
         }
       ],
       "notes": "Loaded 35 fixtures, 11 table rows. ATLUTD stats import (28 players). ATLUTD stats import (28 players)."

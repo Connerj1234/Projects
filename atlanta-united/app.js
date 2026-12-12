@@ -6,18 +6,33 @@
     return;
   }
 
-  function matchOpponent(match) {
+  function espnLink(type, id, text, description = text) {
+    if (!/^\d+$/.test(id)) {
+      const label = document.createElement("span");
+      label.textContent = text || "—";
+      return label;
+    }
     const link = document.createElement("a");
-    link.textContent = match.opponent || "-";
-    if (!/^\d+$/.test(match.eventId)) return link.innerHTML;
-    link.href = "https://www.espn.com/soccer/match/_/gameId/" + match.eventId;
-    link.className = "match-link";
+    const path = type === "match" ? "match/_/gameId/" : type + "/_/id/";
+    link.href = "https://www.espn.com/soccer/" + path + id;
+    link.textContent = text;
+    link.className = type === "match" ? "match-link" : "profile-link";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.title = "View match on ESPN (opens in a new tab)";
-    link.setAttribute("aria-label", link.textContent + ", " + formatCompactDate(match.date) + " on ESPN (opens in a new tab)");
-    return link.outerHTML;
+    link.title = "View " + type + " on ESPN (opens in a new tab)";
+    link.setAttribute("aria-label", description + " on ESPN (opens in a new tab)");
+    return link;
   }
+
+  function matchOpponent(match) {
+    return espnLink("match", match.eventId, match.opponent,
+      match.opponent + ", " + formatCompactDate(match.date)).outerHTML;
+  }
+
+  function playerLink(player) {
+    return espnLink("player", player.espnId ?? player.id, player.name);
+  }
+  window.ATLPlayerLink = playerLink;
 
   function parseResult(result) {
     if (typeof result !== "string") return null;
@@ -31,10 +46,11 @@
     };
   }
 
+  const compactDate = new Intl.DateTimeFormat(undefined, { month: "numeric", day: "numeric", year: "2-digit" });
   function formatCompactDate(dateValue) {
     const date = new Date(`${dateValue}T12:00:00`);
     if (!Number.isFinite(date.getTime())) return dateValue ?? "-";
-    return date.toLocaleDateString(undefined, { month: "numeric", day: "numeric", year: "2-digit" });
+    return compactDate.format(date);
   }
 
   function computeRecordRows(matches) {
@@ -191,8 +207,7 @@
   const countdown = document.getElementById("countdown");
   const resultsBody = document.getElementById("resultsBody");
   const resultsToggle = document.getElementById("resultsToggle");
-  const eastStandingsBody = document.getElementById("eastStandingsBody");
-  const westStandingsBody = document.getElementById("westStandingsBody");
+  const standingsBody = document.getElementById("standingsBody");
   const sidebarLastUpdated = document.getElementById("sidebarLastUpdated");
   const formTrendCard = document.getElementById("formTrendCard");
   const nextThreeCard = document.getElementById("nextThreeCard");
@@ -211,17 +226,25 @@
   const historySeasonPulse = document.getElementById("historySeasonPulse");
   const historyScheduleBody = document.getElementById("historyScheduleBody");
   const historyScheduleToggle = document.getElementById("historyScheduleToggle");
-  const historyTableBody = document.getElementById("historyTableBody");
   const historyRosterMeta = document.getElementById("historyRosterMeta");
   const historyRosterBody = document.getElementById("historyRosterBody");
   const historyRosterTable = document.getElementById("historyRosterTable");
   const historyRosterToggle = document.getElementById("historyRosterToggle");
   let homeRosterSort = { key: "goals", dir: "desc", type: "numeric" };
   let historyRosterSort = { key: "goals", dir: "desc", type: "numeric" };
+  const expandable = [
+    [resultsToggle, resultsBody], [rosterToggle, rosterBody],
+    [historyScheduleToggle, historyScheduleBody], [historyRosterToggle, historyRosterBody],
+  ];
+  for (const [toggle, body] of expandable) {
+    if (!toggle || !body) continue;
+    toggle.setAttribute("aria-controls", body.id);
+    toggle.setAttribute("aria-expanded", "false");
+  }
   let homeResultsExpanded = false;
   let homeRosterExpanded = false;
 
-  const HOME_RESULTS_PREVIEW_LIMIT = 10;
+  const HOME_RESULTS_PREVIEW_LIMIT = Math.max(data.standings?.east?.length || 0, data.standings?.west?.length || 0) || 15;
   const HOME_ROSTER_PREVIEW_LIMIT = 10;
 
   function ordinal(n) {
@@ -233,7 +256,7 @@
   const preseason = Boolean(seasonLabel && !data.results?.length);
   if (seasonLabel) seasonLabel.textContent = data.season.replace(/\s*\(Upcoming\)$/i, "");
   if (preseason) {
-    for (const node of [resultsBody, eastStandingsBody, formTrendCard, playoffCard]) {
+    for (const node of [resultsBody, standingsBody, formTrendCard, playoffCard]) {
       node.closest(node.matches("tbody") ? "section" : "article").hidden = true;
     }
     const upcoming = data.quickSnapshot?.nextThree ?? [];
@@ -256,7 +279,7 @@
       const result = parseResult(finale?.result);
       if (result) {
         lastFive.previousElementSibling.textContent = "Final match";
-        lastFive.textContent = `${result.score} ${result.outcome.toLowerCase()} ${finale.venue === "Home" ? "vs" : "at"} ${finale.opponent}`;
+        lastFive.innerHTML = `${result.score} ${result.outcome.toLowerCase()} ${finale.venue === "Home" ? "vs" : "at"} ${matchOpponent(finale)}`;
       } else {
         lastFive.parentElement.hidden = true;
       }
@@ -334,6 +357,13 @@
     `;
   }
 
+  function upcomingClub(name) {
+    const row = data.standings?.east?.find(team => team.team === name)
+      ?? data.standings?.west?.find(team => team.team === name)
+      ?? data.historicalSeasons?.[0]?.tableSnapshot?.find(team => team.team === name);
+    return espnLink("club", row?.espnId ?? row?.teamId, name).outerHTML;
+  }
+
   if (nextMatch) {
     const next = data.nextMatch;
     const nextDate = new Date(next?.dateISO ?? "");
@@ -347,7 +377,7 @@
       if (countdown) countdown.innerHTML = "";
     } else {
       nextMatch.innerHTML = `
-        <div class="next-opponent">${next.venue === "Away" ? "at" : "vs"} ${next.opponent}</div>
+        <div class="next-opponent">${next.venue === "Away" ? "at" : "vs"} ${upcomingClub(next.opponent)}</div>
         <div class="next-meta">${next.competition} · ${next.stadium ?? next.venue}</div>
         <div class="next-meta">${nextDate.toLocaleString(undefined, {
           weekday: "short",
@@ -381,8 +411,15 @@
             if (counters[i].textContent !== String(value)) counters[i].textContent = value;
           });
         }
-        const timer = setInterval(updateCountdown, 1000);
-        updateCountdown();
+        let timer;
+        function syncCountdown() {
+          clearInterval(timer);
+          if (document.hidden) return;
+          timer = setInterval(updateCountdown, 1000);
+          updateCountdown();
+        }
+        document.addEventListener("visibilitychange", syncCountdown);
+        syncCountdown();
       }
     }
   }
@@ -417,6 +454,7 @@
           resultsToggle.style.display = "none";
         } else {
           resultsToggle.style.display = "inline-block";
+          resultsToggle.setAttribute("aria-expanded", String(homeResultsExpanded));
           resultsToggle.textContent = homeResultsExpanded ? "Show less" : `Show all (${allResults.length})`;
         }
       }
@@ -515,7 +553,7 @@
         (row) => `
         <tr class="${row.isAtlanta ? "atlanta-row" : ""}">
           <td>${valueOrDash(row.rank)}</td>
-          <td>${valueOrDash(row.team)}</td>
+          <td>${espnLink("club", row.espnId ?? row.teamId, row.team).outerHTML}</td>
           <td>${valueOrDash(row.played)}</td>
           <td>${valueOrDash(row.wins)}</td>
           <td>${valueOrDash(row.draws)}</td>
@@ -528,13 +566,25 @@
       .join("");
   }
 
-  if (eastStandingsBody && !preseason) {
-    eastStandingsBody.innerHTML = renderStandingsRows(data.standings?.east);
+  const conferenceButtons = document.querySelectorAll(".conference-switch button");
+  let conference = "east";
+  let tables = data.standings;
+  function renderConference() {
+    for (const button of conferenceButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.side === conference));
+    }
+    standingsBody.closest("table").setAttribute("aria-label", conference === "east" ? "Eastern Conference" : "Western Conference");
+    standingsBody.innerHTML = renderStandingsRows(tables?.[conference]);
   }
 
-  if (westStandingsBody && !preseason) {
-    westStandingsBody.innerHTML = renderStandingsRows(data.standings?.west);
+  for (const button of conferenceButtons) {
+    button.addEventListener("click", () => {
+      if (button.dataset.side === conference) return;
+      conference = button.dataset.side;
+      renderConference();
+    });
   }
+  if (resultsBody && !preseason) renderConference();
 
   const credit = document.querySelector(".feed-credit");
   if (credit) credit.hidden = data.standings?.source !== "ASA" && !data.results?.some(m => m.source === "ASA");
@@ -617,7 +667,7 @@
         .map((m) => {
           const dt = new Date(m.dateISO);
           const when = Number.isFinite(dt.getTime()) ? dt.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "TBD";
-          return `<div><b>${m.venue === "Home" ? "vs" : "at"} ${m.opponent}</b> <span class="quick-muted">${when}</span></div>`;
+          return `<div><b>${m.venue === "Home" ? "vs" : "at"} ${upcomingClub(m.opponent)}</b> <span class="quick-muted">${when}</span></div>`;
         })
         .join("");
     }
@@ -852,8 +902,8 @@
         return `
           <article class="otd-event">
             <div class="otd-year">${String(event.seasonLabel ?? event.season).replace(/\s+MLS (Regular|Sprint) Season.*$/i, "")}</div>
-            <div class="otd-title">${parsed.score} ${opponentPrefix} ${event.opponent}</div>
-            <div class="otd-meta">${parsed.outcome} · ${event.venue}${event.competition ? ` · ${event.competition}` : ""}</div>
+            <div class="otd-title">${parsed.score} ${opponentPrefix} ${matchOpponent(event)}</div>
+            <div class="otd-meta">${parsed.outcome} · ${event.venue} · MLS</div>
           </article>
         `;
       })
@@ -878,7 +928,7 @@
         (p) => `
         <tr>
           <td>${valueOrDash(p.number)}</td>
-          <td>${valueOrDash(p.name)}</td>
+          <td>${playerLink(p).outerHTML}</td>
           <td>${valueOrDash(p.position)}</td>
           <td>${valueOrDash(p.appearances)}</td>
           <td>${valueOrDash(p.goals)}</td>
@@ -913,6 +963,7 @@
           rosterToggle.style.display = "none";
         } else {
           rosterToggle.style.display = "inline-block";
+          rosterToggle.setAttribute("aria-expanded", String(homeRosterExpanded));
           rosterToggle.textContent = homeRosterExpanded ? "Show less" : `Show all (${players.length})`;
         }
       }
@@ -953,8 +1004,7 @@
       .join("");
   }
 
-  if (historySeasonSelect && historySeasonPulse && historyScheduleBody && historyTableBody) {
-    const SCHEDULE_PREVIEW_LIMIT = 15;
+  if (historySeasonSelect && historySeasonPulse && historyScheduleBody && standingsBody) {
     const ROSTER_PREVIEW_LIMIT = 10;
     let scheduleExpanded = false;
     let rosterExpanded = false;
@@ -964,7 +1014,7 @@
     if (!historicalSeasons.length) {
       historySeasonPulse.textContent = "No archived seasons available.";
       historySeasonSelect.closest("label").hidden = true;
-      for (const body of [historyScheduleBody, historyTableBody, historyRosterBody]) {
+      for (const body of [historyScheduleBody, standingsBody, historyRosterBody]) {
         body.closest("section").hidden = true;
       }
     }
@@ -992,7 +1042,8 @@
 
     function renderScheduleRows(selected) {
       const schedule = (selected.fullSchedule ?? []).slice().reverse();
-      const visible = scheduleExpanded ? schedule : schedule.slice(0, SCHEDULE_PREVIEW_LIMIT);
+      const previewLimit = Math.max(tables.east.length, tables.west.length) || 15;
+      const visible = scheduleExpanded ? schedule : schedule.slice(0, previewLimit);
 
       if (schedule.length === 0) {
         historyScheduleBody.innerHTML = `<tr><td colspan="4" class="standings-empty">No results available for this season.</td></tr>`;
@@ -1023,10 +1074,11 @@
         .join("");
 
       if (historyScheduleToggle) {
-        if (schedule.length <= SCHEDULE_PREVIEW_LIMIT) {
+        if (schedule.length <= previewLimit) {
           historyScheduleToggle.style.display = "none";
         } else {
           historyScheduleToggle.style.display = "inline-block";
+          historyScheduleToggle.setAttribute("aria-expanded", String(scheduleExpanded));
           historyScheduleToggle.textContent = scheduleExpanded ? "Show less" : `Show all (${schedule.length})`;
         }
       }
@@ -1043,7 +1095,7 @@
       const roster = Array.isArray(selected.rosterStats) ? selected.rosterStats : [];
       const goals = Math.max(0, ...roster.map(player => Number(player.goals) || 0));
       const leaders = goals ? roster.filter(player => Number(player.goals) === goals) : [];
-      const topScorerText = leaders.map(player => player.name).join(" · ") || "—";
+      const topScorerText = leaders.map(player => playerLink(player).outerHTML).join(" · ") || "—";
       const attendanceValue = selected.seasonLongStats?.avgAttendance;
       const attendanceText =
         Number.isFinite(Number(attendanceValue)) && Number(attendanceValue) > 0
@@ -1076,11 +1128,13 @@
         <dl class="season-numbers">${metrics(summary)}</dl>
         <dl class="season-details">${metrics(details)}</dl>`;
 
+      const rows = selected.tableSnapshot ?? [];
+      tables = {
+        east: rows.filter(row => /east/i.test(row.conference)),
+        west: rows.filter(row => /west/i.test(row.conference)),
+      };
+      renderConference();
       renderScheduleRows(selected);
-
-      const table = (selected.tableSnapshot ?? []).slice().sort((a, b) =>
-        b.points - a.points || b.wins - a.wins || b.goalDiff - a.goalDiff);
-      historyTableBody.innerHTML = renderStandingsRows(table.map((row, i) => ({ ...row, rank: i + 1 })));
     }
 
     function selectSeason(key) {
@@ -1124,6 +1178,7 @@
             historyRosterToggle.style.display = "none";
           } else {
             historyRosterToggle.style.display = "inline-block";
+            historyRosterToggle.setAttribute("aria-expanded", String(rosterExpanded));
             historyRosterToggle.textContent = rosterExpanded ? "Show less" : `Show all (${roster.length})`;
           }
         }

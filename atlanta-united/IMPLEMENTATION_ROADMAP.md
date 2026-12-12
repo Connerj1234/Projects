@@ -168,7 +168,9 @@ Read the private home server runbook at `~/Documents/Codex/HOME-SERVER.md` befor
   - this means current-season fixtures/standings/roster snapshots are continuously persisted and do not need a single big end-of-season re-pull
   - roster stats ingest includes multi-source fallback and quality gates so null/zero-only snapshots do not overwrite meaningful cached data
 
-### Feed recovery and ESPN match links
+### Feed recovery and ESPN links
+- Both conference tables are saved together in `tableSnapshot`. Keep ESPN’s conference ranks where complete. The 2017–26 archive uses [ESPN season standings](https://site.api.espn.com/apis/v2/sports/soccer/usa.1/standings?season=2026), roster IDs and match sheets. Player `espnId` is separate from the provider’s row ID. The public files only include the fields the site uses.
+- Bebas Neue and Source Sans 3 are served locally from `fonts/` with their OFL licenses. The WOFF2 subsets come from `@fontsource/bebas-neue` 5.3.1 and `@fontsource-variable/source-sans-3` 5.3.2.
 - Daily updates check ESPN team schedules first. Missing results trigger a short scoreboard lookup and, if needed, a regular-season lookup from [American Soccer Analysis](https://app.americansocceranalysis.com/api/v1/__docs__/) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). ASA standings are estimates derived from final scores. Check conference membership in `scripts/feeds.mjs` after expansion or realignment.
 - Official MLS player data backs up the ESPN roster. Only ESPN supplies starting XIs. Incomplete sheets retry on later runs. Match links use ESPN event IDs from schedules or saved MLS sheets matched by date, opponent and venue. Unmatched results remain plain text.
 - Requests time out after 10 seconds. A 403, 429 or three consecutive server/network errors pause that provider for the run. The cron wrapper logs failures and degraded runs to syslog under `atlanta-united`. Set `ATLANTA_ALERT_EMAIL` in the server environment for optional sendmail alerts.

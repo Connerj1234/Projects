@@ -7,12 +7,8 @@
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -76,11 +72,16 @@
                 <tbody id="historyScheduleBody"></tbody>
               </table>
             </div>
-            <p class="history-note">Atlanta’s score is listed first. MLS matches only.</p>
           </section>
 
           <section class="card archive-table" id="standings">
-            <div class="card-head"><h3>East Standings</h3></div>
+            <div class="card-head">
+              <h3>Standings</h3>
+              <div class="conference-switch" role="group" aria-label="Conference">
+                <button type="button" data-side="east" aria-pressed="true" aria-controls="standingsBody">East</button>
+                <button type="button" data-side="west" aria-pressed="false" aria-controls="standingsBody">West</button>
+              </div>
+            </div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -95,7 +96,7 @@
                     <th>Pts</th>
                   </tr>
                 </thead>
-                <tbody id="historyTableBody"></tbody>
+                <tbody id="standingsBody"></tbody>
               </table>
             </div>
           </section>
@@ -107,11 +108,11 @@
                 <option value="all">All competitions</option>
                 <option value="mls">MLS only</option>
               </select>
-            </div>
-            <div class="xi-tools" hidden>
-              <select class="formation-select" aria-label="Lineup match" id="xiMatch"></select>
-              <button type="button" class="history-toggle-btn" id="xiFirst">First match</button>
-              <button type="button" class="history-toggle-btn" id="xiLast">Last match</button>
+              <div class="xi-tools" hidden>
+                <select class="formation-select" aria-label="Lineup match" id="xiMatch"></select>
+                <button type="button" class="history-toggle-btn" id="xiFirst">First match</button>
+                <button type="button" class="history-toggle-btn" id="xiLast">Last match</button>
+              </div>
             </div>
             <div id="xiSheet" aria-live="polite"></div>
           </section>
