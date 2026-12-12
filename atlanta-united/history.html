@@ -41,77 +41,68 @@
 
       <div class="content">
         <header class="hero">
-          <div class="hero-topline">Club History</div>
-          <h2>Season Archive</h2>
-          <nav class="archive-links" aria-label="Archive sections">
-            <a href="#matches">Results</a>
-            <a href="#standings">Standings</a>
-            <a href="#players">Players</a>
-            <a href="#lineups">Lineups</a>
-            <a href="#timeline">Timeline</a>
-          </nav>
+          <div class="archive-heading">
+            <h2>Club History</h2>
+            <label class="season-picker">Season
+              <select id="historySeasonSelect" class="formation-select"></select>
+            </label>
+          </div>
         </header>
 
-        <main class="page-grid">
-          <section class="card full">
-            <div class="card-head">
-              <h3>Season Overview</h3>
-              <select id="historySeasonSelect" aria-label="Season" class="formation-select"></select>
-            </div>
-            <div id="historySeasonPulse" class="history-pulse-grid"></div>
-            <div id="historySeasonMeta" class="standings-updated"></div>
-            <div class="history-split-grid">
-              <div class="history-panel">
-                <div class="history-panel-head">
-                  <h3 id="matches">Match Results</h3>
-                  <button id="historyScheduleToggle" class="history-toggle-btn" type="button">Show full schedule</button>
-                </div>
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Date</th>
-                        <th>Opponent</th>
-                        <th>Venue</th>
-                        <th>Result</th>
-                      </tr>
-                    </thead>
-                    <tbody id="historyScheduleBody"></tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="history-panel">
-                <h3 id="standings">East Standings</h3>
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Team</th>
-                        <th>P</th>
-                        <th>W</th>
-                        <th>D</th>
-                        <th>L</th>
-                        <th>GD</th>
-                        <th>Pts</th>
-                      </tr>
-                    </thead>
-                    <tbody id="historyTableBody"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-            <p class="history-note">Scores show Atlanta first. Domestic and international cups are excluded.</p>
+        <main class="page-grid archive">
+          <section class="card full season-summary" aria-label="Season overview">
+            <div id="historySeasonPulse" aria-live="polite"></div>
           </section>
 
-          <section class="card full">
+          <section class="card archive-table" id="matches">
             <div class="card-head">
-              <h3 id="players">Player Stats</h3>
-              <select id="historyRosterSeasonSelect" aria-label="Season for player stats and results" class="formation-select"></select>
+              <h3>Match Results</h3>
+              <button id="historyScheduleToggle" class="history-toggle-btn" type="button">Show all</button>
             </div>
-            <div class="history-panel-head">
-              <div id="historyRosterMeta" class="standings-updated"></div>
-              <button id="historyRosterToggle" class="history-toggle-btn" type="button">Show full roster</button>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Opponent</th>
+                    <th>Venue</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody id="historyScheduleBody"></tbody>
+              </table>
+            </div>
+            <p class="history-note">Atlanta’s score is listed first. MLS matches only.</p>
+          </section>
+
+          <section class="card archive-table" id="standings">
+            <div class="card-head"><h3>East Standings</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Team</th>
+                    <th>P</th>
+                    <th>W</th>
+                    <th>D</th>
+                    <th>L</th>
+                    <th>GD</th>
+                    <th>Pts</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card full" id="players">
+            <div class="card-head">
+              <div>
+                <h3>Player Stats</h3>
+                <div id="historyRosterMeta" class="card-kicker"></div>
+              </div>
+              <button id="historyRosterToggle" class="history-toggle-btn" type="button">Show all</button>
             </div>
             <div class="table-wrap">
               <table id="historyRosterTable">
@@ -131,9 +122,9 @@
             </div>
           </section>
 
-          <section class="card full">
+          <section class="card full" id="lineups">
             <div class="card-head">
-              <h3 id="lineups">Notable Starting XIs</h3>
+              <h3>Notable Starting XIs</h3>
             </div>
             <div class="formation-toolbar">
               <label class="formation-label" for="formationSelect">Lineup</label>

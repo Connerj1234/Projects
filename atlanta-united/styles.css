@@ -355,21 +355,12 @@ h3 {
   display: none !important;
 }
 
-.archive-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.2rem;
-  margin-top: 0.4rem;
-}
-
-.archive-links a,
 .archive-link {
   color: var(--gold);
   font-weight: 600;
   text-decoration: none;
 }
 
-.archive-links a:hover,
 .archive-link:hover {
   text-decoration: underline;
 }
@@ -744,72 +735,118 @@ th[data-sort-key][data-sort-dir="desc"]::after {
   color: var(--gold);
 }
 
-.history-pulse-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
+.archive-heading,
+.season-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
-.history-pulse-item {
-  border: 1px solid var(--line);
-  background: var(--panel-soft);
-  border-radius: 12px;
-  padding: 0.45rem;
+.archive-heading {
+  justify-content: space-between;
 }
 
-.history-pulse-label {
+.season-picker {
+  font-size: 0.95rem;
   color: var(--muted);
-  font-size: 0.78rem;
 }
 
-.history-pulse-item:nth-child(5) .history-pulse-value {
-  font-size: 1rem;
-}
-
-.history-pulse-value {
-  font-size: 1.15rem;
+.season-picker select {
+  min-width: 6rem;
   font-weight: 700;
 }
 
-.history-split-grid {
-  margin-top: 0.6rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-}
-
-.history-panel {
+.archive .card {
   min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel-soft);
-  padding: 0.7rem;
+  background: rgba(17, 18, 23, 0.84);
+  box-shadow: none;
 }
 
-.history-panel h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.45rem;
+.archive .season-summary {
+  padding: 1.25rem 1.5rem;
+}
+
+.season-numbers,
+.season-details {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 1.15fr 1.15fr 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+}
+
+.season-summary dt {
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+.season-summary dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.season-numbers dd {
+  font: 400 2rem/1.1 "Bebas Neue", sans-serif;
+}
+
+.season-numbers > :first-child dd {
+  color: var(--gold);
+}
+
+.season-details > :last-child {
+  grid-column: span 2;
+}
+
+.season-details {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+}
+
+.archive-table {
+  grid-column: span 6;
+  align-self: start;
+}
+
+.archive-table .card-head {
+  min-height: 2.3rem;
+}
+
+.archive-table h3 {
+  font-size: 1.6rem;
+}
+
+.archive-table table {
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-table :is(th, td) {
+  padding: 0.55rem 0.35rem;
+  height: 2.65rem;
+}
+
+#matches :is(th, td):last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#matches td:first-child {
+  color: var(--muted);
+}
+
+#standings :is(th, td):nth-child(n+3) {
+  text-align: right;
+}
+
+#standings td:last-child {
+  font-weight: 700;
 }
 
 .history-note {
   margin: 0.75rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
-  white-space: nowrap;
-  overflow-x: auto;
-}
-
-.history-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  margin-bottom: 0.45rem;
-}
-
-.history-panel-head h3 {
-  margin-bottom: 0;
+  font-size: 0.85rem;
 }
 
 .history-toggle-btn {
@@ -996,12 +1033,18 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 }
 
 @media (min-width: 1001px) and (max-width: 1199px) {
-  .history-split-grid, .standings-grid {
+  .standings-grid {
     grid-template-columns: 1fr;
   }
 
   .meta-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1199px) {
+  .archive-table {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1020,7 +1063,11 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .history-pulse-grid {
+
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .season-numbers, .season-details {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -1050,9 +1097,6 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     grid-template-columns: 1fr;
   }
 
-  .history-split-grid {
-    grid-template-columns: 1fr;
-  }
 
   .quick-cards-grid {
     grid-template-columns: 1fr;
@@ -1131,13 +1175,49 @@ th[data-sort-key][data-sort-dir="desc"]::after {
     font-size: 2rem;
   }
 
-  .archive-links {
-    font-size: 0.9rem;
-    gap: 0.4rem 0.75rem;
+  .archive .season-summary,
+  .archive-table {
+    padding: 0.85rem;
   }
 
-  .history-panel {
-    padding: 0.5rem;
+  .season-picker {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .season-picker select {
+    font-size: 1rem;
+    min-width: 5rem;
+  }
+
+  .season-numbers, .season-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .season-numbers {
+    grid-template-columns: 1.1fr 1fr 1fr;
+  }
+
+  .season-numbers dd {
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
+  }
+
+  .season-details > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .season-summary dt {
+    font-size: clamp(0.67rem, 3.2vw, 0.8rem);
+  }
+
+  .archive-table :is(th, td) {
+    padding: 0.5rem 0.18rem;
+    font-size: 0.84rem;
+  }
+
+  .archive-table h3 {
+    font-size: 1.25rem;
   }
 
   th, td {
@@ -1231,14 +1311,6 @@ th[data-sort-key][data-sort-dir="desc"]::after {
 
   #rosterTable.preseason-roster {
     min-width: 0;
-  }
-
-  .history-pulse-item:nth-child(5) {
-    order: 1;
-  }
-
-  .history-pulse-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .formation-pitch {

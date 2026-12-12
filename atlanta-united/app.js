@@ -195,11 +195,9 @@
   const timeline = document.getElementById("timeline");
   const historySeasonSelect = document.getElementById("historySeasonSelect");
   const historySeasonPulse = document.getElementById("historySeasonPulse");
-  const historySeasonMeta = document.getElementById("historySeasonMeta");
   const historyScheduleBody = document.getElementById("historyScheduleBody");
   const historyScheduleToggle = document.getElementById("historyScheduleToggle");
   const historyTableBody = document.getElementById("historyTableBody");
-  const historyRosterSeasonSelect = document.getElementById("historyRosterSeasonSelect");
   const historyRosterMeta = document.getElementById("historyRosterMeta");
   const historyRosterBody = document.getElementById("historyRosterBody");
   const historyRosterTable = document.getElementById("historyRosterTable");
@@ -930,7 +928,8 @@
   }
 
   if (timeline) {
-    timeline.innerHTML = data.timeline
+    timeline.closest("section").hidden = !data.timeline?.length;
+    timeline.innerHTML = (data.timeline ?? [])
       .map(
         (item) => `
         <div class="timeline-item">
@@ -947,12 +946,14 @@
     let scheduleExpanded = false;
     let rosterExpanded = false;
     let activeHistoricalSeason = null;
-    let activeRosterSeasonValue = null;
 
     const historicalSeasons = data.historicalSeasons ?? [];
     if (!historicalSeasons.length) {
-      historySeasonMeta.textContent = "No archived seasons available.";
-      return;
+      historySeasonPulse.textContent = "No archived seasons available.";
+      historySeasonSelect.closest("label").hidden = true;
+      for (const body of [historyScheduleBody, historyTableBody, historyRosterBody]) {
+        body.closest("section").hidden = true;
+      }
     }
     const historicalSeasonKey = (season) => String(season?.seasonId ?? season?.season ?? "");
     const historicalSeasonOptionLabel = (season) =>
@@ -966,7 +967,7 @@
           const key = th.getAttribute("data-sort-key");
           const type = th.getAttribute("data-sort-type") || "text";
           historyRosterSort = { key, type, dir: getSortDirection(key, historyRosterSort, type) };
-          renderRosterSeason(activeRosterSeasonValue ?? historyRosterSeasonSelect?.value ?? historicalSeasons[0]?.season);
+          renderRosterSeason(historySeasonSelect.value);
         });
       });
       updateSortHeaderIndicators(historyRosterTable, historyRosterSort);
@@ -1037,33 +1038,29 @@
       const recordText =
         pulse.wins == null || pulse.draws == null || pulse.losses == null ? "-" : `${pulse.wins}-${pulse.draws}-${pulse.losses}`;
 
-      const pulseEntries = [
+      const stats = selected.seasonLongStats ?? {};
+      const goalDiff = stats.goalsFor != null && stats.goalsAgainst != null
+        ? stats.goalsFor - stats.goalsAgainst : null;
+      const summary = [
         ["Record (W-D-L)", recordText],
-        ["Points", valueOrDash(pulse.points)],
-        ["Finish", valueOrDash(pulse.finish)],
-        ["Playoffs", valueOrDash(pulse.playoffs)],
-        [leaders.length > 1 ? `Top scorers · ${goals} each` : `Top scorer · ${goals}`, topScorerText],
-        ["Goals for", valueOrDash(selected.seasonLongStats?.goalsFor)],
-        ["Goals against", valueOrDash(selected.seasonLongStats?.goalsAgainst)],
-        ["Home", valueOrDash(selected.seasonLongStats?.homeRecord)],
-        ["Away", valueOrDash(selected.seasonLongStats?.awayRecord)],
-        ["Avg Attendance", attendanceText],
+        ["Points", pulse.points],
+        ["Finish", pulse.finish],
+        ["Goals for", stats.goalsFor],
+        ["Goals against", stats.goalsAgainst],
+        ["Goal diff.", goalDiff > 0 ? `+${goalDiff}` : goalDiff],
       ];
-
-      historySeasonPulse.innerHTML = pulseEntries
-        .map(
-          ([label, value]) => `
-          <div class="history-pulse-item">
-            <div class="history-pulse-label">${label}</div>
-            <div class="history-pulse-value">${value}</div>
-          </div>
-        `,
-        )
-        .join("");
-
-      if (historySeasonMeta) {
-        historySeasonMeta.textContent = `${selected.fullSchedule?.length ?? 0} matches · Latest first`;
-      }
+      const details = [
+        ["Home", stats.homeRecord],
+        ["Away", stats.awayRecord],
+        ["Avg. attendance", attendanceText],
+        ["Playoffs", pulse.playoffs],
+        [leaders.length > 1 ? `Top scorers · ${goals} each` : goals ? `Top scorer · ${goals}` : "Top scorer", topScorerText],
+      ];
+      const metrics = entries => entries.map(([label, value]) =>
+        `<div><dt>${label}</dt><dd>${valueOrDash(value)}</dd></div>`).join("");
+      historySeasonPulse.innerHTML = `
+        <dl class="season-numbers">${metrics(summary)}</dl>
+        <dl class="season-details">${metrics(details)}</dl>`;
 
       renderScheduleRows(selected);
 
@@ -1074,7 +1071,7 @@
 
     function selectSeason(key) {
       scheduleExpanded = rosterExpanded = false;
-      historySeasonSelect.value = historyRosterSeasonSelect.value = key;
+      historySeasonSelect.value = key;
       renderHistoricalSeason(key);
       renderRosterSeason(key);
     }
@@ -1088,7 +1085,6 @@
 
     function renderRosterSeason(seasonValue) {
       if (!historyRosterBody) return;
-      activeRosterSeasonValue = seasonValue;
       const selected =
         historicalSeasons.find((season) => historicalSeasonKey(season) === String(seasonValue)) ?? historicalSeasons[0];
       if (!selected) return;
@@ -1121,23 +1117,24 @@
       updateSortHeaderIndicators(historyRosterTable, historyRosterSort);
     }
 
-    historyRosterSeasonSelect.innerHTML = historySeasonSelect.innerHTML;
-    for (const select of [historySeasonSelect, historyRosterSeasonSelect]) {
-      select.addEventListener("change", () => selectSeason(select.value));
-    }
+    historySeasonSelect.addEventListener("change", () => selectSeason(historySeasonSelect.value));
 
     if (historyRosterToggle) {
       historyRosterToggle.addEventListener("click", () => {
         rosterExpanded = !rosterExpanded;
-        renderRosterSeason(activeRosterSeasonValue ?? historicalSeasonKey(historicalSeasons[0]));
+        renderRosterSeason(historySeasonSelect.value);
       });
     }
 
-    selectSeason(historicalSeasonKey(historicalSeasons[0]));
+    if (historicalSeasons.length) selectSeason(historicalSeasonKey(historicalSeasons[0]));
   }
 
   if (formationSelect && formationPitch) {
     const { formationTemplates: templates, notableLineups } = data;
+    if (!templates?.length || !notableLineups?.length) {
+      formationPitch.closest("section").hidden = true;
+      return;
+    }
 
     formationSelect.innerHTML = notableLineups
       .map((lineup) => `<option value="${lineup.id}">${lineup.label}</option>`)
