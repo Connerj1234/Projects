@@ -106,6 +106,11 @@ class ArchiveNavigationTests(unittest.TestCase):
             self.assertIn("Oct 12, 2026", updated)
             write_dashboard(output, {"date": "2026-10-19"}, {})
             self.assertEqual(old.read_text(), updated)
+            for name in (old.name, "index.html", "archive.html", "2026-10-19.html"):
+                page = (output / name).read_text()
+                self.assertEqual(page.count('class="theme-toggle"'), 1)
+                self.assertEqual(page.count('<style data-brief-theme>'), 1)
+                self.assertIn("prefers-color-scheme: dark", page)
 
     def test_source_links_use_consistent_details_label(self):
         from morning_brief.prioritization import build_briefing

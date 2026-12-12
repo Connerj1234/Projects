@@ -44,6 +44,62 @@ def write_dashboard(
     return dated_path
 
 
+THEME_BUTTON = """<button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+<path class="moon" d="M20.7 13.4A9 9 0 0 1 10.6 3.3a9 9 0 1 0 10.1 10.1Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button>"""
+
+THEME_HEAD = """<style data-brief-theme>
+:root[data-theme=dark]{color-scheme:dark;--paper:#101012;--card:#222225;--ink:#f5f5f6;--muted:#b3b3bb;--line:#3b3b40;--green:#94debf;--red:#ff948c;--shadow:0 12px 32px #0002}
+[data-theme=dark] .signal{background:#183c32}
+[data-theme=dark] .editorial,[data-theme=dark] .calendar-day.available{background:#203830;border-color:var(--line)}
+[data-theme=dark] .calendar-day.available:hover,[data-theme=dark] .filter.active{background:var(--green);color:var(--paper)}
+[data-theme=dark] .badge:not(.new),[data-theme=dark] .range-track{background:var(--line)}
+[data-theme=dark] .save.saved{color:#ffca66}
+.theme-toggle{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--green);cursor:pointer}
+.theme-toggle:hover{border-color:var(--green)}
+.theme-toggle[hidden],.theme-toggle[aria-pressed=true] .moon,.theme-toggle[aria-pressed=false] .sun{display:none}
+.hero.compact .theme-toggle{float:right}
+@media(max-width:650px){
+.hero:not(.compact) .hero-meta{max-width:180px;gap:6px}
+.hero:not(.compact) .latest-brief{flex-basis:100%;text-align:right}
+.theme-toggle{width:38px;height:38px}
+}
+</style>
+<script>
+(() => {
+  const key = 'daily-brief-theme';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let choice, button;
+  function apply() {
+    const dark = choice ? choice === 'dark' : system.matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (button) button.setAttribute('aria-pressed', String(dark));
+  }
+  function read() {
+    try { choice = localStorage.getItem(key); } catch {}
+    apply();
+  }
+  read();
+  system.addEventListener('change', apply);
+  window.addEventListener('pageshow', read);
+  window.addEventListener('storage', read);
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.querySelector('.theme-toggle');
+    if (!button) return;
+    apply();
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply();
+      try { localStorage.setItem(key, choice); } catch {}
+    });
+  });
+})();
+</script>"""
+
+
 def dashboard_header(date: str, latest_date: str) -> str:
     latest_link = '<a class="latest-brief" href="index.html">← Latest brief</a>' if date != latest_date else ''
     try:
@@ -55,7 +111,7 @@ def dashboard_header(date: str, latest_date: str) -> str:
     return f'''<header class="hero">
         <div><h1>Good morning.</h1><time class="brief-date" datetime="{escape(date)}">{escape(label)}</time></div>
         <div class="hero-meta">{latest_link}
-          <a class="archive-button" href="archive.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 11h18"/></svg>Past briefs</a>
+          <a class="archive-button" href="archive.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 11h18"/></svg>Past briefs</a>{THEME_BUTTON}
         </div>
       </header>'''
 
@@ -86,6 +142,10 @@ def refresh_archive_navigation(output_dir: Path, latest_date: str) -> int:
             revised = re.sub(r'<style data-brief-navigation>.*?</style>', lambda match: navigation_style, revised, count=1, flags=re.DOTALL)
         else:
             revised = revised.replace('</head>', navigation_style + '</head>', 1)
+        if '<style data-brief-theme>' in revised:
+            revised = re.sub(r'<style data-brief-theme>.*?</script>', lambda _: THEME_HEAD, revised, count=1, flags=re.DOTALL)
+        else:
+            revised = revised.replace('</head>', THEME_HEAD + '</head>', 1)
         if revised != page:
             path.write_text(revised, encoding="utf-8")
             updated += 1
@@ -130,7 +190,7 @@ def write_archive(output_dir: Path, days: list[str]) -> None:
                     cells.append(f'<span class="calendar-day unavailable" aria-label="{day.strftime("%B %d, %Y")}: no saved brief">{number}</span>')
         weekdays = ''.join(f'<span class="calendar-weekday">{name}</span>' for name in ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
         panels.append(f'<section class="calendar-month" data-month="{index}" aria-label="{label}"{ " hidden" if index else ""}><h2>{label}</h2><div class="calendar-grid">{weekdays}{"".join(cells)}</div></section>')
-    body = f'''<header class="hero compact"><h1>Past briefs</h1><a class="back" href="index.html">← Latest brief</a></header>
+    body = f'''<header class="hero compact">{THEME_BUTTON}<h1>Past briefs</h1><a class="back" href="index.html">← Latest brief</a></header>
     <main><section class="archive-layout"><div class="calendar-card">
     <nav class="calendar-nav" aria-label="Browse months"><button id="older-month" type="button" aria-label="Previous month"{' disabled' if len(months) < 2 else ''}>←</button><button id="newer-month" type="button" aria-label="Next month" disabled>→</button></nav>
     <div id="calendar-months" aria-live="polite">{''.join(panels) or '<p class="empty">No saved briefs yet.</p>'}</div>
@@ -163,7 +223,7 @@ def write_comparison_page(
             f"<div class='model-output'>{markdown_fragment(str(content)) if result.get('format') == 'markdown' else paragraphs(str(content))}</div></article>"
         )
     body = f"""
-      <header class="hero compact">
+      <header class="hero compact">{THEME_BUTTON}
         <p class="eyebrow">DAILY BRIEF LAB</p>
         <h1>Is the API earning its place?</h1>
         <p class="lede">The complete free brief beside the same brief with its optional API-written editor’s note · {escape(date_slug)}</p>
@@ -485,7 +545,7 @@ def market_sparkline(history: list[dict[str, Any]], symbol: str, change: Any) ->
 def document(title: str, body: str) -> str:
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
-<title>{escape(title)}</title><style>{CSS}</style></head><body>{body}</body></html>"""
+<title>{escape(title)}</title><style>{CSS}</style>{THEME_HEAD}</head><body>{body}</body></html>"""
 
 
 def escape(value: Any) -> str:
