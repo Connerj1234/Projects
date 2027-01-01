@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:00:03.561Z",
+  "generatedAt": "2027-01-01T05:00:03.004Z",
   "seasons": [
     {
       "season": 2027,
@@ -151,6 +151,17 @@
           "minutes": 0
         },
         {
+          "id": "380821",
+          "name": "Adyn Torres",
+          "number": "",
+          "position": "M",
+          "appearances": 0,
+          "starts": 0,
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0
+        },
+        {
           "id": "185897",
           "name": "Alexey Miranchuk",
           "number": "59",
@@ -184,6 +195,28 @@
           "minutes": 0
         },
         {
+          "id": "293136",
+          "name": "Ashton Gordon",
+          "number": "",
+          "position": "F",
+          "appearances": 0,
+          "starts": 0,
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0
+        },
+        {
+          "id": "5337707",
+          "name": "Braden Tyler Dunham",
+          "number": "",
+          "position": "D",
+          "appearances": 0,
+          "starts": 0,
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0
+        },
+        {
           "id": "202099",
           "name": "Breel Embolo",
           "number": "36",
@@ -198,17 +231,6 @@
           "id": "291252",
           "name": "Cameron Dunbar",
           "number": "70",
-          "position": "F",
-          "appearances": 0,
-          "starts": 0,
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0
-        },
-        {
-          "id": "235093",
-          "name": "Cayman Togashi",
-          "number": "30",
           "position": "F",
           "appearances": 0,
           "starts": 0,
@@ -252,7 +274,7 @@
         {
           "id": "361498",
           "name": "Elías Baez",
-          "number": "3",
+          "number": "",
           "position": "D",
           "appearances": 0,
           "starts": 0,
@@ -283,17 +305,6 @@
           "minutes": 0
         },
         {
-          "id": "211678",
-          "name": "Fafà Picault",
-          "number": "22",
-          "position": "F",
-          "appearances": 0,
-          "starts": 0,
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0
-        },
-        {
           "id": "270889",
           "name": "Giuliano Galoppo",
           "number": "11",
@@ -309,6 +320,17 @@
           "name": "Ignacio Suarez-Couri",
           "number": "56",
           "position": "M",
+          "appearances": 0,
+          "starts": 0,
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0
+        },
+        {
+          "id": "5339453",
+          "name": "Italo Jenkins",
+          "number": "",
+          "position": "F",
           "appearances": 0,
           "starts": 0,
           "goals": 0,
@@ -341,6 +363,17 @@
           "id": "181657",
           "name": "Júnior Alonso",
           "number": "6",
+          "position": "D",
+          "appearances": 0,
+          "starts": 0,
+          "goals": 0,
+          "assists": 0,
+          "minutes": 0
+        },
+        {
+          "id": "416551",
+          "name": "Kaiden Moore",
+          "number": "",
           "position": "D",
           "appearances": 0,
           "starts": 0,
@@ -419,17 +452,6 @@
           "name": "Santiago Pita",
           "number": "40",
           "position": "M",
-          "appearances": 0,
-          "starts": 0,
-          "goals": 0,
-          "assists": 0,
-          "minutes": 0
-        },
-        {
-          "id": "214446",
-          "name": "Sergio Santos",
-          "number": "19",
-          "position": "F",
           "appearances": 0,
           "starts": 0,
           "goals": 0,
